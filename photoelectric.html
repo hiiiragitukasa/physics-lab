@@ -48,7 +48,9 @@
 <footer><a href="#lab">回到实验 ↑</a>　<a href="https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect">延伸阅读 · OpenStax 29.2</a></footer>
 <script>
 const $=id=>document.getElementById(id),H=.41356677,F=x=>x.toFixed(2)
-let hold=null,s,paused=false,clock=0,last=0,exact=false
+let hold=null,s,paused=false,clock=0,last=0
+// Keep the applied voltage independent of the range input's rounded display.
+let appliedVoltage=+$('u').value
 function model(f,p,u,w){
  let E=H*f,K=E-w,active=p>0&&K>0
  return {f,p,u,w,E,K,active,sat:active?p*4/f:0}
@@ -58,8 +60,7 @@ function current(a,u){
  return a.sat*(u<0?.7*(1+u/a.K):1-.3*Math.max(0,1-u/1.4)**2)
 }
 function update(){
- s=model(...['f','p','u','w'].map(id=>+$(id).value))
- if(exact&&s.active){s.u=-s.K;$('u').value=s.u}
+ s=model(+$('f').value,+$('p').value,appliedVoltage,+$('w').value)
  let {E,K,f,p,u,w,active}=s
  const put=(id,x)=>$(id).textContent=x
  put('fv',F(f)+' × 10¹⁴ Hz');put('pv',p+'%');put('uv',u.toFixed(4)+' V')
@@ -71,10 +72,12 @@ function update(){
  $('stop').disabled=!active
  graphs();draw()
 }
-function set(f,p,u,w=2.3,lock=false){exact=lock;['f','p','u','w'].forEach((key,i)=>$(key).value=[f,p,u,w][i]);update()}
-for(let id of ['f','p','u','w'])$(id).oninput=()=>{exact=false;update()}
+function setVoltage(u){appliedVoltage=u;$('u').value=u}
+function set(f,p,u,w=2.3){$('f').value=f;$('p').value=p;$('w').value=w;setVoltage(u);update()}
+for(let id of ['f','p','w'])$(id).oninput=update
+$('u').oninput=()=>{appliedVoltage=+$('u').value;update()}
 document.querySelectorAll('#presets button').forEach((el,i)=>el.onclick=()=>set(...[[4.5,100,2],[7.5,15,2],[7.5,90,2],[7.5,90,-.45],[7.5,90,-1]][i]))
-$('stop').onclick=()=>{exact=true;update()};$('zero').onclick=()=>set(s.f,s.p,0,s.w)
+$('stop').onclick=()=>{if(s.active){setVoltage(-s.K);update()}};$('zero').onclick=()=>{setVoltage(0);update()}
 $('reset').onclick=()=>{hold=null;set(7.5,45,1)}
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'继续动画':'暂停动画'}
 function pen(id){
@@ -145,8 +148,8 @@ function graphs(){
  }
  }
 }
-$('double').onclick=()=>set(7.5,s.p===90?15:90,2,s.w)
-$('metal').onclick=()=>set(s.f,s.p,s.u,s.w===2.3?3.1:s.w===3.1?4.5:2.3)
+$('double').onclick=()=>{$('f').value=7.5;$('p').value=s.p===90?15:90;update()}
+$('metal').onclick=()=>{$('w').value=s.w===2.3?3.1:s.w===3.1?4.5:2.3;update()}
 $('save').onclick=()=>{hold={...s};graphs()};$('clear').onclick=()=>{hold=null;graphs()};$('kind').onchange=graphs
 $('cards').innerHTML=[
 ['光子能量怎样从波长求出？','<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">E=h\\nu=\\frac{hc}{\\lambda}</annotation></semantics></math>。真空中 c = λν。用电子伏特和纳米时，E(eV) ≈ 1240/λ(nm)。'],
