@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>乒乓球能落在哪里？ · 高中物理实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:15px auto 70px;width:min(96%,1460px);background:#f1f5f7;color:#162e42;font:16px/1.65 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#006e69}a{text-decoration:none}h1{font-size:27px;margin:5px 0}h2{font-size:18px;margin:0}button,select{font:inherit;color:inherit;background:white;border:1px solid #ccd9e2;padding:5px 13px;border-radius:9px;cursor:pointer}button:hover,#go,.on{background:#00716c;color:white}input{accent-color:#007a73;flex:1;min-width:80px}label{gap:5px}#views,.pair{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin:12px 0}article,details{background:white;border:1px solid #d8e2ea;border-radius:13px;padding:12px 16px;min-width:0}canvas{width:100%;height:auto;display:block;background:#10263a;border-radius:9px;margin-top:7px;touch-action:none}#space{cursor:grab}#topmap{cursor:crosshair}small{color:#546b7e;font-size:14px}.read{display:flex;flex-wrap:wrap;gap:15px;font-variant-numeric:tabular-nums;margin:7px 0}#status{padding:7px 14px;background:#e3f3ee;border-radius:8px}details{margin:10px 0;padding:15px 20px}summary{font-weight:bold;cursor:pointer}math{font-family:"Cambria Math",math;font-size:1.12em}math[display=block]{font-size:1.4em;background:#edf6fa;margin:15px 0;padding:14px 0;border-radius:10px;overflow:auto}p{margin:9px 0}.pair{grid-template-columns:1fr 1fr}#progress{min-width:140px}#views article{display:flex;flex-direction:column}#views small{margin-left:auto}#views header{min-height:32px}#views canvas{margin-top:auto}#views header{margin-bottom:6px}#choices button{flex:1}#choices canvas{height:auto}#choices{flex-wrap:nowrap}#choices button:hover{color:white}.read b{min-width:91px}#front{background:#10263a}#tval{min-width:85px}
+</style>
+<header><a href="index.html">← 高中物理实验室　/　04　平抛运动</a><small>质点模型 · 忽略空气阻力 · 每半张球台的边长为 L</small><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
+<h1>从底线中点上方水平发球，右半台哪些地方能直接落球？</h1>
+<nav><button id="go">暂停</button><button id="again">重新发球</button><button id="atNet">停在网前</button><input id="progress" type="range" min="0" max="1000" value="0" aria-label="飞行时间"><b id="tval"></b><select id="speed"><option value=".4">慢放</option><option value="1" selected>演示速度</option><option value="2">快放</option></select><label><input id="repeat" type="checkbox" checked>循环</label></nav>
+<div id="views">
+<article><header><h2>① 空间 · 拖动旋转</h2><nav><button id="home">题图角度</button><button id="along">沿主球方向看</button></nav></header><canvas id="space" width="1400" height="610></canvas></article>
+<article><header><h2>② 俯视 · 在右半台拖动目标点</h2><small>水平投影是直线</small></header><canvas id="topmap" width="1120" height="610></canvas></article>
+<article><header><h2>③ 侧视 · 沿球网看</h2><small>只保留纵深 x 和高度 z</small></header><canvas id="side" width="1400" height="430></canvas></article>
+<article><header><h2>④ 迎面 · 从右端看向发球机</h2><small>只保留横向 y 和高度 z</small></header><canvas id="front" width="1120" height="430></canvas></article>
+</div>
+<article>
+<header><label>目标纵深 X/L<input id="X" type="range" min="1" max="2" step=".001" value="1.68"><b id="xx"></b></label><label>横向 Y/L<input id="Y" type="range" min="-.5" max=".5" step=".001" value=".32"><b id="yy"></b></label><label><input type="checkbox" id="shadow" checked>台面投影</label><label><input type="checkbox" id="trace" checked>预测轨迹</label></header>
+<div class="read"><span>当前 x　<b id="px"></b></span><span>当前 y　<b id="py"></b></span><span>当前高度　<b id="pz"></b></span><span>到网时刻　<b id="tn"></b></span><span>到网高度　<b id="zn"></b></span></div>
+<nav><button id="bad">打在网上</button><button id="edge">恰好擦网</button><button id="good">顺利越网</button><button id="triple">同纵深三球</button><button id="area">显示可达区域</button></nav>
+<p id="status"></p>
+<small>O 在 M 正上方 2h，网高 h。金色为球，青色为投影，白圈为指定的无网落点。X 从 M 起算，Y 向 A 为正。高度方向适当放大，T 表示无网时落到台面的时间。碰网即停，虚线只作无网预测。</small>
+</article>
+<h2 style="margin-top:20px">先预测　·　深色部分表示能直接落球的区域</h2>
+<nav id="choices"></nav><p id="reply" aria-live="polite"></p>
+<div class="pair"><article><h2>第一遍　把三维运动拆成三件事</h2>
+<p>球从 O 水平射出。在竖直方向，所有球都从静止开始下落相同的距离。水平方向的速度可以任意选，但不会改变落到台面的时间。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mi>x</mi></msub><mi>t</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>y</mi><mo>=</mo><msub><mi>v</mi><mi>y</mi></msub><mi>t</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>z</mi><mo>=</mo><mn>2</mn><mi>h</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x=v_xt,\quad y=v_yt,\quad z=2h-\frac12gt^2</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><msqrt><mfrac><mrow><mn>4</mn><mi>h</mi></mrow><mi>g</mi></mfrac></msqrt><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mi>x</mi></msub><mo>=</mo><mfrac><mi>X</mi><mi>T</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mfrac><mi>Y</mi><mi>T</mi></mfrac></mrow><annotation encoding="application/x-tex">T=\sqrt{\frac{4h}{g}},\qquad v_x=\frac XT,\quad v_y=\frac YT</annotation></semantics></math>
+<p>选“同纵深三球”。三球同时起跑，俯视图里路线分开，侧视图里却完全重叠。因为三球的横向速度不同，沿台长方向的速度和竖直运动完全相同。</p></article>
+<article><h2>第二遍　先找球网所在的平面</h2>
+<p>网所在的平面是 x = L。球到网时只需满足这个条件，不要求它的水平路程等于 L。点击“停在网前”，看迎面图中的三颗球是否等高。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>t</mi><mtext mathvariant="normal">网</mtext></msub><mi>T</mi></mfrac><mo>=</mo><mfrac><mi>L</mi><mi>X</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mtext mathvariant="normal">网</mtext></msub><mo>=</mo><mfrac><mi>L</mi><mi>X</mi></mfrac><mi>Y</mi></mrow><annotation encoding="application/x-tex">\frac{t_{\text{网}}}{T}=\frac{L}{X},\qquad y_{\text{网}}=\frac{L}{X}Y</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mtext mathvariant="normal">网</mtext></msub><mo>=</mo><mn>2</mn><mi>h</mi><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>L</mi><mi>X</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">z_{\text{网}}=2h\left[1-\left(\frac LX\right)^2\right]</annotation></semantics></math>
+<p>只要目标在右半台，球过网时的横向位置就不会超出网宽。也就是说，从 M 出发，无法绕过网柱再直接落回台内。</p></article></div>
+<details><summary>第三遍　从擦网条件推出整片落点区域</summary>
+<p>把球网顶端当作临界高度。投影穿过球网这一刻，小球的高度必须大于 h。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msup><mi>L</mi><mn>2</mn></msup><msup><mi>X</mi><mn>2</mn></msup></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>h</mi><mspace width="1.0em"></mspace><mo>⇔</mo><mspace width="1.0em"></mspace><mi>X</mi><mo>&gt;</mo><msqrt><mn>2</mn></msqrt><mi>L</mi></mrow><annotation encoding="application/x-tex">2h\left(1-\frac{L^2}{X^2}\right)&gt;h\quad\Longleftrightarrow\quad X&gt;\sqrt{2}L</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt><mi>L</mi><mo>&lt;</mo><mi>X</mi><mo>≤</mo><mn>2</mn><mi>L</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>−</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo>≤</mo><mi>Y</mi><mo>≤</mo><mfrac><mi>L</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\sqrt{2}L&lt;X\le 2L,\qquad -\frac L2\le Y\le\frac L2</annotation></semantics></math>
+<p>固定任意满足条件的目标点，取上面算出的两个速度分量，就一定能到达。因此可达区域是<b>矩形，选 C</b>。若把理想擦网也计入，只多一条边界线，不改变选项。矩形沿台长方向的宽度是 (2 − √2)L。</p></details>
+<details><summary>为什么斜着发球路程更远，边界却没有弯？</summary>
+<p>俯视图里，设 M 到落点的斜线长度为 s，发球方向与 x 轴夹角为 β。沿这条斜线，到网的实际水平距离也增加了。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mi>X</mi><mrow><mo>cos</mo><mi>β</mi></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>s</mi><mtext mathvariant="normal">网</mtext></msub><mo>=</mo><mfrac><mi>L</mi><mrow><mo>cos</mo><mi>β</mi></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mfrac><msub><mi>s</mi><mtext mathvariant="normal">网</mtext></msub><mi>s</mi></mfrac><mo>=</mo><mfrac><mi>L</mi><mi>X</mi></mfrac></mrow><annotation encoding="application/x-tex">s=\frac{X}{\cos\beta},\quad s_{\text{网}}=\frac L{\cos\beta},\quad \frac{s_{\text{网}}}{s}=\frac LX</annotation></semantics></math>
+<p>如果只把落点路程改成斜线，却把到网路程一直当成 L，就会画出错误的圆弧。打开“同纵深三球”，调整横向滑块。俯视图中两侧轨迹变长，到网高度读数始终不变。</p></details>
+<details><summary>另一种解法　·　让所有球在下降 h 的那一刻同时定格</summary>
+<p>球从 2h 降到网顶高度 h 所用的时间相同，为 T/√2。这时只看它有没有穿过网所在的竖直平面。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>T</mi><msqrt><mn>2</mn></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>X</mi><msqrt><mn>2</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">x\left(\frac{T}{\sqrt{2}}\right)=\frac{X}{\sqrt{2}}</annotation></semantics></math>
+<p>若这一刻球已经在网的右侧，就能直接越网。若还在左侧，之后到网时必然低于网顶。</p><button id="freeze">定格在网顶高度</button></details>
+<script>
+const $=id=>document.getElementById(id),PI=Math.PI,S=Math.SQRT2,white='#e4f0fe',gray='#9cb6cc',mint='#60e3cd',gold='#ffcd68',red='#ff8879'
+let X=1.68,Y=.32,u=0,playing=true,multi=false,area=false,yaw=.49,pitch=.49,stop=1,net=0,zn=0,last=performance.now(),wait=0
+const pos=(q,y)=>[q*X,q*y,2*(1-q*q)]
+function pen(id){
+ let c=$(id).getContext('2d'),w=c.canvas.width/2,h=c.canvas.height/2;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h)
+ function line(p,col,width=1.5,d=[]){c.beginPath();p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.strokeStyle=col;c.lineWidth=width;c.setLineDash(d);c.stroke();c.setLineDash([])}
+ function fill(p,col){line(p,col,1);c.closePath();c.fillStyle=col;c.fill()}
+ function dot([x,y],r,col){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=col;c.fill()}
+ function txt([x,y],v,col=white,size=15){c.fillStyle=col;c.font='500 '+size+'px system-ui';c.fillText(v,x,y)}
+ return {line,fill,dot,txt,c,w,h}
+}
+function camera(id,w,h){
+ let a=id==='space'?yaw:id==='front'?-PI/2:0,b=id==='space'?pitch:id==='topmap'?PI/2:0
+ function raw(x,y,z){return [(x-1)*Math.cos(a)+y*Math.sin(a),((x-1)*Math.sin(a)-y*Math.cos(a))*Math.sin(b)-z*.245*Math.cos(b)]}
+ let corners=[0,2].flatMap(x=>[-.5,.5].flatMap(y=>[0,2].map(z=>raw(x,y,z))))
+ let span=i=>Math.max(...corners.map(p=>p[i]))
+ let mid=i=>(span(i)+Math.min(...corners.map(p=>p[i])))/2
+ let dx=mid(0),dy=mid(1),k=Math.min((w-90)/(2*(span(0)-dx)),(h-60)/(2*(span(1)-dy)))
+ return (x,y,z=0)=>{let [l,m]=raw(x,y,z);return [w/2+(l-dx)*k,h/2+(m-dy)*k]}
+}
+function draw(id){
+ const {line,fill,dot,txt,c,w,h}=pen(id),P=camera(id,w,h),top=id==='topmap',front=id==='front',side=id==='side',space=id==='space'
+ const shift=([x,y],i,j)=>[x+i,y+j],seq=(l,r,fn)=>Array.from({length:65},(_,i)=>fn(l+(r-l)*i/64))
+ const rect=(a,b)=>[P(a,-.5),P(b,-.5),P(b,.5),P(a,.5)]
+ if(!side&&!front){
+ fill(rect(0,1),'#1d5263');fill(rect(1,2),'#194858')
+ if(area){fill(rect(S,2),'#217f70');line([P(S,-.5),P(S,.5)],mint,2,[6,4])}
+ line([...rect(0,2),P(0,-.5)],white,2);line([P(0,0),P(2,0)],'#9dbbc8',1,[5,5])
+ for(let [x,y,n] of [[0,.5,'A'],[0,-.5,'B'],[2,-.5,'D'],[2,.5,'E'],[1,-.5,'C'],[1,.5,'F']]){
+ let [l,m]=P(x,y);txt([l+(l<w/2?-15:6),m+(m<h/2?-5:16)],n,gray,13)
+ }
+ }else line([P(0,-.5),P(2,.5)],white,3)
+ if(!side&&!top){
+ fill([P(1,-.5),P(1,.5),P(1,.5,1),P(1,-.5,1)],'#88bcdf35')
+ for(let j=0;j<=16;j++)line([P(1,j/16-.5),P(1,j/16-.5,1)],'#97c4de60',1)
+ for(let j=0;j<6;j++)line([P(1,-.5,j/6),P(1,.5,j/6)],'#97c4de60',1)
+ }
+ line([P(1,-.5,1),P(1,.5,1)],white,3)
+ for(let y of [-.5,.5])line([P(1,y),P(1,y,1)],white,side?4:2)
+ if(!top){line([P(0,0),P(0,0,2)],gray,1.6,[4,4]);txt(shift(P(0,0,2),-24,0),'O');txt(shift(P(0,0,1),-31,4),'2h',gray)}
+ if(side||front){line([P(0,-.5,1),P(2,.5,1)],gray,1,[4,5]);txt(shift(P(1,front?-.5:0,1),9,-9),'h',gray)}
+ if(!front)txt(shift(P(0,0),-24,7),'M')
+ if(side){txt(shift(P(1,0),-16,21),'x = L');txt(shift(P(2,0),-16,21),'2L');if(area)line([P(S,0),P(2,0)],mint,6)}
+ if(top){txt([w-110,h-7],'x 纵深 →',gray);txt([5,23],'↑ y',gray);if(area)txt(shift(P(S,.5),-23,-9),'√2 L',mint)}
+ if(front)txt([14,22],'← +y',gray)
+ let ys=multi&&!side?[-Math.abs(Y),Math.abs(Y),0]:[Y]
+ ys.forEach((y,j)=>{
+ let col=ys.length===1?gold:[mint,'#f2a9ed',gold][j],Q=q=>P(...pos(q,y)),target=P(X,y)
+ if($('shadow').checked&&!top){
+ line([P(0,0),target],mint,1.4,[5,5]);line([Q(u),P(X*u,y*u)],mint,1.5,[4,4]);dot(P(X*u,y*u),4,mint)
+ }
+ if($('trace').checked){line(seq(0,1,Q),col+'bb',2,[5,5]);dot(Q(net),4,zn<=1?red:mint)}
+ line(seq(0,u,Q),col,2.6)
+ dot(target,6,'white');dot(target,4,'#214456')
+ let [a,b]=Q(u),G=c.createRadialGradient(a-2,b-3,0,a,b,8);G.addColorStop(0,'white');G.addColorStop(.55,col);G.addColorStop(1,'#a15e38')
+ dot([a,b],8,G)
+ })
+ if(top&&multi)line([P(X,-.5),P(X,.5)],white,1,[3,5])
+ if(side&&$('trace').checked){let m=P(1,0,zn);txt(shift(m,12,zn>1?-6:19),zn.toFixed(3)+' h',zn>1?mint:red)}
+}
+function render(){
+ for(let id of ['space','topmap','side','front'])draw(id)
+ $('progress').value=1000*u;$('tval').textContent=u.toFixed(3)+' T'
+ let p=pos(u,Y);$('px').textContent=p[0].toFixed(3)+' L';$('py').textContent=(multi?'0, ±':'')+Math.abs(p[1]).toFixed(3)+' L';if(!multi)$('py').textContent=p[1].toFixed(3)+' L'
+ $('pz').textContent=p[2].toFixed(3)+' h'
+}
+function run(v){playing=v;$('go').textContent=v?'暂停':u>=stop?'重播':'继续'}
+function sync(){
+ let pinned=!playing&&Math.abs(u-net)<1e-8&&u>0;
+ net=1/X;zn=2*(1-net*net);stop=X>S?1:net;u=pinned?net:Math.min(stop,u)
+ $('X').value=X;$('Y').value=Y;$('xx').textContent=X===S?'√2':X.toFixed(3);$('yy').textContent=Y.toFixed(3)
+ $('tn').textContent=net.toFixed(3)+' T';$('zn').textContent=zn.toFixed(3)+' h'
+ $('status').textContent=(X===S?'临界：球心恰好到达网顶，按碰网处理。':X>S?'能越网。球到网时高出网顶 '+(zn-1).toFixed(4)+' h。':'不能越网。到网时比网顶低 '+(1-zn).toFixed(4)+' h。')+(multi?'　三球只改变横向速度。观察侧视图，三条抛物线完全重合。':'')
+ $('status').style.background=X>S?'#e3f3ee':'#ffeedf';render()
+}
+function seek(v){u=Math.min(stop,v);wait=0;run(false);render()}
+function start(){u=0;wait=0;run(true);sync()}
+$('go').onclick=()=>{if(!playing&&u>=stop)start();else run(!playing)}
+$('again').onclick=start;$('atNet').onclick=()=>seek(net);$('progress').oninput=()=>seek(+$('progress').value/1000)
+$('X').oninput=()=>{X=+$('X').value;sync()};$('Y').oninput=()=>{Y=+$('Y').value;sync()}
+$('shadow').onchange=$('trace').onchange=render
+for(let [id,v] of [['bad',1.24],['edge',S],['good',1.72]])$(id).onclick=()=>{X=v;start()}
+$('triple').onclick=()=>{multi=!multi;if(multi&&Math.abs(Y)<.05)Y=.4;$('triple').classList.toggle('on',multi);start()}
+$('area').onclick=()=>{area=!area;$('area').textContent=area?'隐藏可达区域':'显示可达区域';render()}
+$('freeze').onclick=()=>{seek(1/S);$('views').scrollIntoView()}
+$('home').onclick=()=>{yaw=.49;pitch=.49;render()}
+$('along').onclick=()=>{yaw= Math.atan2(Y,X)-PI/2;pitch=.04;render()}
+let ox,oy,op,oa
+for(let id of ['space','topmap']){
+ let el=$(id)
+ function drag(e){
+ let r=el.getBoundingClientRect()
+ if(id==='space'){yaw=oa+(e.clientX-ox)*.009;pitch=Math.max(.03,Math.min(PI/2,op-(e.clientY-oy)*.009));render()}
+ else{
+ let a=(e.clientX-r.left)*560/r.width,b=(e.clientY-r.top)*305/r.height
+ X=+Math.min(2,Math.max(1,1+(a-280)/235)).toFixed(3);Y=+Math.max(-.5,Math.min(.5,(152.5-b)/235)).toFixed(3);sync()
+ }
+ }
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);ox=e.clientX;oy=e.clientY;op=pitch;oa=yaw;drag(e)}
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))drag(e)}
+}
+for(let i=0;i<4;i++){
+ let b=document.createElement('button');b.innerHTML='ABCD'[i]+'<canvas id="opt'+i+'" width="440" height="236"></canvas>';$('choices').append(b)
+ let {line,fill}=pen('opt'+i);fill([[10,9],[210,9],[210,109],[10,109]],'#e5eef5')
+ line([[110,9],[110,109]],'#172c45',2)
+ let curve=Array.from({length:101},(_,j)=>{let y=(j-50)/50;return [[151-10*(1-y*y),150+18*(1-y*y),151,150+20*(1-Math.abs(y))][i],j+9]})
+ fill([...curve,[210,109],[210,9]],'#125764')
+ b.onclick=()=>{$('reply').textContent=['A　固定纵深，比较中线和两侧的到网时间。','B　斜发时到网的路程也变长了。试试同纵深三球。','C 正确。临界条件只限制纵深，边界平行于球网。','D　左右对称并不足以确定形状。到网时间与横向速度无关。'][i];if(i===2&&!area)$('area').click()}
+}
+function tick(now){let dt=Math.min(65,now-last)/1000;last=now;if(playing){if(u>=stop){wait+=dt;if(!$('repeat').checked)run(false);else if(wait>.95){wait=0;u=0}}else u=Math.min(stop,u+dt*$('speed').value/4);render()}requestAnimationFrame(tick)}
+sync();requestAnimationFrame(tick)
+</script></html>
