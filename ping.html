@@ -6,10 +6,10 @@
 <h1>从底线中点上方水平发球，右半台哪些地方能直接落球？</h1>
 <nav><button id="go">暂停</button><button id="again">重新发球</button><button id="atNet">停在网前</button><input id="progress" type="range" min="0" max="1000" value="0" aria-label="飞行时间"><b id="tval"></b><select id="speed"><option value=".4">慢放</option><option value="1" selected>演示速度</option><option value="2">快放</option></select><label><input id="repeat" type="checkbox" checked>循环</label></nav>
 <div id="views">
-<article><header><h2>① 空间 · 拖动旋转</h2><nav><button id="home">题图角度</button><button id="along">沿主球方向看</button></nav></header><canvas id="space" width="1400" height="610></canvas></article>
-<article><header><h2>② 俯视 · 在右半台拖动目标点</h2><small>水平投影是直线</small></header><canvas id="topmap" width="1120" height="610></canvas></article>
-<article><header><h2>③ 侧视 · 沿球网看</h2><small>只保留纵深 x 和高度 z</small></header><canvas id="side" width="1400" height="430></canvas></article>
-<article><header><h2>④ 迎面 · 从右端看向发球机</h2><small>只保留横向 y 和高度 z</small></header><canvas id="front" width="1120" height="430></canvas></article>
+<article><header><h2>① 空间 · 拖动旋转</h2><nav><button id="home">题图角度</button><button id="along">沿主球方向看</button></nav></header><canvas id="space" width="1400" height="610"></canvas></article>
+<article><header><h2>② 俯视 · 在右半台拖动目标点</h2><small>水平投影是直线</small></header><canvas id="topmap" width="1120" height="610"></canvas></article>
+<article><header><h2>③ 侧视 · 沿球网看</h2><small>只保留纵深 x 和高度 z</small></header><canvas id="side" width="1400" height="430"></canvas></article>
+<article><header><h2>④ 迎面 · 从右端看向发球机</h2><small>只保留横向 y 和高度 z</small></header><canvas id="front" width="1120" height="430"></canvas></article>
 </div>
 <article>
 <header><label>目标纵深 X/L<input id="X" type="range" min="1" max="2" step=".001" value="1.68"><b id="xx"></b></label><label>横向 Y/L<input id="Y" type="range" min="-.5" max=".5" step=".001" value=".32"><b id="yy"></b></label><label><input type="checkbox" id="shadow" checked>台面投影</label><label><input type="checkbox" id="trace" checked>预测轨迹</label></header>
