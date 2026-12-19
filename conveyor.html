@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><title>垂直传送带 · 三视角实验</title>
+<style>
+body{background:#f1f4f6;color:#152e42;font:16px system-ui;margin:2vh auto;width:min(96%,1650px)}header,nav,section{display:flex;align-items:center;gap:12px}h1{font-size:26px;margin:8px 0}header{justify-content:space-between}article,footer,details{background:white;border:1px solid #dae2e8;border-radius:14px;overflow:hidden}article{flex:1}h3{margin:13px 18px}small{font-weight:400;color:#607581;margin-left:14px}canvas{width:100%;display:block}nav{flex-wrap:wrap;margin:10px 0}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #ccd8df;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{background:#e6f6f4}#play{background:#086e68;color:white;min-width:90px}input{accent-color:#087c74}#time{flex:1}footer,details{padding:8px 18px;margin-top:12px}summary,label{cursor:pointer}#note{color:#07665e;font-weight:600}p{line-height:1.65;margin:9px 0}b{color:#08756c}output{min-width:108px;font-variant-numeric:tabular-nums}
+</style>
+<header><a href="index.html">← 实验室</a><h1>工件走过的路，和皮带上的划痕一样吗？</h1><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏切换</button></header>
+<nav><label><input id=pathBox type=checkbox checked> <strong style="color:#007c96">地面轨迹</strong></label><label><input id=markBox type=checkbox checked> <strong style="color:#be4326">乙带滑痕</strong></label><label><input id=vel type=checkbox checked> 速度箭头（第三图显示带面速度）</label><label><input id=force type=checkbox> 摩擦力方向</label><label><input type=checkbox id=ghost> 等时残影</label><label><input type=checkbox id=loop> 循环</label></nav>
+<section><article><h3>01　站在地面上<small>甲向右，乙向上</small></h3><canvas width=1120 height=800></canvas></article><article><h3>02　跟着乙带走<small>盯住乙带上的白圈 P</small></h3><canvas width=1120 height=800></canvas></article><article><h3>03　跟着工件走<small>观察脚下的带面</small></h3><canvas width=1120 height=800></canvas></article></section>
+<footer><nav><button id=play>▶ 播放</button><button id=reset>重来</button><input type=range id=time min=-1.6 max=2.636 step=.001 value=-1.6><output id=clock></output><select id=rate><option value=.25>¼ 倍速</option><option value=.5>½ 倍速</option><option selected value=1>正常速度</option><option value=2>2 倍速</option></select></nav>
+<nav id=stops><button data-t="-1.6">轻放到甲</button><button data-t="-0.6">与甲共速</button><button data-t="0">刚上乙</button><button data-t="1.118033989">滑动时间过半</button><button data-t="2.236067978">刚好共速</button><button data-t="2.636">随乙运动</button><small>空格播放 / 暂停　← → 微调</small></nav>
+<p id=note></p><small>金色方块中心代表工件。白圈 P 是初次接触乙的带面点。等时残影按各自参考系每 0.2τ 记录一次，第三图中残影始终重合。τ = v/(μg)。</small></footer>
+<details><summary>展开推导与选项判断　·　以刚上乙为计时零点，τ = v/(μg)</summary>
+<p>取向右、向上为正方向。P 是刚接触乙时工件脚下的带面点。此时工件对地速度为 (v, 0)，乙带速度为 (0, 2v)，相减得到工件对乙速度 <b>(v, −2v)</b>，大小为 √5 v。</p>
+<p>乙做匀速直线运动。在乙系中，滑动摩擦力始终与相对速度反向，工件沿右下方做匀减速直线运动。因此 A 错。滑动时间 T = √5 v/(μg)，B 错。滑痕长等于平均相对速率乘以时间，即 <b>½ × √5 v × T = 5v²/(2μg)</b>，C 对。</p>
+<p>回到地面系，工件做匀变速曲线运动。初、末速度的矢量平均值为 (v/2, v)，乘以 T 得位移，大小为 √5 vT/2 = 5v²/(2μg)，D 错。本题位移大小恰好等于滑痕长，两者方向不同。</p>
+<p>演示中两带等宽，甲上加速用时 τ，随后匀速 0.6τ。第三图的坐标轴不旋转，工件加速时该系为非惯性系，仅用来观察相对运动。乙带画面只展示局部，白圈 P 移出画面后仍随带上行。金色方块中心代表质点。</p></details>
+<script>
+const $=id=>document.getElementById(id),T=Math.sqrt(5),end=2.636,cs=[...document.querySelectorAll('canvas')].map(e=>e.getContext('2d'))
+let t=-1.6,run=false,last=performance.now()
+function pos(s){let u=Math.min(T,Math.max(0,s));return [s<-.6?-1.1+(s+1.6)**2/2:s<0?s:u-u*u/(2*T),u*u/T+2*Math.max(0,s-T)]}
+function draw(c,r){
+let [x,y]=pos(t),follow=r===2,k=60,a=follow?280-k*x:280,b=follow?206+k*y:r?218+2*t*k:354,X=x=>a+k*x,Y=y=>b-k*y,px=X(x),py=Y(y),W=2.25*k
+c.setTransform(2,0,0,2,0,0)
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function line(points,col,w=2,d=[]){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.setLineDash(d);c.stroke();c.setLineDash([])}
+function txt(str,x,y,col='#dcebf3'){c.font='bold 16px sans-serif';c.fillStyle=col;c.fillText(str,x,y)}
+function dot(x,y,size,col){c.beginPath();c.arc(x,y,size,0,7);c.fillStyle=col;c.fill()}
+function arrow(dx,dy,col){let L=Math.hypot(dx,dy);if(L<2)return;c.save();c.translate(px,py);c.rotate(Math.atan2(dy,dx));line([[0,0],[L,0]],col,3);let h=Math.min(9,L*.5);line([[L-h,-h*.55],[L,0],[L-h,h*.55]],col,3);c.restore()}
+rect(0,0,560,400,'#102337')
+for(let j=-12;j<14;j++){rect(X(j),0,1,400,'#1b3145');rect(0,Y(j),560,1,'#1b3145')}
+let m=Y(0)
+rect(0,m-W/2,a,W,'#364f64');rect(a,0,W,400,'#234e5b')
+for(let j=-30;j<30;j++){let h=Y(2*t+j*.45),l=X(t+j*.45);rect(a,h,W,1.5,'#3d6974');if(l<a)rect(l,m-W/2,1.5,W,'#526b7d');if(j%3===0){line([[a+W-25,h+6],[a+W-18,h-1],[a+W-11,h+6]],'#80adb4');if(l<a-9)line([[l,m+W*.32],[l+7,m+W*.32+7],[l,m+W*.32+14]],'#a1b6c4')}}
+rect(a,0,2,400,'#91b8bf');rect(a+W,0,2,400,'#91b8bf')
+txt(follow?'乙':r?'乙 静止':'乙 ↑ 2v',a+W+9,32);if(m>0&&m<440)txt(follow?'甲':r?'甲 ↘':'甲 → v',16,Math.max(105,m-24))
+if(!r&&$('pathBox').checked){let p=[];for(let i=0;i<=180;i++){let [xx,yy]=pos(-1.6+(t+1.6)*i/180);p.push([X(xx),Y(yy)])}line(p,'#54e3ff',4,[7,4])}
+if($('ghost').checked&&!follow)for(let i=0;i<=21;i++){let s=-1.6+i*.2;if(s>t-.02)break;let [xx,yy]=pos(s);dot(X(xx),Y(yy+(r?2*(t-s):0)),5,'#ffd478')}
+if(t>=0){let h=Y(2*t);if($('markBox').checked)line([[a,h],[px,py]],'#ff8656',6);dot(a,h,7,'white');dot(a,h,4,'#244458');txt('P',a-24,h+5)}
+rect(px-11,py-11,22,22,'#112433');rect(px-9,py-9,18,18,'#ffcb56')
+let u=Math.min(1,Math.max(0,t/T)),vx=t<0?Math.min(1,t+1.6):1-u
+let dx=follow?(t<0?1:0)-vx:vx,dy=follow?(t<0?0:2)-2*u:2*(u-r)
+if($('vel').checked)arrow(43*dx,-43*dy,'#ffe494')
+if($('force').checked){if(t<-.6)arrow(54,0,'#efadff');else if(t>=0&&t<T)arrow(-26,-52,'#efadff')}
+dot(px,py,3,'#152634')
+txt(follow?(t<0?'甲带相对工件':'乙带相对工件'):r?'工件相对乙带':'工件相对地面',16,29);txt('('+dx.toFixed(2)+'v, '+dy.toFixed(2)+'v)',16,53,'#ffe494')
+if($('force').checked)txt('紫色箭头 · 摩擦力',16,79,'#efadff')
+}
+function show(){cs.forEach(draw);$('time').value=t;$('clock').value='t = '+t.toFixed(2)+' τ';$('play').textContent=run?'Ⅱ 暂停':t>=end?'▶ 重播':'▶ 播放';$('note').textContent=t<-.6?'轻放时工件对地静止。甲带向右滑过工件底部，摩擦力使工件向右加速。':t<0?'工件已与甲共速。中图的观察者正向上运动，所以看见工件向右下方运动。':t<T?'看白圈 P。它随乙带上行，橙线一直连着 P 和工件。中图中，工件沿这条直线越滑越慢。':'工件与乙已共速。中图中工件停住了，左图中工件和整条滑痕仍一起向上走。'}
+function seek(s){run=false;t=Math.max(-1.6,Math.min(end,s));show()}
+$('stops').onclick=e=>{if(e.target.dataset.t)seek(+e.target.dataset.t)}
+$('time').oninput=e=>seek(+e.target.value);$('reset').onclick=()=>seek(-1.6)
+$('play').onclick=()=>{if(t>=end)t=-1.6;run=!run;show()}
+document.onkeydown=e=>{if(e.target.tagName==='SELECT'||(e.code==='Space'&&e.target.type==='checkbox'))return;if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')$('play').click();else seek(t+(e.code==='ArrowLeft'?-.025:.025))}}
+document.onchange=show
+function frame(now){if(run){t+=Math.min(80,now-last)*.00032*$('rate').value;if(t>=end){if($('loop').checked)t=-1.6;else{run=false;t=end}}show()}last=now;requestAnimationFrame(frame)}show();requestAnimationFrame(frame)
+</script>
