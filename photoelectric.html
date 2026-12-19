@@ -1,36 +1,36 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><title>光电效应 · 高中物理实验室</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(94%,1250px);background:#f3f5f8;color:#162940;font:17px/1.75 system-ui,"Microsoft Yahei",sans-serif}nav,header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{position:sticky;top:0;background:#f3f5f8f5;padding:13px 0;z-index:3;border-bottom:1px solid #dde3ea}a,b,summary{color:#006e69}a{text-decoration:none;margin-right:16px}nav a:first-child{margin-right:auto}header{justify-content:space-between}h1{font-size:32px;margin:16px 0}h2{margin:32px 0 14px}h3,p{margin:8px 0}section{scroll-margin-top:75px}.grid,.two,.read{display:grid;gap:14px;grid-template-columns:1.7fr 1fr}.two{grid-template-columns:1fr 1fr}.read{grid-template-columns:repeat(4,1fr);margin:14px 0}article,details,.read div{background:white;border:1px solid #dde4ec;padding:18px 22px;border-radius:16px}small{font-size:14px;color:#52677e}button,select{font:inherit;font-size:15px;border:1px solid #cbd7e3;background:white;color:#17334a;border-radius:9px;padding:7px 13px}button,summary,select{cursor:pointer}button:hover,button.on{background:#086c69;color:white}input{display:block;width:100%;accent-color:#087a75;margin:8px 0 16px}label{display:flex;justify-content:space-between}canvas{width:100%;display:block}#tube{background:#101f35;border-radius:16px}strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}#msg{padding:10px 14px;background:#dcf2ef;border-radius:10px;color:#115952}.eq{font:24px/1.8 Georgia,serif;color:#155f79;background:#edf6fa;border-radius:9px;padding:10px 15px;margin:10px 0}details{margin-bottom:9px}summary{font-weight:bold}.bar{display:flex;height:12px;background:#e5eaf0;border-radius:9px;overflow:hidden;margin:10px 0}footer{margin:28px 0 60px}#quiz button{margin:5px}#quiz article{margin:10px 0}article{min-width:0}.grid>div{min-width:0}
-</style>
+.eq{font-size:clamp(22px,2vw,29px);padding:19px 12px;overflow-x:auto}.eq math{margin:auto;width:max-content;min-width:100%}math{font-family:"Cambria Math","STIX Two Math",math}p math,details math{font-size:1.13em}#memo .eq{font-size:clamp(26px,2.5vw,36px);padding:26px 16px}#memo details p{line-height:2.35}</style>
 <nav><a href="index.html">← 高中物理实验室　/　02</a><a href="#lab">光电管</a><a href="#why">原理推导</a><a href="#graphs">图像</a><a href="#memo">公式自测</a><a href="#quiz">练习</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></nav>
 <section id="lab"><header><h1>光电效应　为什么强红光输给了弱紫光？</h1><button id="pause">暂停动画</button></header>
 <div class="grid"><div><canvas width="1440" height="700" id="tube"></canvas></div>
 <article><label>阴极材料<select id="w"><option value="2.3">甲　2.30 eV</option><option value="3.1">乙　3.10 eV</option><option value="4.5">丙　4.50 eV</option></select></label>
 <label>频率 ν <b id="fv"></b></label><input type="range" id="f" min="4" max="15" step=".01" value="7.5">
 <label>相对光强 <b id="pv"></b></label><input type="range" id="p" min="0" max="100" value="45">
-<label>电压 U = φₐ − φₖ <b id="uv"></b></label><input type="range" id="u" min="-4.5" max="3" step=".01" value="1">
+<label>电压 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><msub><mi>φ</mi><mi>A</mi></msub><mo>−</mo><msub><mi>φ</mi><mi>K</mi></msub></mrow><annotation encoding="application/x-tex">U=\varphi_A-\varphi_K</annotation></semantics></math> <b id="uv"></b></label><input type="range" id="u" min="-4.5" max="3" step=".01" value="1">
 <div class="row"><button id="stop">调至遏止</button><button id="zero">零电压</button><button id="reset">复位</button></div>
 <small id="wave"></small></article></div>
-<div class="read"><div>光子能量 hν<strong id="en"></strong></div><div>最大初动能 Eₖₘ<strong id="ke"></strong></div><div>遏止电压 Uc<strong id="uc"></strong></div><div>光电流（相对值）<strong id="amp"></strong></div></div>
+<div class="read"><div>光子能量 hν<strong id="en"></strong></div><div>最大初动能 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub><annotation encoding="application/x-tex">E_{k,\max}</annotation></semantics></math><strong id="ke"></strong></div><div>遏止电压 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>c</mi></msub><annotation encoding="application/x-tex">U_c</annotation></semantics></math><strong id="uc"></strong></div><div>光电流（相对值）<strong id="amp"></strong></div></div>
 <div class="row" id="presets"><b>对照实验</b><button>强红光</button><button>弱紫光</button><button>强紫光</button><button>反向减速</button><button>有发射，无电流</button></div>
 <p id="msg"></p><small>黄色波包表示从背面入射的光子（采用半透明阴极），青色圆点表示电子。动画放慢并抽样显示，只画沿极板法线运动的代表电子。换参数后展示新的稳态。紫外光用紫色示意。</small></section>
 <section id="why"><h2>01　从一个光子到一只电流表</h2>
 <div class="two"><article><h3>先看金属表面，电子能出来吗？</h3>
 <p>光照射金属，使电子从表面逸出，这就是外光电效应。电子原本就在金属里。使一个电子从金属逸出所需的最小能量叫<b>逸出功 W₀</b>。</p>
 <p>在普通单光子模型中，一个电子一次吸收一个光子，得到 hν。若能量不足，增加同频光子数也过不了门槛。频率足够时，即使光很弱，吸收后也几乎立即发射，无需长时间积累能量。</p>
-<div class="eq">hν = W₀ + Eₖₘ</div>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>ν</mi><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><mo>+</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub></mrow><annotation encoding="application/x-tex">h\nu=W_0+E_{k,\max}</annotation></semantics></math></div>
 <p>为什么写“最大”？电子的初始状态、到达表面前的能量损失各不相同。付出最小逸出代价、没有额外损失的电子，才有最大的初动能。</p>
 <div class="bar"><div id="cost" style="background:#e7a23e"></div><div id="rest" style="background:#0b968d"></div></div><b id="account"></b><br><small>橙色表示用于克服束缚的能量，绿色表示最大剩余动能，灰色表示缺额。</small></article>
 <article><h3>再看真空中的电子，能到达 A 吗？</h3>
-<p>K 为光阴极，A 为收集极。电子电荷为 −e，电场力做功为 (−e)(φₖ − φₐ) = eU。只要电子能到达 A，就有</p>
-<div class="eq">Eₖᴬ = Eₖ初 + eU</div>
+<p>K 为光阴极，A 为收集极。电子电荷为 −e，电场力做功为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>e</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>φ</mi><mi>K</mi></msub><mo>−</mo><msub><mi>φ</mi><mi>A</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>e</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">(-e)(\varphi_K-\varphi_A)=eU</annotation></semantics></math>。只要电子能到达 A，就有</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mi>A</mi></mrow></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>e</mi><mi>U</mi></mrow><annotation encoding="application/x-tex">E_{k,A}=E_{k,0}+eU</annotation></semantics></math></div>
 <p>U 为正时电子加速。U 为负时电子减速，慢电子先折返。反向电压逐渐增大，直至最快的电子也恰好无法形成持续电流。</p>
-<div class="eq">0 = Eₖₘ − eU<sub>c</sub>　⇒　eU<sub>c</sub> = Eₖₘ</div>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub><mo>−</mo><mi>e</mi><msub><mi>U</mi><mi>c</mi></msub><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>e</mi><msub><mi>U</mi><mi>c</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub></mrow><annotation encoding="application/x-tex">0=E_{k,\max}-eU_c\quad\Rightarrow\quad eU_c=E_{k,\max}</annotation></semantics></math></div>
 <p><b>U<sub>c</sub> 取正的大小，电源读数为 −U<sub>c</sub>。</b> 给光电管加速可以增大到达动能，不能改变电子刚逸出时的最大初动能。</p>
 <p>试着点击“有发射，无电流”。如果只看电流表，能判断金属表面有没有电子逸出吗？</p></article></div>
 <article style="margin-top:14px"><h3>为什么同频光增强，电流变大，遏止电压却不变？</h3>
-<p>固定照射面积，光功率 P 增大时，每秒入射的光子数 P/(hν) 增多。在频率与材料固定、量子效率 η 不变时，单位时间逸出的电子更多。全部收集后，电流达到饱和。</p>
-<div class="eq">I<sub>饱</sub> = eN/Δt = ηeP/(hν)</div>
+<p>固定照射面积，光功率 P 增大时，每秒入射的光子数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mi>P</mi><mrow><mi>h</mi><mi>ν</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{P}{h\nu}</annotation></semantics></math> 增多。在频率与材料固定、量子效率 η 不变时，单位时间逸出的电子更多。全部收集后，电流达到饱和。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mtext mathvariant="normal">饱</mtext></msub><mo>=</mo><mfrac><mrow><mi>e</mi><mi>N</mi></mrow><mrow><mi>Δ</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>η</mi><mi>e</mi><mi>P</mi></mrow><mrow><mi>h</mi><mi>ν</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">I_{\text{饱}}=\frac{eN}{\Delta t}=\frac{\eta eP}{h\nu}</annotation></semantics></math></div>
 <p>每个光子的能量仍是 hν，最快电子的初动能不变。若改为保持光功率不变、提高频率，每秒光子数反而减少，实际量子效率也可能改变，不能断言饱和电流一定增大。</p></article></section>
 <section id="graphs"><h2>02　同一组参数，三种图像</h2>
 <div class="row"><button id="save">保留当前曲线对照</button><button id="clear">清除对照</button><small id="saved">实线为当前条件，圆点为当前读数。</small><button id="double">切换强弱紫光</button><button id="metal">换阴极</button><a href="#lab">返回调参 ↑</a></div>
@@ -39,7 +39,7 @@
 <p><small>模型范围：理想单色光、固定照射面积、阈频以上取恒定量子效率。电流纵轴使用相对单位，收集比例为示意函数，未模拟接触电势、暗电流或多光子过程。三种材料采用教学设定值。</small></p></section>
 <section id="memo"><h2>03　只记一条能量守恒，推回整个公式组</h2>
 <article><b>先算一份光，再减逸出功；最快刚停住，电场做负功。</b>
-<div class="eq">hc/λ = hν = W₀ + ½mv²ₘₐₓ = W₀ + eU<sub>c</sub></div>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac><mo>=</mo><mi>h</mi><mi>ν</mi><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>m</mi><mi>e</mi></msub><msubsup><mi>v</mi><mo>max</mo><mn>2</mn></msubsup><mo>=</mo><msub><mi>W</mi><mn>0</mn></msub><mo>+</mo><mi>e</mi><msub><mi>U</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">\frac{hc}{\lambda}=h\nu=W_0+\frac{1}{2}m_e v_{\max}^{2}=W_0+eU_c</annotation></semantics></math></div>
 <p>上式用于发生光电效应的情形，λ 为真空波长。先遮住下面的答案，能从这一行推回几条？</p></article>
 <div id="cards" style="margin-top:14px"></div>
 <details><summary>例题　逸出功 2.30 eV，波长 400 nm，外加 −0.50 V，求最快电子到达 A 时的动能。</summary>
@@ -115,7 +115,7 @@ function frame(now){if(!paused){clock+=Math.min(now-last,70)/1000;draw()}last=no
 function graphs(){
  let voltage=$('kind').selectedIndex===1
  $('saved').textContent=hold?'橙线为对照组　ν = '+F(hold.f)+' × 10¹⁴ Hz，光强 '+hold.p+'%，W₀ = '+F(hold.w)+' eV':'实线为当前条件，圆点为当前读数。'
- $('slope').textContent=(voltage?'Uc = (h/e)ν − W₀/e。用 V 和 Hz 作图，斜率 h/e，纵截距 −W₀/e。':'Eₖₘ = hν − W₀。用 J 和 Hz 作图，斜率 h，纵截距 −W₀。本图纵轴用 eV。')+'横截距 ν₀ = W₀/h。更换阴极，直线平移，斜率不变。'
+ $('slope').innerHTML=(voltage?'<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>c</mi></msub><mo>=</mo><mfrac><mi>h</mi><mi>e</mi></mfrac><mi>ν</mi><mo>−</mo><mfrac><msub><mi>W</mi><mn>0</mn></msub><mi>e</mi></mfrac></mrow><annotation encoding="application/x-tex">U_c=\\frac{h}{e}\\nu-\\frac{W_0}{e}</annotation></semantics></math>。用 V 和 Hz 作图，斜率 h/e，纵截距 −W₀/e。':'<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub><mo>=</mo><mi>h</mi><mi>ν</mi><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">E_{k,\\max}=h\\nu-W_0</annotation></semantics></math>。用 J 和 Hz 作图，斜率 h，纵截距 −W₀。本图纵轴用 eV。')+'横截距 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>W</mi><mn>0</mn></msub><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">\\nu_0=\\frac{W_0}{h}</annotation></semantics></math>。更换阴极，直线平移，斜率不变。'
  for(let iv of [true,false]){
  let {line,dot,txt}=pen(iv?'iv':'ef'),max=iv?Math.max(10,Math.ceil(Math.max(s.sat,hold?.sat||0)/10)*10):4
  let X=x=>iv?49+(x+4.5)*55:49+x*27.5,Y=y=>iv?224-y*178/max:130-y*21
@@ -149,10 +149,10 @@ $('double').onclick=()=>set(7.5,s.p===90?15:90,2,s.w)
 $('metal').onclick=()=>set(s.f,s.p,s.u,s.w===2.3?3.1:s.w===3.1?4.5:2.3)
 $('save').onclick=()=>{hold={...s};graphs()};$('clear').onclick=()=>{hold=null;graphs()};$('kind').onchange=graphs
 $('cards').innerHTML=[
-['光子能量怎样从波长求出？','E = hν = hc/λ。真空中 c = λν。用电子伏特和纳米时，E(eV) ≈ 1240/λ(nm)。'],
-['恰好逸出意味着哪一项为零？','令 Eₖₘ = 0，得到 W₀ = hν₀ = hc/λ₀。只有 ν ≥ ν₀ 或 λ ≤ λ₀ 才达到能量门槛。阈频是下限，极限波长是上限。'],
-['怎样用频率差求最大初动能和最大初速度？','Eₖₘ = h(ν − ν₀)，vₘₐₓ = √(2Eₖₘ/mₑ)。代入千克时必须先把能量化为焦耳。速度与频率差的平方根成正比。'],
-['怎样从两次遏止电压反推普朗克常量？','同一金属，eU₁ = hν₁ − W₀，eU₂ = hν₂ − W₀。相减消去逸出功，h = e(U₂ − U₁)/(ν₂ − ν₁)。这里的 U₁、U₂ 均为遏止电压大小。'],
+['光子能量怎样从波长求出？','<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">E=h\\nu=\\frac{hc}{\\lambda}</annotation></semantics></math>。真空中 c = λν。用电子伏特和纳米时，E(eV) ≈ 1240/λ(nm)。'],
+['恰好逸出意味着哪一项为零？','令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub><annotation encoding="application/x-tex">E_{k,\\max}</annotation></semantics></math> = 0，得到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><msub><mi>λ</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">W_0=h\\nu_0=\\frac{hc}{\\lambda_0}</annotation></semantics></math>。只有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo>≥</mo><msub><mi>ν</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\\nu\\geq\\nu_0</annotation></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≤</mo><msub><mi>λ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\\lambda\\leq\\lambda_0</annotation></semantics></math> 才达到能量门槛。阈频是下限，极限波长是上限。'],
+['怎样用频率差求最大初动能和最大初速度？','<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>−</mo><msub><mi>ν</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">E_{k,\\max}=h(\\nu-\\nu_0)</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mo>max</mo></msub><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><msub><mi>E</mi><mrow><mi>k</mi><mo>,</mo><mo>max</mo></mrow></msub></mrow><msub><mi>m</mi><mi>e</mi></msub></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v_{\\max}=\\sqrt{\\frac{2E_{k,\\max}}{m_e}}</annotation></semantics></math>。代入千克时必须先把能量化为焦耳。速度与频率差的平方根成正比。'],
+['怎样从两次遏止电压反推普朗克常量？','同一金属，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>1</mn></msub><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">eU_1=h\\nu_1-W_0</annotation></semantics></math>，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><msub><mi>U</mi><mn>2</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>2</mn></msub><mo>−</mo><msub><mi>W</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">eU_2=h\\nu_2-W_0</annotation></semantics></math>。相减消去逸出功，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mfrac><mrow><mi>e</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mn>2</mn></msub><mo>−</mo><msub><mi>U</mi><mn>1</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>ν</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ν</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">h=\\frac{e(U_2-U_1)}{\\nu_2-\\nu_1}</annotation></semantics></math>。这里的 U₁、U₂ 均为遏止电压大小。'],
 ['怎样在 J、eV、V 之间换算？','e 是元电荷大小，约 1.602 × 10⁻¹⁹ C。1 eV ≈ 1.602 × 10⁻¹⁹ J。最大初动能为 2 eV 时，遏止电压为 2 V。数值相同，物理量不同。'],
 ['哪些常量值得记住？','h ≈ 6.63 × 10⁻³⁴ J·s，c ≈ 3.00 × 10⁸ m/s，mₑ ≈ 9.11 × 10⁻³¹ kg。把 hc 换算成 eV·nm，就得到常用的 1240。']
 ].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')
@@ -160,7 +160,7 @@ const qs=[
 ['红光频率低于阈频。将光强加到原来的十倍，会怎样？',['开始发射','仍不发射','等待后发射'],1,'单光子能量不变。延长照射也不改变 hν。'],
 ['同一金属，频率高于阈频且不变，光强加倍。',['遏止电压加倍','最大初动能加倍','理想饱和电流加倍'],2,'每秒光子数加倍，单光子能量不变。'],
 ['逸出功 2.0 eV，入射光子能量 3.5 eV。使电流刚好为零的 U 是多少？',['−1.5 V','+1.5 V','−3.5 V'],0,'最大初动能 1.5 eV。遏止电压大小为 1.5 V，收集极电势较低。'],
-['换成逸出功更大的金属，Eₖₘ–ν 图线如何变化？',['斜率增大','平行右移','平行左移'],1,'斜率由普朗克常量决定，横截距 W₀/h 增大。'],
+['换成逸出功更大的金属，最大初动能与频率的图线如何变化？',['斜率增大','平行右移','平行左移'],1,'斜率由普朗克常量决定，横截距 W₀/h 增大。'],
 ['极限波长为 500 nm，哪束光能使电子带着正初动能逸出？',['600 nm','500 nm','400 nm'],2,'波长越短，光子能量越高。500 nm 恰在门槛上。'],
 ['同一阴极，频率提高 2.0 × 10¹⁴ Hz，遏止电压增加 0.83 V。估算 h。',['6.64 × 10⁻³⁴ J·s','4.15 × 10⁻¹⁵ J·s','1.33 × 10⁻¹⁹ J·s'],0,'电压差除以频率差得到 h/e，再乘元电荷 e。']]
 function quiz(){
