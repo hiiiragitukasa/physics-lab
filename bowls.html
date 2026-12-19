@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>四种容器中的圆周运动 · 高中物理实验室</title>
 <style>
 *{box-sizing:border-box}body{width:min(96%,1440px);margin:20px auto 70px;background:#f1f5f7;color:#122d41;font:17px/1.65 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#006c68}a{text-decoration:none}h1{font-size:29px;margin:13px 0 5px}h2{font-size:21px;margin:6px 0}button,select{background:white;border:1px solid #c7d6de;padding:6px 13px;border-radius:9px;font:inherit;cursor:pointer;color:inherit}button:hover,button.active,#play{background:#006e68;color:white}.four,.two{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.two{grid-template-columns:1.1fr 1fr}article,details{background:white;padding:16px 19px;border-radius:14px;border:1px solid #dce5ea}canvas{display:block;width:100%;border-radius:12px;background:#10263a}p{margin:7px 0 14px}small{color:#496377;font-size:15px}input{accent-color:#007c77;flex:1}summary{font-weight:bold;cursor:pointer}math{font-family:"Cambria Math",math;font-size:1.12em}math[display=block]{font-size:1.3em;background:#edf6fa;padding:12px 0;border-radius:10px;margin:12px 0}details{margin:12px 0}.card{padding:9px;background:white;text-align:left;min-width:0}.card.chosen{box-shadow:0 0 0 2px #008780}.card:hover{background:#e2f5f1;color:#122d41}.card strong{display:block;margin:2px 5px 8px}.counts{display:block;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;margin-top:7px}.strip{padding:10px 15px;background:#e2efef;border-radius:10px}table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #dfebee}#choices button{text-align:left;font-size:16px}#result{font-weight:bold;color:#006e68}#view{margin-left:auto}#view button{font-size:15px}#clock{min-width:90px}label{margin:6px 0}#names button{padding:4px 11px}
-</style>
+.conegrid{display:grid;grid-template-columns:2.2fr 1fr;gap:16px;align-items:center}.conegrid>*{min-width:0}#cone{margin:26px 0}#cone nav{margin:12px 0}#cone td{padding:3px}#cone summary{font-size:18px}#cone math[display=block]{overflow-x:auto}#cone .two article{min-width:0}#cone a,#question a{font-size:17px}#cone canvas{max-height:510px}#modes button:nth-child(4){margin-left:auto}</style>
 <header><a href="index.html">← 高中物理实验室</a><nav style="display:flex;align-items:center;gap:18px"><b>圆周运动</b><a href="rail.html" >01　锥形车轮</a><a href="bowls.html" style="border-bottom:3px solid #08766e">02　四种容器</a></nav><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏演示</button></header>
-<h1>八个小球同时出发，哪一对能一直对齐？</h1>
+<header id="question"><h1>八个小球同时出发，哪一对能一直对齐？</h1><a href="#cone">深入探究 · 圆锥摆 ↓</a></header>
 <p>四个光滑容器的对称轴竖直。每个容器里，两颗相同的小球在不同高度做水平匀速圆周运动。先看斜视图，再切到俯视图，看谁先绕完一圈。</p>
 <nav><button id="play">暂停</button><button id="restart">同时起跑</button><button id="step">前进 0.1 s</button><select id="rate"><option value=".2">慢放 ×0.2</option><option value=".5" selected>慢放 ×0.5</option><option value="1">实时 ×1</option></select><b id="clock"></b><nav id="view"><button class="active">斜视</button><button>俯视</button><button>正视</button></nav></nav>
 <div class="four" id="cards"></div>
@@ -19,6 +19,49 @@
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>tan</mo><mi>α</mi><mo>=</mo><mfrac><mi>r</mi><mi>H</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>ω</mi><mo>=</mo><msqrt><mfrac><mi>g</mi><mi>H</mi></mfrac></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>H</mi><mi>g</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\tan\alpha=\frac{r}{H},\qquad \omega=\sqrt{\frac{g}{H}},\qquad T=2\pi\sqrt{\frac{H}{g}}</annotation></semantics></math>
 <small>α 是切线与水平线的夹角，也是支持力与竖直方向的夹角。H 越小，角速度越大。</small>
 <table><thead><tr><th>物理量</th><th style="color:#a64b06">上球</th><th style="color:#007267">下球</th></tr></thead><tbody id="values"></tbody></table><p id="explain"></p></article></div>
+<section id="cone">
+<header><h2>深入探究　·　把容器撤走，换一根绳</h2><a href="#question">↑ 回到四容器</a></header>
+<p>选中一颗球，沿它受到的支持力向上找到轴上的 O。想象在 O 系一根轻绳，另一端拴住小球。保持原来的位置和切向速度，撤去容器。绳的拉力能否刚好接替原来的支持力？</p>
+<article>
+<nav id="modes"><button class="active">与容器同步</button><button>固定绳长 ℓ</button><button>固定高度 H</button><button id="cpause">暂停</button><button id="cstart">重新起跑</button></nav>
+<nav id="linkbar"><select id="which" aria-label="选择容器"><option>甲 · 半球面</option><option>乙 · 圆锥面</option><option selected>丙 · 旋转抛物面</option><option>丁 · 喇叭面</option></select><select id="whichBall" aria-label="选择小球"><option>上球</option><option>下球</option></select><label>轨道半径<input id="cr" type="range" step=".01"><b id="crv"></b></label></nav>
+<label id="anglebar" style="display:none">绳与竖直方向夹角 α<input type="range" id="angle" min="10" max="70" value="45"><b id="angleval"></b></label>
+<div class="conegrid"><div><canvas id="pendulum" width="1680" height="820"></canvas><small>左图斜视，右图为随球转动的径向剖面，力按地面惯性系分析。白色和橙色为实际受力，青色虚线为分量。图形自动缩放，长度以读数为准。</small></div>
+<div><h2 id="modeTitle"></h2><table><tbody id="numbers"></tbody></table><p id="predict"></p></div></div>
+</article>
+<div class="two">
+<article><h2>01　绳、半径和高度分别是哪一段？</h2>
+<p>圆锥摆的摆球在水平圆周上匀速运动。绳扫出圆锥面，悬点 O 固定，圆心 C 在 O 的正下方。绳长 ℓ 是斜边，轨道半径 r 是水平边，高度 H 是竖直边。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mo>ℓ</mo><mo>sin</mo><mi>α</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mo>=</mo><mo>ℓ</mo><mo>cos</mo><mi>α</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>tan</mo><mi>α</mi><mo>=</mo><mfrac><mi>r</mi><mi>H</mi></mfrac></mrow><annotation encoding="application/x-tex">r=\ell\sin\alpha,\qquad H=\ell\cos\alpha,\qquad \tan\alpha=\frac rH</annotation></semantics></math>
+<p>摆球的速度沿圆周切线，始终垂直于绳。重力与拉力均不做功，速率保持不变。速度方向不断改变，因此仍有加速度。</p>
+<p><b>注意两个圆心。</b> O 是悬点，C 才是水平圆周的圆心。向心加速度指向 C，拉力指向 O。</p></article>
+<article><h2>02　从两个力推出周期</h2>
+<p>用 F 表示绳的拉力，T 表示周期。竖直加速度为零，水平合力恰好提供向心力。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>cos</mo><mi>α</mi><mo>=</mo><mi>m</mi><mi>g</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>F</mi><mo>sin</mo><mi>α</mi><mo>=</mo><mi>m</mi><msup><mi>ω</mi><mn>2</mn></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">F\cos\alpha=mg,\qquad F\sin\alpha=m\omega^2r</annotation></semantics></math>
+<p>两式相除，质量和拉力一起消掉。用几何关系代入，在非零半径下约去 r。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ω</mi><mn>2</mn></msup><mi>r</mi><mo>=</mo><mi>g</mi><mo>tan</mo><mi>α</mi><mo>=</mo><mi>g</mi><mfrac><mi>r</mi><mi>H</mi></mfrac></mrow><annotation encoding="application/x-tex">\omega^2r=g\tan\alpha=g\frac{r}{H}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><msqrt><mfrac><mi>g</mi><mi>H</mi></mfrac></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mi>H</mi><mi>g</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\omega=\sqrt{\frac{g}{H}},\qquad T=2\pi\sqrt{\frac{H}{g}}</annotation></semantics></math>
+<p>质量翻倍，所需拉力也翻倍，周期不变。向心力是这两个力的合力，不能再给摆球额外加一个向心力。</p></article></div>
+<details><summary>03　半径越大，周期就越短吗？先问固定了什么</summary>
+<p><b>固定绳长。</b> 选择“固定绳长 ℓ”，把夹角从 30° 调到 60°。半径增大，高度减小，角速度增大，周期缩短。拉力的竖直分量始终等于重力，因此绳越斜，拉力越大。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mrow><mo>ℓ</mo><mo>cos</mo><mi>α</mi></mrow><mi>g</mi></mfrac></msqrt><mo>,</mo><mspace width="1.0em"></mspace><mi>F</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi></mrow><mrow><mo>cos</mo><mi>α</mi></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>v</mi><mo>=</mo><msqrt><mrow><mi>g</mi><mi>r</mi><mo>tan</mo><mi>α</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">T=2\pi\sqrt{\frac{\ell\cos\alpha}{g}},\quad F=\frac{mg}{\cos\alpha},\quad v=\sqrt{gr\tan\alpha}</annotation></semantics></math>
+<p><b>固定高度。</b> 切换到“固定高度 H”，再做同样的操作。此时要换更长的绳，角速度和周期不变。半径翻倍，线速度与向心加速度都翻倍。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>r</mi><msqrt><mfrac><mi>g</mi><mi>H</mi></mfrac></msqrt><mo>,</mo><mspace width="2.0em"></mspace><mi>a</mi><mo>=</mo><mfrac><mrow><mi>g</mi><mi>r</mi></mrow><mi>H</mi></mfrac></mrow><annotation encoding="application/x-tex">v=r\sqrt{\frac gH},\qquad a=\frac{gr}{H}</annotation></semantics></math>
+<p>这正是丙的情况。它对应一组高度相同、绳长不同、悬点也不同的圆锥摆。切换上球与下球，比较 H 和 ℓ 的读数。</p></details>
+<details><summary>04　给定绳长和角速度，任意转速都能撑开圆锥吗？</summary>
+<p>把周期公式倒过来。非零半径要求绳与竖直方向的夹角在 0° 和 90° 之间。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>cos</mo><mi>α</mi><mo>=</mo><mfrac><mi>g</mi><mrow><msup><mi>ω</mi><mn>2</mn></msup><mo>ℓ</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>ω</mi><mo>&gt;</mo><msqrt><mfrac><mi>g</mi><mo>ℓ</mo></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\cos\alpha=\frac{g}{\omega^2\ell},\qquad \omega&gt;\sqrt{\frac g\ell}</annotation></semantics></math>
+<p>等号只对应半径趋于零的极限。绳恰好竖直时，摆球在最低点静止，不能给它指定绕轴转一圈的周期。夹角趋于 90° 时，维持竖直平衡需要无限大的拉力，有限强度的绳做不到。</p>
+<p>给定绳长和夹角，还必须给球恰当的水平切向初速度。只把球拉到相应位置然后松手，球会在竖直平面内来回摆动。动画调节参数时，会重新设置满足匀速圆周运动的初速度。</p></details>
+<details><summary>05　和单摆有什么关系？为什么两个周期公式长得这么像？</summary>
+<p>单摆在竖直平面内往复运动，速率不断改变，圆锥摆的球沿水平圆周运动，速率不变。圆锥摆投影到任一水平直径上，投影点严格做简谐运动。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><msub><mi>φ</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mi>x</mi></msub><mo>=</mo><mi>−</mi><mfrac><mi>g</mi><mi>H</mi></mfrac><mi>x</mi></mrow><annotation encoding="application/x-tex">x(t)=r\cos(\omega t+\varphi_0),\qquad a_x=-\frac gH x</annotation></semantics></math>
+<p>圆锥摆夹角很小时，H 接近 ℓ，因此其周期趋近于同绳长单摆的小角度周期。圆锥摆的高度公式在理想匀速圆周运动中是精确的，单摆的这个公式则需要小角度近似。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>→</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><mo>ℓ</mo><mi>g</mi></mfrac></msqrt><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>→</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_{\mathrm{cone}}\longrightarrow 2\pi\sqrt{\frac{\ell}{g}}\quad(\alpha\to0)</annotation></semantics></math></details>
+<details><summary>06　课堂追问：剪断绳的一瞬间，球会沿半径飞出去吗？</summary>
+<p>剪断前的速度沿水平切线。剪断瞬间，位置和速度连续，拉力消失，加速度立即变为竖直向下的 g。忽略空气阻力，随后做平抛运动。俯视轨迹是圆在断点处的切线。</p>
+<p>再回到原题。光滑容器的支持力与这根等效绳的拉力大小相同、方向相同。这个替换只保证所研究的水平圆周运动相同。若受到扰动，容器与绳的约束不同，后续轨迹未必相同。</p></details>
+</section>
 <details><summary>统一推导　·　没有细绳，为什么也能按圆锥摆分析？</summary>
 <p>光滑内壁只施加沿法线的支持力 N。小球在水平面内运动，竖直加速度为零，水平方向的合力指向圆心。向心力就是支持力的水平分量，不要再画第三个力。</p>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>cos</mo><mi>α</mi><mo>=</mo><mi>m</mi><mi>g</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>N</mi><mo>sin</mo><mi>α</mi><mo>=</mo><mi>m</mi><msup><mi>ω</mi><mn>2</mn></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">N\cos\alpha=mg,\qquad N\sin\alpha=m\omega^2r</annotation></semantics></math>
@@ -100,12 +143,12 @@ function diagram(){
  })
 }
 const reason=['球心是共同的 O。上球离球心水平面更近，H 更小。','两处切线平行，向心加速度大小相等。','看两条竖线。虽然半径不同，两个 H 一样长。','上球所在处更平缓，半径也更大，H 因而更大。']
-function info(){
+function info(){setupCone();
  diagram();$('title').textContent=titles[sel]+'　实时对比';$('explain').textContent=reason[sel]
  $('values').innerHTML=[['H','等效高度 / m'],['a','加速度大小 / (m/s²)'],['w','角速度 / (rad/s)'],['T','周期 / s'],['v','线速度 / (m/s)']].map(([k,l])=>'<tr><td>'+l+'</td>'+balls[sel].map(b=>'<td>'+b[k].toFixed(3)+'</td>').join('')+'</tr>').join('')
  for(let i=0;i<4;i++){$('card'+i).classList.toggle('chosen',sel===i);$('n'+i).classList.toggle('active',sel===i)}
 }
-function render(){titles.forEach((_,i)=>orbit(i));$('clock').textContent=t.toFixed(2)+' s'}
+function render(){drawCone();titles.forEach((_,i)=>orbit(i));$('clock').textContent=t.toFixed(2)+' s'}
 function reset(){
  t=0;radii=[+$('high').value,+$('low').value];balls=titles.map((_,i)=>radii.map(r=>ball(i,r)))
  $('hi').textContent=radii[0].toFixed(2)+' m';$('lo').textContent=radii[1].toFixed(2)+' m';info();render()
@@ -114,12 +157,67 @@ titles.forEach((name,i)=>{
  let card=document.createElement('button');card.className='card';card.id='card'+i;card.innerHTML='<strong>'+name+'</strong><canvas width="620" height="520" id="c'+i+'"></canvas><span class="counts" id="count'+i+'"></span>';$('cards').append(card)
  let n=document.createElement('button');n.id='n'+i;n.textContent=name[0];$('names').append(n);card.onclick=n.onclick=()=>{sel=i;info()}
 })
-function run(v){playing=v;$('play').textContent=v?'暂停':'继续'}
-$('play').onclick=()=>run(!playing);$('restart').onclick=()=>{reset();run(true)};$('step').onclick=()=>{run(false);t+=.1;render()}
+function run(v){$('cpause').textContent=v?'暂停':'继续';playing=v;$('play').textContent=v?'暂停':'继续'}
+$('play').onclick=()=>run(!playing);$('restart').onclick=()=>{reset();run(true)};$('step').onclick=()=>{run(false);t+=.1;ct+=.1;render()}
 $('high').oninput=$('low').oninput=reset
 for(let id of ['normal','forces','tan'])$(id).onchange=diagram
 document.querySelectorAll('#view button').forEach((btn,i,arr)=>btn.onclick=()=>{view=i;arr.forEach(b=>b.classList.toggle('active',b===btn));render()})
 document.querySelectorAll('#choices button').forEach((btn,i)=>btn.onclick=()=>{sel=i;info();$('result').textContent=['A 错。','B 错。','C 正确。两球角速度相同，周期相等。','D 错。'][i]+reason[i]})
-function frame(now){if(playing){t+=Math.min(80,now-last)/1000*+$('rate').value;render()}last=now;requestAnimationFrame(frame)}
+function frame(now){if(playing){let dt=Math.min(80,now-last)/1000*+$('rate').value;t+=dt;ct+=dt;render()}last=now;requestAnimationFrame(frame)}
+let mode=0,ct=0,con
+function setupCone(){
+ const j=$('whichBall').selectedIndex,source=$(j?'low':'high'),a=+$('angle').value*Math.PI/180
+ $('which').selectedIndex=sel
+ for(let key of ['min','max','value'])$('cr')[key]=source[key]
+ $('crv').textContent=(+source.value).toFixed(2)+' m'
+ $('angleval').textContent=$('angle').value+'°'
+ $('linkbar').style.display=mode?'none':'flex'
+ $('anglebar').style.display=mode?'flex':'none'
+ let H=mode===1?Math.cos(a):.5,r=H*Math.tan(a)
+ if(!mode)({r,H}=balls[sel][j])
+ let L=Math.hypot(H,r),w=Math.sqrt(g/H),s=r/H
+ con={r,H,L,w,s}
+ $('modeTitle').textContent=mode===1?'同一根 1 m 的绳':mode===2?'相同的 0.5 m 高度':titles[sel]+(j?' · 下球':' · 上球')
+ $('numbers').innerHTML=[['夹角 α / °',Math.atan(s)*180/Math.PI],['绳长 ℓ / m',L],['半径 r / m',r],['高度 H / m',H],['拉力与重力比 F/(mg)',L/H],['角速度 ω / (rad/s)',w],['周期 T / s',TAU/w],['线速度 v / (m/s)',w*r],['加速度 a / (m/s²)',g*s]].map(([k,v])=>'<tr><td>'+k+'</td><td><b>'+v.toFixed(3)+'</b></td></tr>').join('')
+ $('predict').textContent=mode===1?'增大夹角时，观察悬点到轨道平面的距离如何缩短。':mode===2?'增大夹角时，绳变长了。留意周期是否改变。':'与上方选中的球同相位、同周期。'+reason[sel]
+ drawCone()
+}
+function drawCone(){
+ const {r,H,L,w,s}=con,{line,dot,txt,c}=pen('pendulum',840,410),orange='#ffb365',mint='#53e3cd',gray='#99aec7'
+ const K=Math.min(159/r,244/H),R=K*r,h=K*H,ang=w*(mode?ct:t)+Math.PI,cy=85+h*.93
+ const at=a=>[207+R*Math.cos(a),cy+.32*R*Math.sin(a)]
+ const path=(f)=>Array.from({length:81},(_,i)=>f(i/80))
+ function arrow(x,y,u,v,col){let z=Math.atan2(v,u),X=x+u,Y=y+v;line([[x,y],[X,Y]],col,3);line([[X-9*Math.cos(z-.45),Y-9*Math.sin(z-.45)],[X,Y],[X-9*Math.cos(z+.45),Y-9*Math.sin(z+.45)]],col,2.5)}
+ txt(18,29,'空间运动 · 绳扫出圆锥面');txt(448,29,'径向剖面 · 分解拉力');line([[418,15],[418,396]],'#344e65')
+ for(let i=0;i<40;i++)line([[207,85],at(i*TAU/40)],'#274359',1)
+ line([[207,85],[207,cy]],gray,2,[5,4])
+ line(path(u=>at(Math.PI*u)),mint,2);line(path(u=>at(Math.PI*(1+u))),mint,1.5,[5,5])
+ let [x,y]=at(ang)
+ line([[207,cy],[x,y]],mint,2,[6,4]);line([[207,85],[x,y]],orange,3)
+ dot(207,85,5,'white');dot(207,cy,4,mint);txt(198,69,'O');txt(184,cy+8,'C',mint)
+ arrow(x,y,-32*Math.sin(ang),10.24*Math.cos(ang),'#ffde81');dot(x,y,9,orange)
+ const X=545,Y=95,B=X+R,D=Y+h,a=Math.atan(s)
+ line([[X,Y],[X,D],[B,D]],gray,1.6,[5,4]);line([[X,Y],[B,D]],'#b4cad9',2)
+ line([[X,D-10],[X+10,D-10],[X+10,D]],gray)
+ line(path(u=>[X+27*Math.sin(a*u),Y+27*Math.cos(a*u)]),mint,1.8)
+ txt(X+37*Math.sin(a/2),Y+42*Math.cos(a/2),'α',mint)
+ dot(X,Y,5,'white');txt(X-8,Y-13,'O');txt(X-19,D+6,'C',mint)
+ txt(X-32,Y+h*.5,'H',gray,19);txt(X+R/2-6,D+25,'r',gray,19);txt(X+R*.5+12,Y+h*.5-7,'ℓ',gray,21)
+ const f=Math.min(54,105/s,h*.74)
+ line([[B,D],[B,D-f],[B-f*s,D-f]],mint,2,[4,3])
+ arrow(B,D,0,f,'white');arrow(B,D,-f*s,-f,orange)
+ dot(B,D,7,orange);txt(B+12,D+f,'mg');txt(B-f*s-18,D-f-7,'F',orange,19)
+ txt(455,390,'水平分量 F sin α 指向圆心 C',mint,16)
+}
+$('which').onchange=()=>{sel=$('which').selectedIndex;info()}
+$('whichBall').onchange=setupCone
+$('cr').oninput=()=>{$($('whichBall').selectedIndex?'low':'high').value=$('cr').value;reset()}
+$('angle').oninput=()=>{ct=0;setupCone()}
+const tabs=Array.from($('modes').querySelectorAll('button')).slice(0,3)
+tabs.forEach((btn,i)=>btn.onclick=()=>{mode=i;ct=0;tabs.forEach(b=>b.classList.toggle('active',b===btn));setupCone()})
+$('cpause').onclick=()=>run(!playing)
+$('cstart').onclick=()=>{ct=0;reset();run(true)}
+
 reset();requestAnimationFrame(frame)
 </script></html>
+
