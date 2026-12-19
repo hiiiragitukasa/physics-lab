@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><title>锥形车轮如何过弯 · 高中物理实验室</title>
+<style>
+*{box-sizing:border-box}body{width:min(96%,1370px);margin:20px auto 70px;background:#f1f5f7;color:#122d41;font:17px/1.7 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a,b,summary{color:#006c68}a{text-decoration:none}h1{font-size:30px;margin:9px 0}h2{font-size:21px;margin:4px 0 10px}button{background:white;border:1px solid #c7d6de;padding:7px 14px;border-radius:9px;font:inherit;cursor:pointer;color:inherit}button:hover,#play{background:#006e68;color:white}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}article,details{background:white;padding:17px 21px;border-radius:15px;border:1px solid #dce5ea}canvas{display:block;width:100%;border-radius:12px;background:#10263a}p{margin:9px 0}small{color:#4b6578;font-size:14px}input{accent-color:#007c77;flex:1;min-width:85px}#offset{width:100%;display:block;margin:12px 0}#status{background:#e1f4ef;padding:10px 14px;border-radius:9px;font-weight:bold}summary{font-weight:bold;cursor:pointer}math{font-family:"Cambria Math",math;font-size:1.15em}math[display=block]{font-size:1.35em;background:#edf6fa;padding:15px 0;border-radius:10px;margin:12px 0}details{margin:12px 0}#choices{display:flex;gap:12px;margin:12px 0}#choices button{flex:1;padding:14px}#choices math{margin-left:12px;font-size:1.35em}#choices .yes{background:#007569;color:white}output{font-variant-numeric:tabular-nums}
+</style>
+<header><a href="index.html">← 高中物理实验室　/　03　圆周运动</a><small>2025 江西高考题 · 锥形轮对</small><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏演示</button></header>
+<h1>两轮转得一样快，外轮怎样多走一段路？</h1>
+<nav><button id="play">暂停</button><button id="start">从头看</button><button id="center">居中入弯</button><button id="fit">匹配所需横移</button><button id="limit">临界弯道</button><button id="tight">弯道过急</button><label><input type="checkbox" id="ref" checked>显示辅助线</label></nav>
+<div class="pair">
+<article><h2>① 俯视 · 同一转角，外轨更长</h2><canvas id="topview" width="1200" height="610"></canvas>
+<label>弯道半径 R <input id="radius" type="range" min="75" max="450" step="5" value="200"><b id="rv"></b></label>
+<small>拖动进度，观察两个轮子同步转动。轨距与弯曲程度夸大显示。</small>
+<label>轮对转角<input id="progress" type="range" min="0" max="360" value="0"><output id="deg"></output></label></article>
+<article><h2>② 正视剖面 · 轨距固定，轮对横移</h2><canvas id="cross" width="1200" height="610"></canvas>
+<label for="offset">← 向外轨移动 <b id="xv"></b> 向内轨移动 →</label>
+<input type="range" id="offset" min="-50" max="50" value="0" step=".1" dir="rtl">
+<small>以向外为正。拖动滑块或直接拖动上图轮轴。轨头按接触点高度绘制，锥度与横移放大示意，读数按题设小角近似计算。</small></article></div>
+<article><header><h2>③ 把两条弧展开，比较「外轮比内轮多走多少」</h2><small>橙色为轨道要求，青色为轮对提供</small></header>
+<canvas id="compare" width="2400" height="216"></canvas><p id="status"></p>
+<small>示例参数取轨距 L = 1.50 m，正常接触直径 D = 1.00 m，圆锥顶角 θ = 0.10 rad，横移上限 Δx = 50 mm。动画按中线前进距离匹配轮对转角，失配时只比较所需和可提供的路程差，不模拟实际滑动动力学。</small></article>
+<details><summary>读题与预判　·　为什么要忽略离心问题？</summary>
+<p>两车轮刚性连接，轴水平，轨道位于水平面内。本题只研究纯滚动的几何条件，不需要列向心力方程。R 是两轨中线到弯道圆心的距离。正常直行时，两轮与钢轨接触处的直径均为 D。</p>
+<p>先选“居中入弯”。两轮每圈滚出的路程相同，外轨却更长。接着把轮对往左拖，盯住固定的钢轨，看轮子哪一段移到了接触点。最后减小 R，试试什么时候把轮对推到最左也不够。</p></details>
+<h2>先选答案　·　不打滑且横移不超过 Δx，最小转弯半径是多少？</h2>
+<div id="choices"><button>A　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mn>2</mn><mi>L</mi><mi>D</mi></mrow><mrow><mi>θ</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{2LD}{\theta\Delta x}</annotation></semantics></math></button><button>B　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mi>θ</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{LD}{\theta\Delta x}</annotation></semantics></math></button><button>C　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mn>2</mn><mi>θ</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{LD}{2\theta\Delta x}</annotation></semantics></math></button><button>D　<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mn>4</mn><mi>θ</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac><annotation encoding="application/x-tex">\frac{LD}{4\theta\Delta x}</annotation></semantics></math></button></div><p id="feedback"></p>
+<details><summary>第一步　·　顶角、半径、直径，这三个地方的 2 怎么处理？</summary>
+<p>设轮对向外横移 x。轮缘靠内，踏面靠轮缘的一端较粗。轮轴向左时，固定的外轨接触到外轮上更粗的位置，内轨接触到内轮上更细的位置。圆锥母线与轴线的夹角是顶角的一半。</p>
+<svg viewBox="0 0 650 214" style="display:block;max-width:700px;margin:auto;background:#10263a;border-radius:12px" fill="#e4effa" font-size="17">
+<path d="M70 17L550 107L70 197Z" fill="#23475c" stroke="#ffbd70" stroke-width="2"/>
+<path d="M42 107H608M70 17H260V53" stroke="#b3c4d3" stroke-dasharray="5 4" fill="none"/>
+<path d="M70 17V197M260 53V161M260 17V53" stroke="#59e0cb" stroke-width="2"/>
+<path d="M350 69.5Q342 88 350 107" stroke="white" fill="none"/>
+<text x="365" y="99">θ/2</text><text x="563" y="97">轴线</text><text x="271" y="39">δr</text><text x="146" y="44">x</text><text x="99" y="144">直径较大</text><text x="274" y="138">直径较小</text></svg>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>r</mi><mo>=</mo><mi>x</mi><mo>tan</mo><mfrac><mi>θ</mi><mn>2</mn></mfrac><mo>≈</mo><mfrac><mrow><mi>x</mi><mi>θ</mi></mrow><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>δ</mi><mi>D</mi><mo>=</mo><mn>2</mn><mi>δ</mi><mi>r</mi><mo>≈</mo><mi>x</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">\delta r=x\tan\frac{\theta}{2}\approx\frac{x\theta}{2},\qquad \delta D=2\delta r\approx x\theta</annotation></semantics></math>
+<p>这里 δD 是<b>单个轮子</b>接触直径的变化量大小。两轮一增一减，直径差还要乘 2。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mtext mathvariant="normal">外</mtext></msub><mo>=</mo><mi>D</mi><mo>+</mo><mi>x</mi><mi>θ</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>D</mi><mtext mathvariant="normal">内</mtext></msub><mo>=</mo><mi>D</mi><mo>−</mo><mi>x</mi><mi>θ</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>D</mi><mtext mathvariant="normal">外</mtext></msub><mo>−</mo><msub><mi>D</mi><mtext mathvariant="normal">内</mtext></msub><mo>=</mo><mn>2</mn><mi>x</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">D_{\text{外}}=D+x\theta,\quad D_{\text{内}}=D-x\theta,\quad D_{\text{外}}-D_{\text{内}}=2x\theta</annotation></semantics></math>
+<p>小角近似中的角度须用弧度。若只记住“顶角要除以二”，却忘了半径变直径要乘二，就容易错选 B。</p></details>
+<details><summary>第二步　·　两个角速度不要混淆，为什么能用路程比？</summary>
+<p>整根轮轴绕弯道圆心扫过角 φ，两个接触位置对应的轨道弧长分别为 (R + L/2)φ 和 (R − L/2)φ。与此同时，两轮绕共同车轴自转相同的 n 圈。φ 和 2πn 一般不同。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>+</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>φ</mi><mo>=</mo><mi>n</mi><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>+</mo><mi>x</mi><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>R</mi><mo>−</mo><mfrac><mi>L</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>φ</mi><mo>=</mo><mi>n</mi><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>x</mi><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\left(R+\frac L2\right)\varphi=n\pi(D+x\theta),\qquad \left(R-\frac L2\right)\varphi=n\pi(D-x\theta)</annotation></semantics></math>
+<p>两式相减得到外轨多出的路程，两式取平均得到中线路程。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>φ</mi><mo>=</mo><mn>2</mn><mi>n</mi><mi>π</mi><mi>x</mi><mi>θ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mi>φ</mi><mo>=</mo><mi>n</mi><mi>π</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">L\varphi=2n\pi x\theta,\qquad R\varphi=n\pi D</annotation></semantics></math>
+<p>相除消掉转角和圈数。单看一圈就够了。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>L</mi><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mi>θ</mi></mrow><mi>D</mi></mfrac><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><msub><mi>x</mi><mtext mathvariant="normal">需</mtext></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mn>2</mn><mi>R</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{L}{R}=\frac{2x\theta}{D}\quad\Longrightarrow\quad x_{\text{需}}=\frac{LD}{2R\theta}</annotation></semantics></math>
+<p>也可直接对两式取比。纯滚动要求轨道半径比等于接触直径比。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>R</mi><mo>+</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><mrow><mi>R</mi><mo>−</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>D</mi><mo>+</mo><mi>x</mi><mi>θ</mi></mrow><mrow><mi>D</mi><mo>−</mo><mi>x</mi><mi>θ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{R+L/2}{R-L/2}=\frac{D+x\theta}{D-x\theta}</annotation></semantics></math></details>
+<details><summary>第三步　·　为什么最大横移对应最小半径？</summary>
+<p>弯越急，单位中线路程所需补偿的内外轨路程差越大。横移量有上限，代入不等式即可。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mn>2</mn><mi>R</mi><mi>θ</mi></mrow></mfrac><mo>≤</mo><mi>Δ</mi><mi>x</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>R</mi><mo>≥</mo><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mn>2</mn><mi>θ</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{LD}{2R\theta}\leq\Delta x\quad\Longrightarrow\quad R\geq\frac{LD}{2\theta\Delta x}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><menclose notation="box"><mrow><msub><mi>R</mi><mo>min</mo></msub><mo>=</mo><mfrac><mrow><mi>L</mi><mi>D</mi></mrow><mrow><mn>2</mn><mi>θ</mi><mi>Δ</mi><mi>x</mi></mrow></mfrac></mrow></menclose><annotation encoding="application/x-tex">\boxed{R_{\min}=\frac{LD}{2\theta\Delta x}}</annotation></semantics></math>
+<p><b>选 C。</b> 示例中 R = 200 m 需要向外横移 37.5 mm，R = 150 m 恰好需要 50 mm。到 R = 100 m 时需要 75 mm，超出允许范围。</p>
+<p>反过来检查：轨距增大，所需半径增大。锥度增大或允许横移量增大，能通过的弯就更急。若换成圆柱轮，θ 趋于零，两个等径轮无法靠横移补偿路程差。</p></details>
+<script>
+const $=id=>document.getElementById(id),pi=Math.PI
+let q=0,run=true,last=performance.now(),R,x,need
+function tools(id,w,h){
+ const c=$(id).getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h)
+ const line=(p,color,width=2,d=[])=>{c.beginPath();p.forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.strokeStyle=color;c.lineWidth=width;c.setLineDash(d);c.stroke();c.setLineDash([])}
+ const txt=(a,b,v,col='#e4effa',size=17)=>{c.font='500 '+size+'px system-ui';c.fillStyle=col;c.fillText(v,a,b)}
+ const dot=(a,b,r,col)=>{c.beginPath();c.arc(a,b,r,0,2*pi);c.fillStyle=col;c.fill()}
+ return {c,line,txt,dot}
+}
+const orange='#ffbd70',teal='#59e0cb',gray='#92aec6'
+function plan(){
+ let {c,line,txt,dot}=tools('topview',600,305)
+ let r=200+R*.53,span=1.05*270/r,C=273+r
+ function point(d,t){let a=(t-.5)*span;return [C-(r+d)*Math.cos(a),151-(r+d)*Math.sin(a)]}
+ for(let i=0;i<=18;i++)line([point(83,i/18),point(-83,i/18)],'#344b60',8)
+ for(let d of [55,-55]){
+ let pts=Array.from({length:101},(_,i)=>point(d,i/100))
+ line(pts,gray,5);line(pts.slice(0,Math.floor(q*100)+1),d>0?orange:teal,6)
+ }
+ if($('ref').checked){
+ line(Array.from({length:101},(_,i)=>point(0,i/100)),gray,1.6,[5,5])
+ line([point(88,q),point(-150,q)],gray,1.4,[5,5])
+ }
+ let [a,b]=point(0,q);c.save();c.translate(a,b);c.rotate((q-.5)*span);c.translate(-x*.22,0)
+ line([[-75,0],[75,0]],'#e2eaf3',9)
+ for(let side of [-1,1]){
+ c.fillStyle='#72869d';c.fillRect(55*side-17,-18,34,36)
+ c.fillStyle=side<0?orange:teal;c.fillRect(55*side-17,13*Math.sin(q*2*pi)-2,34,4)
+ }c.restore()
+ txt(17,36,'外轨',orange,20);txt(17,63,'R + L/2',orange)
+ txt(455,36,'内轨',teal,20);txt(455,63,'R − L/2',teal)
+ txt(452,153,'圆心方向 →',gray,16)
+ for(let j=0;j<2;j++){let a=j?510:73;dot(a,225,34,'#435e77');dot(a,225,28,'#10263a');line([[a,225],[a+26*Math.sin(q*2*pi),225-26*Math.cos(q*2*pi)]],j?teal:orange,4);dot(a,225,4,'white');txt(a-38,283,j?'内轮自转':'外轮自转',gray,16)}
+}
+function cross(){
+ let {c,line,txt,dot}=tools('cross',600,305)
+ let shift=-x*.76
+ line([[105+shift,138],[495+shift,138]],'#b3c4d3',17)
+ for(let i of [-1,1]){
+ let a=300+166*i,b=a+shift,col=i<0?orange:teal
+ let y=z=>138+69-i*(z-b)*.28
+ c.fillStyle='#435e77';c.beginPath();c.moveTo(b-66,y(b-66));c.lineTo(b+66,y(b+66));c.lineTo(b+66,276-y(b+66));c.lineTo(b-66,276-y(b-66));c.closePath();c.fill()
+ for(let sign of [-1,1])line([b-66,b+66].map(z=>[z,138+sign*(y(z)-138)]),col,3)
+ line([[b-i*67,40],[b-i*67,236]],'#c1d2df',9)
+ if($('ref').checked){
+ line([[b,62],[b,218]],gray,1.5,[4,4])
+ line([[b-66,138],[b+66,138]],gray,1.5,[5,3])
+ line([[a,276-y(a)],[a,y(a)]],col,2)
+ dot(a,276-y(a),4,col)
+ }
+ c.fillStyle='#8ba6bd';c.fillRect(a-6,y(a),12,256-y(a));c.fillRect(a-28,252,56,6);c.fillRect(a-14,y(a)+4,28,7)
+ dot(a,y(a),6,col);
+ txt(a-90,26,(i<0?'外轮  ':'内轮  ')+(1000-i*x*.1).toFixed(2)+' mm',col,17)
+ txt(a-22,287,i<0?'外轨':'内轨',col)
+ }
+ txt(251,48,'固定轮轴',gray)
+ if(shift){let e=300+shift;line([[300,93],[e,93]],'white');line([[e-Math.sign(shift)*7,88],[e,93],[e-Math.sign(shift)*7,98]],'white')}
+ txt(262,183,'同轴同转',gray)
+ txt(247,246,'接触直径差',gray)
+ txt(254,272,(.2*x).toFixed(2)+' mm',teal,19)
+}
+function compare(){
+ let {line,txt}=tools('compare',1200,108)
+ let A=pi*1500/R*q,B=pi*.2*x*q
+ for(let i=0;i<2;i++){let y=30+i*48,v=i?B:A,col=i?teal:orange;txt(18,y+6,i?'轮对提供':'弯道要求',col,19);line([[130,y],[1000,y]],'#29435b',9);line([[430,y],[430+v*8.7,y]],col,12);txt(1030,y+6,v.toFixed(2)+' mm',col,20)}
+ line([[430,10],[430,98]],gray,1.5);txt(402,60,'0',gray)
+}
+function render(){plan();cross();compare();$('progress').value=q*360;$('deg').textContent=Math.round(q*360)+'°'}
+function sync(){
+ R=+$('radius').value;x=+$('offset').value;need=7500/R
+ $('rv').textContent=R+' m';$('xv').textContent=(x===0?'居中':x>0?'向外 ':'向内 ')+Math.abs(x).toFixed(1)+' mm'
+ let diff=pi*(1500/R-.2*x)
+ $('status').textContent='需要向外横移 '+need.toFixed(2)+' mm。'+(need>50?'已超出 50 mm 上限。即使移到最外侧也无法纯滚动。':Math.abs(diff)<.032?'两侧路程匹配（按 0.1 mm 调节精度）。':(diff>0?'每圈还差 ':'每圈多补了 ')+Math.abs(diff).toFixed(2)+' mm。'+(diff>0?'试着向左拖动轮轴。':'向右移回一点。'))
+ $('status').style.background=need>50?'#ffe9dd':Math.abs(diff)<.032?'#d9f6ed':'#fff2d9'
+ render()
+}
+function pause(v){run=!v;$('play').textContent=run?'暂停':'继续'}
+function demo(r,d){$('radius').value=r;$('offset').value=d;q=0;pause(false);sync()}
+$('radius').oninput=$('offset').oninput=$('ref').onchange=sync
+$('progress').oninput=()=>{pause(true);phase=q=+$('progress').value/360;render()}
+$('play').onclick=()=>pause(run);$('start').onclick=()=>demo(R,x);$('center').onclick=()=>demo(200,0);$('limit').onclick=()=>demo(150,50);$('tight').onclick=()=>demo(100,50);$('fit').onclick=()=>demo(R,Math.min(50,need))
+let el=$('cross'),origin,init
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);origin=e.clientX;init=x}
+el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId)){$('offset').value=init-(e.clientX-origin)*600/el.clientWidth/.76;sync()}}
+el.style.cursor='ew-resize'
+document.querySelectorAll('#choices button').forEach((btn,i)=>btn.onclick=()=>{btn.classList.toggle('yes',i===2);$('feedback').textContent=['检查顶角与母线夹角，以及单轮直径与半径的关系。','你可能只算了一只轮子的直径变化。另一只也在变。','正确。两轮的接触直径差约为 2θx，横移达到上限时半径最小。','检查是否把圆锥顶角直接当成了母线与轴线的夹角。'][i]})
+let phase=0
+function step(now){if(run){if(q===0)phase=0;phase+=Math.min(60,now-last)/6500;if(phase>1.25)phase=0;q=Math.min(1,phase);render()}last=now;requestAnimationFrame(step)}
+sync();requestAnimationFrame(step)
+</script></html>
