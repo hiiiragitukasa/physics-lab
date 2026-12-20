@@ -78,7 +78,12 @@ function draw(local,o){
  if(local){let offset=(o.s[0]*scale)%42;for(let x=0;x<895;x+=42)line([[x-offset,y],[x-offset-9,y+9]],G);txt([15,29],'地面向左移动',E);txt([15,55],'P 绕 C 顺时针转动',B)}
  else {txt([ox-13,oy+27],'O');if(k===1){txt(add(P(point(.5)),[-6,-19]),'A');txt(add(P(point(1)),[-6,27]),'B')}}
  dot(C,r,'#27718b33');c.beginPath();c.arc(...C,r,0,2*pi);c.strokeStyle='#86b2cb';c.lineWidth=3;c.stroke()
- for(let i=0;i<8;i++){let z=i*pi/4-q*2*pi;line([C,add(C,[r*Math.cos(z),r*Math.sin(z)])],'#51788f',1.4)}
+ // Rotate the actual screen-space radius CP so the spokes stay locked to P.
+ const dx=p[0]-C[0],dy=p[1]-C[1]
+ for(let i=1;i<8;i++){
+   const z=i*pi/4,co=Math.cos(z),si=Math.sin(z)
+   line([C,add(C,[dx*co-dy*si,dx*si+dy*co])],'#51788f',1.4)
+ }
  line([C,p],B,2);dot(C,5,E);txt(add(C,[-9,-12]),'C',E)
  if(!local&&$('arrows').checked)arrow(C,[44/(1+k),0],E)
  }else if(mode===1){
