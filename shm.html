@@ -215,7 +215,7 @@ const stateW=(x,s)=>[amp*Math.cos(theta(x,s)),-amp*Math.sin(theta(x,s))]
 function showWave(){
  let {line,dot,arrow,txt}=pen('profile'),X=x=>60+90*x,Y=y=>129-154*y
  for(let j=0;j<=12;j++){line([[X(j),38],[X(j),216]],'#25455b',1);txt(X(j)-6,239,j,gray,15)}
- line([[50,129],[1152,129]],gray);txt(8,26,'y / m',gold);txt(1150,239,'x / m')
+ line([[50,129],[1152,129]],gray);txt(8,26,'y / m',gold);txt(1147,117,'x / m',white,14)
  arrow(600-dir*65,20,dir*130,0,white);txt(688,25,dir>0?'向右传播':'向左传播')
  if($('wref').checked)line(seq(600,a=>[X(12*a),Y(stateW(12*a,0)[0])]),'#668196',1.5,[5,6])
  if(!$('solo').checked)line(seq(600,a=>[X(12*a),Y(stateW(12*a,u)[0])]),cyan,2.4)
