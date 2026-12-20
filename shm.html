@@ -110,7 +110,7 @@ const $=id=>document.getElementById(id),tau=2*Math.PI,gold='#ffce69',cyan='#60e3
 let A=.8,w=2,t=0,run=true,last=performance.now()
 const fmt=n=>(Math.abs(n)<.0005?0:n).toFixed(2),P=a=>[A*Math.cos(a),-w*A*Math.sin(a)]
 function pen(id){
- const c=$(id).getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,800,540)
+ const c=$(id).getContext('2d');c.resetTransform();c.clearRect(0,0,c.canvas.width,c.canvas.height);c.setTransform(2,0,0,2,0,0)
  function line(ps,col=gray,width=1.4,d=[]){c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=width;c.setLineDash(d);c.stroke();c.setLineDash([])}
  function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()}
  function txt(x,y,s,col=white,n=16){c.font='500 '+n+'px system-ui';c.fillStyle=col;c.fillText(s,x,y)}
