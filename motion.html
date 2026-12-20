@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>绝对＝牵连＋相对 · 运动的合成</title>
 <style>
 *{box-sizing:border-box}body{width:min(96%,1420px);margin:18px auto 70px;background:#eff4f6;color:#153146;font:17px/1.65 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#006e69}a{text-decoration:none}h1{font-size:29px;margin:9px 0}h2{font-size:19px;margin:6px 0}button,select{font:inherit;color:inherit;background:white;border:1px solid #cad7de;padding:6px 13px;border-radius:9px;cursor:pointer}button:hover,.on,#play{background:#006e68;color:white}input{accent-color:#037c75}input[type=range]{flex:1;min-width:90px}article,details{background:white;border:1px solid #d7e3e7;border-radius:14px;padding:12px 18px;margin:12px 0}small{color:#506578;font-size:15px}canvas{width:100%;display:block;background:#10263b;border-radius:11px}summary{cursor:pointer;font-weight:bold}math{font-family:"Cambria Math",math;font-size:1.14em}math[display=block]{background:#edf6fa;border-radius:10px;padding:13px 0;font-size:1.34em;margin:12px 0}p{margin:9px 0}.panels{display:grid;grid-template-columns:1.88fr 1fr;gap:12px}.panels article{min-width:0;padding:9px 12px}.panels header{min-height:44px}#legend{display:flex;align-items:center;justify-content:center;gap:13px;background:#10263b;color:white;padding:12px;border-radius:11px;margin-top:12px;font-size:22px;font-weight:bold}#legend small{color:#d0dfed;font-weight:normal}#legend span:nth-child(1){color:#ffcd64}#legend span:nth-child(3){color:#59dfc9}#legend span:nth-child(5){color:#f89ccb}#hint{background:#def2ee;padding:11px;border-radius:8px}#read{font-size:16px;font-variant-numeric:tabular-nums}#read div{display:flex;justify-content:space-between;border-bottom:1px solid #e5eaef;padding:4px}#controls{margin-top:0}#keys{margin-top:11px}#time{min-width:125px}#settings{margin:10px 0}#settings label{flex:1}#settings input{max-width:270px}#settings b{min-width:72px}#caption{min-height:46px}.hidden{display:none}#guide{font-size:16px}
-</style>
+#settings label{min-width:290px}#keys button{font-size:15px}#settings b{min-width:52px}#settings input{min-width:90px}</style>
 <header><a href="index.html">← 高中物理实验室　/　运动的合成与分解</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
 <header><h1 id="question"></h1><nav id="tabs"><button>车轮与摆线</button><button>小船过河</button><button>车厢抛球</button><a href="conveyor.html">垂直传送带 ↗</a></nav></header>
 <div id="legend"><span>绝对速度</span><i>＝</i><span>牵连速度</span><i>＋</i><span>相对速度</span><small>　矢量相加 · 箭头首尾相接</small></div>
@@ -30,11 +30,24 @@
 <p>“接地点静止”只描述当前接触的那个材料点在这一瞬间的状态。下一瞬间接触地面的是轮缘上另一个点。</p></details>
 <details><summary>拓展 · 速度抵消不了，摆线会怎样？</summary><p>切到“转得偏慢”或“转得偏快”，再停在最低点。前者接触点相对地面向右滑，轨迹没有尖点，后者向左滑，轨迹出现回环。两种情况都属于滑动对照，不是原题的纯滚动。</p></details>
 </div>
-<div id="notes1"><details open><summary>小船 · 为什么船头正对岸，落点却偏向下游？</summary>
-<p>取水流向右，正对岸为上。α 从正对岸方向量起，向下游为正。河宽 d，水流速度 u，船在静水中的速率 v。</p>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">船/岸</mtext></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>sin</mo><mi>α</mi><mo>,</mo><mi>v</mi><mo>cos</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec v_{\text{船/岸}}=(u,0)+(v\sin\alpha,v\cos\alpha)</annotation></semantics></math>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mi>v</mi><mo>cos</mo><mi>α</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>sin</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t=\frac{d}{v\cos\alpha},\qquad \Delta x=(u+v\sin\alpha)t</annotation></semantics></math>
-<p>最短时间要求向对岸的速度分量最大，所以船头正对岸。若要正好到达对面的出发点投影，必须抵消水流，需要 v 大于 u。此时位移大小等于河宽，航程也最短。</p></details></div>
+<div id="notes1"><details open><summary>先分清船头和航迹　·　什么时候能垂直过河？</summary>
+<p>水向右流，水速为 u，船在静水中的速率为 v，河宽 d = 12 m。以正对岸为 0°，向上游偏为负角。船头沿粉色箭头，实际航迹沿金色箭头。动画把每次渡河压缩到相同播放时长，请用读数比较真实时间。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">船/岸</mtext></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>sin</mo><mi>α</mi><mo>,</mo><mi>v</mi><mo>cos</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mi>v</mi><mo>cos</mo><mi>α</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\vec v_{\text{船/岸}}=(u,0)+(v\sin\alpha,v\cos\alpha),\qquad t=\frac{d}{v\cos\alpha}</annotation></semantics></math>
+<p>固定船速，正对岸划船时横渡分量最大，用时最短。要使实际航迹垂直于岸，还须抵消水流，同时保留指向对岸的速度。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><mi>v</mi><mo>sin</mo><mi>α</mi><mo>=</mo><mn>0</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>v</mi><mo>cos</mo><mi>α</mi><mo>&gt;</mo><mn>0</mn><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>v</mi><mo>&gt;</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">u+v\sin\alpha=0,\quad v\cos\alpha&gt;0\quad\Longrightarrow\quad v&gt;u</annotation></semantics></math>
+<p>船快时，最短位移就是河宽。此时过河用时为：</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mo>min</mo></msub><mo>=</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><msqrt><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">s_{\min}=d,\qquad t=\frac{d}{\sqrt{v^2-u^2}}</annotation></semantics></math></details>
+<details open><summary>水比船快　·　为什么切线给出最短位移？</summary>
+<p>在速度图中，先画水速 OC。船对水速度的起点放在 C，末端 P 只能在半径为 v 的上半圆上移动，OP 就是船对岸速度。设 OP 与下游方向的夹角为 β。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>sin</mo><mi>β</mi><mo>=</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mo>sin</mo><mi>β</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">s\sin\beta=d,\qquad s=\frac{d}{\sin\beta}</annotation></semantics></math>
+<p>当 u &gt; v 时，O 在圆外。要让 β 尽量大，就从 O 向速度圆作上方切线。此时 OP 与 CP 垂直。注意，直角在 P，斜边是水速 u。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><msub><mi>β</mi><mo>max</mo></msub><mo>=</mo><mfrac><mi>v</mi><mi>u</mi></mfrac><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><menclose notation="box"><mrow><msub><mi>s</mi><mo>min</mo></msub><mo>=</mo><mfrac><mi>u</mi><mi>v</mi></mfrac><mi>d</mi></mrow></menclose></mrow><annotation encoding="application/x-tex">\sin\beta_{\max}=\frac vu\quad\Longrightarrow\quad \boxed{s_{\min}=\frac{u}{v}d}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>x</mi><mo>min</mo></msub><mo>=</mo><mfrac><mrow><mi>d</mi><msqrt><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></msqrt></mrow><mi>v</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>v</mi><msqrt><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta x_{\min}=\frac{d\sqrt{u^2-v^2}}{v},\qquad t=\frac{du}{v\sqrt{u^2-v^2}}</annotation></semantics></math>
+<p>例如水速 5 m/s、船速 3 m/s，最优时向下游偏移 16 m，渡河位移为 20 m。船头与正对岸方向夹角为 36.87°，向上游偏。</p></details>
+<details open><summary>水船等速　·　为什么 12 m 只能逼近？</summary>
+<p>当 u = v 时，若船头正向上游，两速度恰好抵消，船停在原地。若船头从正上游向对岸偏转一个小角 ε，就有</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>d</mi><mfrac><mrow><mn>1</mn><mo>−</mo><mo>cos</mo><mi>ε</mi></mrow><mrow><mo>sin</mo><mi>ε</mi></mrow></mfrac><mo>=</mo><mi>d</mi><mo>tan</mo><mfrac><mi>ε</mi><mn>2</mn></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>s</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>ε</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mi>v</mi><mo>sin</mo><mi>ε</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta x=d\frac{1-\cos\varepsilon}{\sin\varepsilon}=d\tan\frac{\varepsilon}{2},\qquad s=\frac{d}{\cos(\varepsilon/2)},\qquad t=\frac{d}{v\sin\varepsilon}</annotation></semantics></math>
+<p>ε 越接近零，位移越接近河宽，用时也越长。所有能在有限时间到岸的方案都有 s &gt; d，因此 d 是下确界。这里不能把等号代进水快时的切线公式当作能实现的最小值。</p></details></div>
 <div id="notes2"><details open><summary>车厢 · 抛出的球为什么还能回到手中？</summary>
 <p>车以速度 u 匀速向右行驶。乘客把球以相对车厢的初速度 v 竖直上抛。球离手时已有与车相同的水平速度，忽略空气阻力，球在水平方向不受力。</p>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">球/地</mtext></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>v</mi><mo>−</mo><mi>g</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>t</mi><mo>,</mo><mi>v</mi><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec v_{\text{球/地}}=(u,0)+(0,v-gt),\qquad (x,y)=\left(ut,vt-\frac12gt^2\right)</annotation></semantics></math>
@@ -63,11 +76,82 @@ function pen(id){
  }
  return {c,w,h,line,dot,txt,arrow}
 }
+function river(local,o){
+ const {c,w,h,line,txt,dot,arrow}=pen(local?'local':'world'),f=local?'r':'p',end=state(1)[f],p=o[f],col=local?B:A
+ const scale=(h-84)/d,pan=Math.abs(end[0])*scale>670
+ const ox=420-(pan?p[0]:end[0]/2)*scale,y0=h-42
+ const P=([x,y])=>[ox+x*scale,y0-y*scale]
+ const riverX=o.s[0]*scale,bank=ox-(local?riverX:0)
+ c.fillStyle='#194c68';c.fillRect(0,42,w,h-84)
+ for(let y of [42,y0]){
+ line([[0,y],[w,y]],'#bcd5b4',3)
+ for(let a=bank%65-65;a<w;a+=65)line([[a,y],[a,y+(y===42?-6:6)]],G,2)
+ }
+ c.save();c.beginPath();c.rect(0,43,w,h-86);c.clip()
+ for(let j=1;j<4;j++)for(let a=(ox+(local?0:riverX)+j*38)%125-125;a<w;a+=125){
+ let y=42+(h-84)*j/4
+ if(local||!U)line([[a,y],[a+15,y]],'#5490a4',2)
+ else arrow([a,y],[23,0],'#4b9caa',1.7)
+ }
+ c.restore()
+ if(!local&&bank>=0&&bank<=w)line([[bank,y0],[bank,42]],'#c6d9e8',1.5,[4,5])
+ let target=P(end),boat=P(p),start=P([0,0])
+ if($('future').checked)line([start,target],col,2,[6,5])
+ line([start,boat],col,3)
+ if($('ghost').checked)for(let i=0;i<q*12;i++)dot(P(state(i/12)[f]),3,col)
+ if(local){
+ txt([10,22],U?'← 两岸左移':'两岸静止',E,15)
+ if(bank>5&&bank<w-5){dot([bank,42],4,E);dot([bank,y0],4,E)}
+ }else{
+ txt([10,22],U?'水流 →':'静水',E,15)
+ if(bank>5&&bank<w-5){dot([bank,42],4,W);if(Math.abs(bank-target[0])>90)txt([Math.min(660,Math.max(105,bank-25)),23],'正对岸',W,15)}
+ }
+ if($('future').checked&&target[0]>0&&target[0]<w){
+ dot(target,6,col);txt([Math.min(694,Math.max(128,target[0]-31)),23],local?'相对终点':Math.abs(end[0])<.0001?'正对岸落点':'落点',col,15)
+ }
+ txt([14,h-12],local?'水系 · 岸标随岸移动':'岸系 · 河宽 12 m',G,15)
+ if(pan)txt([619,h-12],'跟随小船平移 · 等比例',G,15)
+ if(start[0]>190&&start[0]<610)txt([start[0]-20,h-12],local?'起点':'出发',W,15)
+ c.save();c.translate(...boat);c.rotate(ang*pi/180)
+ c.beginPath();c.moveTo(0,-15);c.lineTo(8,0);c.lineTo(7,11);c.lineTo(-7,11);c.lineTo(-8,0);c.closePath();c.fillStyle='#fafaff';c.fill();c.strokeStyle='#0c263a';c.lineWidth=1.4;c.stroke()
+ line([[-4,0],[0,-9],[4,0]],'#b02770',3);c.restore()
+ if($('arrows').checked){
+ let v=local?o.b:o.v,L=Math.min(41,29/Math.max(.01,v[1]/len(v)))
+ arrow(boat,[L*v[0]/len(v),-L*v[1]/len(v)],col,3)
+ }
+}
+function speedCircle(o){
+ const {line,txt,dot,arrow,c}=pen('vector')
+ let left=Math.min(0,U-V),right=U+V,z=Math.min(208/V,352/(right-left)),O=[225-(right+left)*z/2,249],J=add(O,[U*z,0]),K=add(J,[o.b[0]*z,-o.b[1]*z])
+ line([[O[0],21],[O[0],265]],G,1,[4,4])
+ line([[17,249],[433,249]],G,1)
+ c.beginPath();c.arc(...J,V*z,pi,2*pi);c.strokeStyle='#c084a3';c.lineWidth=2;c.stroke()
+ if(U>V){
+ let ca=Math.sqrt(1-(V/U)**2),unit=[ca,-V/U],T=add(O,unit.map(x=>x*z*U*ca))
+ line([O,T,J],'#e3edff',1.7,[5,4])
+ let n=Math.min(9,z*V/3,z*U*ca/3),a=[-ca*n,V/U*n],b=[V/U*n,ca*n]
+ line([add(T,a),add(add(T,a),b),add(T,b)],W,1.4)
+ dot(T,4,W)
+ }
+ arrow(O,[z*U,0],E,3);arrow(J,[o.b[0]*z,-o.b[1]*z],B,3);arrow(O,[o.v[0]*z,-o.v[1]*z],A,3)
+ dot(O,3,W);dot(K,4,A)
+ txt([O[0]-6,272],'O',W,15);if(U*z>25)txt([J[0]-5,272],'C',E,15)
+ txt([12,19],U>V?'虚线切线给出最短航迹方向':U===V?'圆过 O，竖直切线只在 O 接触':'竖直线与速度半圆相交',W,15)
+ txt([13,290],'圆心 C 为水速末端，半径为船速 v',G,14)
+}
+function riverRead(o){
+ let x=state(1).p[0],s=Math.hypot(x,d)
+ $('caption').textContent='用时 '+fmt(o.T)+' s，偏移 '+fmt(x)+' m，位移大小 '+s.toFixed(4)+' m。'
+ $('hint').textContent=(U<V?'船快：可垂直过河。最短位移 12 m，船头向上游偏 '+fmt(Math.asin(U/V)*180/pi)+'°。':U===V?'等速：不能垂直过河。位移可无限接近 12 m，但没有最小值。试着依次点 −60°、−80°、−89°，观察用时。':'水快：不能垂直过河。最短位移 '+fmt(d*U/V)+' m，船头向上游偏 '+fmt(Math.asin(V/U)*180/pi)+'°。此时船对水速度垂直于船对岸速度。')
+ $('opt').textContent=U<V?'垂直过河 · 最短位移':U===V?'逼近下限 −89°':'切线方向 · 最短位移'
+}
+
 function draw(local,o){
+ if(mode===1)return river(local,o)
  const {c,w,h,line,dot,txt,arrow}=pen(local?'local':'world'),col=local?B:A
  let scale,ox,oy,point=t=>local?state(t).r:state(t).p
  if(!mode){scale=local?56/R:Math.min(102/R,640/(2*pi*R/k+2*R));ox=local?420:85+R*scale;oy=local?86:264}
- if(mode===1){let x=point(1)[0];scale=Math.min((h-56)/d,620/(Math.abs(x)+1));ox=420-x*scale/2;oy=h-28}
+
  if(mode===2){scale=Math.min((h-69)/(V*V/(2*g)),560/(U*o.T));ox=local?420:(840-U*o.T*scale)/2;oy=h-39}
  let P=([x,y])=>[ox+x*scale,oy-y*scale],p=P(point(q)),C=P(local?[0,0]:o.s)
  for(let x=ox%39;x<w;x+=39)line([[x,0],[x,h]],'#19364d',1)
@@ -86,12 +170,6 @@ function draw(local,o){
  }
  line([C,p],B,2);dot(C,5,E);txt(add(C,[-9,-12]),'C',E)
  if(!local&&$('arrows').checked)arrow(C,[44/(1+k),0],E)
- }else if(mode===1){
- c.fillStyle='#215673';c.fillRect(0,oy-d*scale,w,d*scale)
- for(let y of [oy,oy-d*scale])line([[0,y],[w,y]],'#b0cba7',5)
- for(let i=0;i<8;i++){let x=(i*135+(local?0:o.s[0]*scale))%1080-80;if(local)line([[((i*135-o.s[0]*scale+1080)%1080)-70,oy+6],[((i*135-o.s[0]*scale+1080)%1080)-45,oy+6]],G);else arrow([x,oy-d*scale*.38],[32,0],E,1.5)}
- if(local)txt([10,20],'相对水面',B,15)
- else {line([P([0,0]),P([0,d])],W,1,[4,4]);txt([ox-18,20],'正对岸',W,15)}
  }else{
  let [x,y]=C
  line([[0,oy+25],[w,oy+25]],G,2)
@@ -108,6 +186,7 @@ function draw(local,o){
  dot(p,7,col);dot(p,2,'#10263b');txt(add(p,[9,-6]),'P',col)
 }
 function vector(o){
+ if(mode===1)return speedCircle(o)
  let {line,dot,txt,arrow}=pen('vector'),scale=mode?146/(V+U):134/(U*(1+k))
  let l=v=>[scale*v[0],-scale*v[1]],O=[144,143],J=add(O,l(o.e)),K=add(O,l(o.v))
  line([[18,143],[432,143]],'#466077',1);line([[144,16],[144,265]],'#466077',1)
@@ -130,6 +209,7 @@ function render(){
  let o=state(q);if(!mode){$('lab').textContent=k===1?'地面系 · 纯滚动摆线':'地面系 · 滑动对照';$('caption').title='角速度';}draw(false,o);draw(true,o);vector(o)
  $('progress').value=q*1000;$('time').textContent=fmt(q*o.T)+' s'+(mode?'':' · '+Math.round(q*360)+'°')
  $('read').innerHTML=[['牵连',o.e],['相对',o.b],['绝对',o.v]].map(([name,v])=>'<div><span>'+name+'</span><span>('+v.map(fmt).join(', ')+')</span><b>大小 '+fmt(len(v))+'</b></div>').join('')
+ if(mode===1)return riverRead(o)
  $('caption').textContent=mode===0?'ω = '+fmt(k*U/R)+' rad/s，ωR = '+fmt(k*U)+' m/s。轮心前进 '+fmt(o.s[0])+' m，P 对地位置 ('+o.p.map(fmt).join(', ')+') m。':mode===1?'渡河时间 '+fmt(o.T)+' s，落点相对正对岸偏移 '+fmt(state(1).p[0])+' m。':'最高点距抛出点 '+fmt(V*V/(2*g))+' m，往返时间 '+fmt(o.T)+' s。'
  $('hint').textContent=mode===0?(k!==1?'滑动对照。最低点对地速度的水平分量为 '+fmt(U*(1-k))+' m/s。':q===0||q===1?'最低点：两个分速度大小相等、方向相反。P 对地瞬时静止，加速度仍然向上。':q===.5?'最高点：两个分速度都向右，合速度为轮心速度的两倍。':q===.25||q===.75?'两分速度垂直，合速度大小为 √2 v₀。':'看下图中半径 CP 与粉色速度箭头的方向。把粉箭头平移到绿箭头尖端，即可得到金色合速度。'):mode===1?'船头方向由相对速度决定，航迹方向由绝对速度决定。向右为下游。':'相对速度只有竖直分量。最高点相对速度为零，球仍随车向右运动。'
 }
@@ -138,12 +218,12 @@ function seek(x){play(false);q=Math.max(0,Math.min(1,x));hold=0;render()}
 function restart(){q=0;hold=0;play(true);render()}
 function controls(){
  $('settings').innerHTML=''
- let items=mode===0?[['半径 R / m',.2,.6,.05,R],['轮心速度 / (m/s)',1,5,.5,U]]:mode===1?[['水流速度 / (m/s)',.5,2.5,.1,U],['船头偏角 / °',-65,65,1,ang]]:[['车速 / (m/s)',1,6,.5,U],['上抛速度 / (m/s)',2,6,.5,V]]
+ let items=mode===0?[['半径 R / m',.2,.6,.05,R],['轮心速度 / (m/s)',1,5,.5,U]]:mode===1?[['水速 u (m/s)',0,15,.1,U],['船速 v (m/s)',.5,15,.1,V],['偏角 α (°)',-89,89,'any',ang]]:[['车速 / (m/s)',1,6,.5,U],['上抛速度 / (m/s)',2,6,.5,V]]
  items.forEach(([s,min,max,step,x],i)=>{
  let a=document.createElement('label');a.innerHTML=s+'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x+'"><b>'+fmt(x)+'</b>'
  $('settings').append(a);a.querySelector('input').oninput=e=>{
  let z=+e.target.value;a.querySelector('b').textContent=fmt(z)
- if(!mode){if(i)U=z;else R=z}else if(!i)U=z;else if(mode===1)ang=z;else V=z
+ if(!mode){if(i)U=z;else R=z}else if(!i)U=z;else if(mode===1&&i===2)ang=z;else V=z
  render()
  }
  })
@@ -154,13 +234,20 @@ function change(i){
  $('question').textContent=['车轮向右滚，轮缘上的点为何会停下？','船头对准河对岸，船会到哪里？','车厢里竖直上抛，球会落在身后吗？'][i]
  $('lab').textContent=['地面系 · 轮缘点 P 的摆线','岸上观察 · 船的航迹','地面观察 · 球的轨迹'][i]
  $('moving').textContent=['轮心平移系 · 不跟着车轮转','随水漂流 · 水相对静止','车厢系 · 乘客看到的运动'][i]
- $('guide').textContent=['P 对地速度＝轮心对地速度＋P 相对轮心平移系的速度。若坐标轴也随轮子转，P 在那套坐标中固定，此时不能直接套用本图的分解。','船对岸速度＝水对岸速度＋船对水速度。船的静水速率恒取 4 m/s，河宽 12 m。','球对地速度＝车对地速度＋球对车速度。取 g = 9.8 m/s²，忽略空气阻力。'][i]
+ $('guide').textContent=['P 对地速度＝轮心对地速度＋P 相对轮心平移系的速度。若坐标轴也随轮子转，P 在那套坐标中固定，此时不能直接套用本图的分解。','船对岸速度＝水对岸速度＋船对水速度。水流指向右侧，船速指船相对水的速率。','球对地速度＝车对地速度＋球对车速度。取 g = 9.8 m/s²，忽略空气阻力。'][i]
  $('keys').innerHTML=''
  function key(s,fn){let btn=document.createElement('button');btn.textContent=s;btn.onclick=fn;$('keys').append(btn)}
  if(i===0){
  ;['起点 O','左侧','最高点','右侧','再次触地'].forEach((s,j)=>key(s,()=>seek(j/4)))
  ;[['纯滚动',1],['转得偏慢',.7],['转得偏快',1.35]].forEach(([s,z])=>key(s,()=>{k=z;restart()}))
- }else if(i===1){key('最短时间',()=>{ang=0;controls();restart()});key('正好到对岸',()=>{ang=-Math.asin(U/V)*180/pi;controls();restart()});key('顺流斜渡',()=>{ang=32;controls();restart()})}
+  }else if(i===1){
+ function set(u,v,a){U=u;V=v;ang=a;controls();restart()}
+ key('最短时间',()=>set(U,V,0))
+ key('最短位移',()=>set(U,V,U===V?-89:-Math.asin(Math.min(U,V)/Math.max(U,V))*180/pi))
+ $('keys').lastElementChild.id='opt'
+ key('船快 2∶4',()=>set(2,4,0));key('水快 5∶3',()=>set(5,3,0));key('等速 4∶4',()=>set(4,4,0))
+ for(let z of [-60,-80,-89])key('−'+(-z)+'°',()=>set(U,V,z))
+ }
  else ['离手','最高点','回到手中'].forEach((s,j)=>key(s,()=>seek(j/2)))
  controls();restart()
 }
@@ -170,5 +257,6 @@ $('reset').onclick=()=>seek(0);$('prev').onclick=()=>seek(q-.0125);$('next').onc
 $('progress').oninput=e=>seek(+e.target.value/1000)
 for(let id of ['arrows','ghost','future'])$(id).onchange=render
 function frame(now){let dt=Math.min(70,now-last)/1000;last=now;if(run){if(q===1){hold+=dt;if(!$('loop').checked)play(false);else if(hold>1)restart()}else{q=Math.min(1,q+dt*$('rate').value/8);render()}}requestAnimationFrame(frame)}
-change(0);requestAnimationFrame(frame)
+change(location.hash==='#boat'?1:0);requestAnimationFrame(frame)
 </script></html>
+
