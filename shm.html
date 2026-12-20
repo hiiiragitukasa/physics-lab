@@ -1,9 +1,9 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>简谐运动与相图 · 高中物理实验室</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>简谐运动、相图与波 · 高中物理实验室</title>
 <style>
 *{box-sizing:border-box}body{margin:18px auto 70px;width:min(96%,1380px);font:17px/1.7 system-ui,"Microsoft YaHei";background:#f1f5f7;color:#142f43}a,b,summary{color:#006d67}a{text-decoration:none}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:28px;margin:9px 0}h2{font-size:19px;margin:4px 0 8px}button,select{font:inherit;background:white;color:inherit;border:1px solid #c9d9df;border-radius:8px;padding:5px 11px;cursor:pointer}button:hover,#play{background:#00746c;color:white}article,details{background:#fff;border:1px solid #dce6eb;border-radius:15px;padding:14px 18px;min-width:0}details{margin-top:12px}summary{font-weight:bold;cursor:pointer}p{margin:8px 0}small{color:#4f6878;font-size:14px}.grid,.two{display:grid;grid-template-columns:1.27fr 1fr;gap:12px;margin:12px 0}.two{grid-template-columns:1fr 1fr}canvas{display:block;width:100%;background:#102639;border-radius:10px}#phase,#wave{touch-action:none;cursor:crosshair}#phase{max-width:540px;margin:8px auto}#wave{margin-top:5px}input{accent-color:#00746c}input[type=range]{flex:1;min-width:105px}#settings label{flex:1}#settings{margin:10px 0}#settings b{min-width:75px}#time{min-width:150px;font-variant-numeric:tabular-nums}#note{background:#e2f3ef;padding:9px 14px;border-radius:8px}#data{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-around;font-variant-numeric:tabular-nums;font-size:16px}#bar{display:flex;overflow:hidden;border-radius:8px;height:12px;background:#e3edf1;margin:8px 0}#pe{background:#e7a53a}#ke{background:#19a894}math{font-size:1.12em;font-family:"Cambria Math",math}math[display=block]{font-size:1.34em;background:#edf6fa;margin:14px 0;padding:14px 0;overflow:auto;border-radius:9px}table{width:100%;border-collapse:collapse;text-align:center}td,th{border-bottom:1px solid #d8e6ea;padding:7px}#row{margin:8px 0}#angle{width:100%}
-</style>
-<header><a href="index.html">← 高中物理实验室　/　05　机械振动</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
-<h1>弹簧上的小球来回走，相图上的点为什么绕圈？</h1>
+#waves{margin-top:40px;border-top:3px solid #10847c;padding-top:14px}#waves nav{margin:10px 0}#waves label:has(input[type=range]){flex:1}#waves b{min-width:65px}#profile,#historyW{cursor:crosshair;touch-action:none}#waves input[type=checkbox]{flex:none}#waves .grid article{padding:12px}#waves small{display:block}#waves #wtick{min-width:140px}</style>
+<header><a href="index.html">← 高中物理实验室　/　05　机械振动与波</a><a href="#waves">进入波的实验 ↓</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
+<h1 id="osc">弹簧上的小球来回走，相图上的点为什么绕圈？</h1>
 <nav><button id="play">暂停</button><button id="reset">回到右端</button><input type="range" aria-label="周期进度" min="0" max="3600" value="0" id="angle"><b id="time"></b><select id="rate"><option value=".25">¼ 倍速</option><option selected value=".5">½ 倍速</option><option value="1">实时</option><option value="2">2 倍速</option></select></nav>
 <div class="grid"><article><h2>① 实物　沿水平直线运动</h2><canvas width="1400" height="340" id="spring"></canvas>
 <header><h2>② 时间图　从同一时刻读出 x 和 v</h2><small>点击或拖动竖线</small></header><canvas width="1400" height="520" id="wave"></canvas>
@@ -60,6 +60,51 @@
 <details><summary>联系单摆　·　相图上的圆和摆球走过的圆弧有何关系？</summary><p>单摆的实际位置沿圆弧变化。若用摆角和角速度画相图，横坐标表示角度，纵坐标表示角度变化的快慢。小角度下才可近似看作简谐运动。</p>
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̈</mo></mover><mo>=</mo><mi>−</mi><mfrac><mi>g</mi><mo>ℓ</mo></mfrac><mo>sin</mo><mi>β</mi><mo>≈</mo><mi>−</mi><mfrac><mi>g</mi><mo>ℓ</mo></mfrac><mi>β</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mfrac><mi>g</mi><mo>ℓ</mo></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\ddot\beta=-\frac{g}{\ell}\sin\beta\approx-\frac{g}{\ell}\beta,\qquad \omega_0=\sqrt{\frac{g}{\ell}}</annotation></semantics></math>
 <p>这时把角速度除以 ω₀，就能得到近似圆形的相轨迹。大角度时不能直接把正弦替换成角度，相轨迹一般也不再是椭圆。</p></details>
+<section id="waves">
+<header><h1>从一个振子到一列波</h1><a href="#osc">↑ 回到简谐运动与相图</a></header>
+<p>先盯住金色的 P，再跟着白色菱形标出的波峰看。经过一个周期，它们各自到了哪里？</p>
+<article>
+<nav><button id="wp">暂停波</button><button id="wr">从波峰开始</button><button id="stepQ">前进 T/4</button><button id="stepT">前进 T</button><button id="reverse">改为向左传播</button><select id="wrate"><option value=".25">¼ 倍速</option><option value=".5" selected>½ 倍速</option><option value="1">实时</option></select><b id="wt"></b></nav>
+<h2>① 波形图　同一时刻，看不同位置的质点</h2>
+<canvas id="profile" width="2400" height="510"></canvas>
+<nav style="margin-top:8px"><label>时间<input id="wtick" type="range" min="0" max="2000" value="0">2T</label><label><input id="wv" type="checkbox" checked>质点速度</label><label><input id="wref" type="checkbox" checked>起始波形</label><label><input id="solo" type="checkbox">只看质点</label></nav>
+<small>横轴为平衡位置 x，纵轴为沿绳横向振动的位移 y。点击波形图可选 P，Q 保持在 P 右侧。虚线为起始波形，白色菱形跟随一个波峰，超出视窗后不再显示。动画每两个周期重放，步进超出窗口时从起点重新计步。</small>
+</article>
+<div class="grid">
+<article><h2>② 振动图　固定 P、Q，看各自怎样随时间振动</h2><canvas width="1400" height="580" id="historyW"></canvas><small>上面沿空间读波长 λ，这里沿时间读周期 T。竖线表示同一时刻，可拖动。</small>
+<nav id="sep"><button>相隔 λ/4</button><button>相隔 λ/2</button><button>相隔 λ</button></nav>
+<p id="whyW"></p></article>
+<article><h2>③ 相图　把两个质点的状态放到同一个圆上</h2><canvas width="1000" height="580" id="phaseW"></canvas>
+<p id="statesW"></p><small>横轴 y，纵轴 vᵧ/ω。圆上的状态点都顺时针转动。两种颜色完全重合时用双色圆点表示。</small></article></div>
+<article><nav id="wc"><label>振幅 A<input type="range" id="wa" min=".1" max=".5" step=".05" value=".4"><b id="waV"></b></label><label>周期 T<input type="range" id="period" min="1" max="3" step=".1" value="2"><b id="periodV"></b></label><label>波长 λ<input type="range" id="lambda" min="2" max="6" step=".1" value="4"><b id="lambdaV"></b></label></nav>
+<nav><label>位置 P<input type="range" id="pointW" min="0" max="8" step=".01" value="2"><b id="posW"></b></label><label>间距 PQ<input type="range" id="gapW" min="0" max="1" step=".01" value=".25"><b id="gapV"></b></label></nav>
+<p id="speedW"></p><small>默认是已形成的理想简谐横波。波长和周期可独立调节，用于比较不同传播条件。若同一根理想绳的张力和线密度固定，改变频率时波长会随之改变。</small></article>
+<div class="two"><article><h2>01　波峰移动，质点为什么没跟着走？</h2>
+<p>把一根绳的左端上下振动。相邻部分靠绳的张力相互作用，扰动需要时间才能向远处传递。每一小段绳都在自己的平衡位置附近振动。传播的是振动状态和能量。</p>
+<p>向右传播时，右边的 Q 重复左边 P 先前的运动。若两点间距为 Δx，传播这段距离需要的时间为</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mfrac><mrow><mi>Δ</mi><mi>x</mi></mrow><mi>c</mi></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>y</mi><mi>Q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>y</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>Δ</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta t=\frac{\Delta x}{c},\qquad y_Q(t)=y_P(t-\Delta t)</annotation></semantics></math>
+<p>选择“相隔 λ/4”，再从波峰开始，前进 T/4。P 已向下经过平衡位置，Q 刚到波峰。把间距改为一个波长，P 与 Q 位置不同，振动状态却始终一样。</p></article>
+<article><h2>02　一个波长里藏着一个周期</h2>
+<p>固定时刻，沿传播方向找最近的两个同相点，间距是 λ。固定位置，等质点回到同一位移、同一速度，所需的最短正时间是 T。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mi>λ</mi><mi>T</mi></mfrac><mo>=</mo><mi>λ</mi><mi>f</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>T</mi></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>k</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">c=\frac{\lambda}{T}=\lambda f,\quad \omega=\frac{2\pi}{T},\quad k=\frac{2\pi}{\lambda}</annotation></semantics></math>
+<p>波速 c 描述波峰沿绳前进的快慢。质点速度描述绳上一点上下运动的快慢。波峰处的质点速度恰好为零，但波峰仍在前进。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>v</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>max</mo></msub><mo>=</mo><mi>A</mi><mi>ω</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>a</mi><mi>y</mi></msub><mo>=</mo><mi>−</mi><msup><mi>ω</mi><mn>2</mn></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">|v_y|_{\max}=A\omega,\qquad a_y=-\omega^2y</annotation></semantics></math>
+<p>只增大振幅，观察质点最大速率和波速哪一个改变。这里的 k 是波数，与弹簧的劲度系数含义不同。</p></article></div>
+<details open><summary>03　把振动方程中的时间换成“更早的时刻”</summary>
+<p>把 P 作为空间参考点。沿正 x 方向传播时，距离 P 为 x − xₚ 的质点比 P 晚振动这么一段时间。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>P</mi></msub></mrow><mi>c</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>φ</mi><mi>P</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y(x,t)=A\cos\left[\omega\left(t-\frac{x-x_P}{c}\right)+\varphi_P\right]</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>A</mi><mo>cos</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>P</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>φ</mi><mi>P</mi></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y(x,t)=A\cos[\omega t-k(x-x_P)+\varphi_P]</annotation></semantics></math>
+<p>固定 x，得到一条简谐运动的时间曲线。固定 t，得到整列波的一张快照。若要跟住同一个波峰，保持方括号里的相位不变，便有 Δx = cΔt。向左传播时把空间项前的减号换成加号。</p></details>
+<details><summary>04　怎样从一张波形图判断质点速度？</summary>
+<p>暂停在斜坡处，把整条曲线沿波的传播方向平移一小段。站在原来的横坐标，看新曲线比原来高还是低。向右传播时，上坡处的质点向下，下坡处的质点向上。向左传播时正好相反。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>y</mi></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>y</mi></mrow><mrow><mi>∂</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mi>−</mi><mi>c</mi><mspace width="0.167em"></mspace><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>y</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">向右传播</mtext></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mi>c</mi><mspace width="0.167em"></mspace><mfrac displaystyle="true"><mrow><mi>∂</mi><mi>y</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac></mtd><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">向左传播</mtext></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">v_y=\frac{\partial y}{\partial t}=\begin{cases}-c\,\dfrac{\partial y}{\partial x}&amp;\text{向右传播}\\c\,\dfrac{\partial y}{\partial x}&amp;\text{向左传播}\end{cases}</annotation></semantics></math>
+<p>按“改变传播方向”做对照，波形会保持当前形状，质点速度反向。这里比较的是两列具有相同瞬时波形的波。仅凭一张波形照片，无法唯一确定传播方向。</p></details>
+<details><summary>05　相图多告诉了我们什么？</summary><p>上半圆的质点向上运动，下半圆的质点向下运动。两点的相位差对应圆上两条半径之间的有向角。向右传播且 Q 在 P 右侧时，Q 的相位滞后。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>φ</mi><mi>Q</mi></msub><mo>−</mo><msub><mi>φ</mi><mi>P</mi></msub><mo>=</mo><mi>−</mi><mfrac><mrow><mn>2</mn><mi>π</mi><mi>Δ</mi><mi>x</mi></mrow><mi>λ</mi></mfrac><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mn>2</mn><mi>π</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\varphi_Q-\varphi_P=-\frac{2\pi\Delta x}{\lambda}\pmod{2\pi}</annotation></semantics></math>
+<p>相隔半个波长，两个状态点始终在直径两端。它们同时经过平衡位置，位移都为零，但速度方向相反。这说明“位移相同”还不能推出“同相”。</p></details>
+<details><summary>课堂检验　·　波向右传播了一整个波长，质点走了多远？</summary><p>先按“从波峰开始”，再按“前进 T”。波峰向右推进 λ，P 完成一次完整振动，位移变化为零，实际路程为 4A。默认参数下，波峰前进 4 m，P 的路程为 1.6 m。</p></details>
+</section>
+
 <script>
 const $=id=>document.getElementById(id),tau=2*Math.PI,gold='#ffce69',cyan='#60e3d5',pink='#ffa6c9',gray='#90adc6',white='#e2effb'
 let A=.8,w=2,t=0,run=true,last=performance.now()
@@ -154,4 +199,76 @@ for(let id of ['phase','wave']){
 }
 function frame(now){if(run){t=(t+Math.min(70,now-last)*w*+$('rate').value/1000)%tau;draw()}last=now;requestAnimationFrame(frame)}
 draw();requestAnimationFrame(frame)
+;(()=>{
+let u=0,dir=1,offset=0,go=true,prev=performance.now(),amp,T,L,p,gap
+function init(){
+ amp=+$('wa').value;T=+$('period').value;L=+$('lambda').value
+ gap=L*+$('gapW').value;$('pointW').max=(12-gap).toFixed(2);p=+$('pointW').value
+ $('waV').textContent=fmt(amp)+' m';$('periodV').textContent=fmt(T)+' s';$('lambdaV').textContent=fmt(L)+' m'
+ $('posW').textContent=fmt(p)+' m';$('gapV').textContent=fmt(gap)+' m'
+ $('speedW').textContent='波速 c = '+fmt(L/T)+' m/s　　频率 f = '+fmt(1/T)+' Hz　　质点最大速率 = '+fmt(amp*tau/T)+' m/s'
+ let r=gap/L
+ $('whyW').textContent='Q 在 x = '+fmt(p+gap)+' m。'+(r===0?'P、Q 为同一点。':(dir===1?'Q 比 P 晚':'P 比 Q 晚')+fmt(r*T)+' s 重复相同运动。')+(r===1?' 相差整整一个周期，所以同相。':r===.5?' 两点反相。':r===0?'':' 相位差大小为 '+Math.round(360*r)+'°。')
+}
+const theta=(x,s)=>tau*(s+offset-dir*(x-2)/L)
+const stateW=(x,s)=>[amp*Math.cos(theta(x,s)),-amp*Math.sin(theta(x,s))]
+function showWave(){
+ let {line,dot,arrow,txt}=pen('profile'),X=x=>60+90*x,Y=y=>129-154*y
+ for(let j=0;j<=12;j++){line([[X(j),38],[X(j),216]],'#25455b',1);txt(X(j)-6,239,j,gray,15)}
+ line([[50,129],[1152,129]],gray);txt(8,26,'y / m',gold);txt(1150,239,'x / m')
+ arrow(600-dir*65,20,dir*130,0,white);txt(688,25,dir>0?'向右传播':'向左传播')
+ if($('wref').checked)line(seq(600,a=>[X(12*a),Y(stateW(12*a,0)[0])]),'#668196',1.5,[5,6])
+ if(!$('solo').checked)line(seq(600,a=>[X(12*a),Y(stateW(12*a,u)[0])]),cyan,2.4)
+ for(let j=0;j<=60;j++){let x=j/5;dot(X(x),Y(stateW(x,u)[0]),3,'#92c6d2')}
+ let crest=2+dir*L*(u+offset)
+ if(crest>=0&&crest<=12){let x=X(crest),y=Y(amp);line([[x,y-10],[x+10,y],[x,y+10],[x-10,y],[x,y-10]],white,2)}
+ let text=[]
+ ;[p,p+gap].forEach((x,i)=>{
+ let [y,b]=stateW(x,u),col=i?pink:gold,l=X(x),m=Y(y)
+ line([[l,43],[l,213]],col,1.3,[4,5]);if($('wv').checked)arrow(l,m,0,-34*b/amp,col)
+ dot(l,m,i?6:9,col);txt(l+(i?6:-19),42,i?'Q':'P',col,18)
+ text.push((i?'Q':'P')+'　y = '+fmt(y)+' m，vᵧ = '+fmt(b*tau/T)+' m/s')
+ })
+ $('statesW').innerHTML=text.join('<br>')
+ $('wtick').value=u*1000;$('wt').textContent=fmt(u)+' T　'+fmt(u*T)+' s'
+}
+function charts(){
+ let {line,dot,txt}=pen('historyW'),X=s=>65+300*s
+ for(let j=0;j<=8;j++){let x=X(j/4);line([[x,13],[x,259]],'#345367',1);if(j%2===0)txt(x-8,279,['0','T/2','T','3T/2','2T'][j/2])}
+ ;[p,p+gap].forEach((x,i)=>{
+ let m=69+i*125,col=i?pink:gold,Y=s=>m-105*stateW(x,s)[0]
+ line([[65,m],[665,m]],gray);txt(15,m+6,i?'Q':'P',col,20)
+ line(seq(300,s=>[X(2*s),Y(2*s)]),col,2.5);dot(X(u),Y(u),6,col)
+ })
+ line([[X(u),10],[X(u),254]],white,1.6);txt(680,280,'t')
+ let z=pen('phaseW'),r=amp*224
+ z.arrow(42,145,416,0,gray);z.arrow(250,277,0,-263,gray)
+ z.txt(265,23,'vᵧ/ω',cyan);z.txt(458,169,'y',gold)
+ z.line(seq(180,a=>[250+r*Math.cos(tau*a),145+r*Math.sin(tau*a)]),white,2)
+ ;[p,p+gap].forEach((x,i)=>{
+ let [y,b]=stateW(x,u),l=250+224*y,m=145-224*b,col=i?pink:gold
+ z.line([[250,145],[l,m]],col,2);z.dot(l,m,i?5:9,col);z.txt(i?405:26,40,i?'Q':'P',col,20)
+ })
+}
+function renderW(){showWave();charts()}
+function pauseW(v){go=!v;$('wp').textContent=go?'暂停波':'继续播放'}
+function seekW(v){pauseW(true);u=v;renderW()}
+$('wp').onclick=()=>pauseW(go)
+$('wr').onclick=()=>{offset=0;dir=1;$('reverse').textContent='改为向左传播';$('pointW').value=2;init();seekW(0)}
+$('stepQ').onclick=()=>seekW(u+.25>2?.25:u+.25)
+$('stepT').onclick=()=>seekW(u+1>2?1:u+1)
+$('reverse').onclick=()=>{pauseW(true);dir*=-1;offset=-2*u-offset;$('reverse').textContent=dir>0?'改为向左传播':'改为向右传播';init();renderW()}
+for(let id of ['wa','period','lambda','pointW','gapW','solo','wref','wv'])$(id).oninput=()=>{init();renderW()}
+$('wtick').oninput=e=>seekW(+e.target.value/1000)
+document.querySelectorAll('#sep button').forEach((el,i)=>el.onclick=()=>{$('gapW').value=[.25,.5,1][i];init();renderW()})
+for(let id of ['profile','historyW']){
+ let el=$(id)
+ function drag(e){let box=el.getBoundingClientRect(),x=(e.clientX-box.left)/box.width
+ if(id==='profile'){$('pointW').value=(x*1200-60)/90;init();renderW()}else seekW(Math.max(0,Math.min(2,(x*700-65)/300)))}
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag(e)};el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))drag(e)}
+}
+function animateW(now){let dt=Math.min(75,now-prev)/1000;prev=now;if(go){u=(u+dt*+$('wrate').value/T)%2;renderW()}requestAnimationFrame(animateW)}
+init();renderW();requestAnimationFrame(animateW)
+})()
 </script></html>
+
