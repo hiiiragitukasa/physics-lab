@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>绝对＝牵连＋相对 · 运动的合成</title>
+<style>
+*{box-sizing:border-box}body{width:min(96%,1420px);margin:18px auto 70px;background:#eff4f6;color:#153146;font:17px/1.65 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#006e69}a{text-decoration:none}h1{font-size:29px;margin:9px 0}h2{font-size:19px;margin:6px 0}button,select{font:inherit;color:inherit;background:white;border:1px solid #cad7de;padding:6px 13px;border-radius:9px;cursor:pointer}button:hover,.on,#play{background:#006e68;color:white}input{accent-color:#037c75}input[type=range]{flex:1;min-width:90px}article,details{background:white;border:1px solid #d7e3e7;border-radius:14px;padding:12px 18px;margin:12px 0}small{color:#506578;font-size:15px}canvas{width:100%;display:block;background:#10263b;border-radius:11px}summary{cursor:pointer;font-weight:bold}math{font-family:"Cambria Math",math;font-size:1.14em}math[display=block]{background:#edf6fa;border-radius:10px;padding:13px 0;font-size:1.34em;margin:12px 0}p{margin:9px 0}.panels{display:grid;grid-template-columns:1.88fr 1fr;gap:12px}.panels article{min-width:0;padding:9px 12px}.panels header{min-height:44px}#legend{display:flex;align-items:center;justify-content:center;gap:13px;background:#10263b;color:white;padding:12px;border-radius:11px;margin-top:12px;font-size:22px;font-weight:bold}#legend small{color:#d0dfed;font-weight:normal}#legend span:nth-child(1){color:#ffcd64}#legend span:nth-child(3){color:#59dfc9}#legend span:nth-child(5){color:#f89ccb}#hint{background:#def2ee;padding:11px;border-radius:8px}#read{font-size:16px;font-variant-numeric:tabular-nums}#read div{display:flex;justify-content:space-between;border-bottom:1px solid #e5eaef;padding:4px}#controls{margin-top:0}#keys{margin-top:11px}#time{min-width:125px}#settings{margin:10px 0}#settings label{flex:1}#settings input{max-width:270px}#settings b{min-width:72px}#caption{min-height:46px}.hidden{display:none}#guide{font-size:16px}
+</style>
+<header><a href="index.html">← 高中物理实验室　/　运动的合成与分解</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
+<header><h1 id="question"></h1><nav id="tabs"><button>车轮与摆线</button><button>小船过河</button><button>车厢抛球</button><a href="conveyor.html">垂直传送带 ↗</a></nav></header>
+<div id="legend"><span>绝对速度</span><i>＝</i><span>牵连速度</span><i>＋</i><span>相对速度</span><small>　矢量相加 · 箭头首尾相接</small></div>
+<div class="panels"><article><header><h2 id="lab"></h2><nav><label><input type="checkbox" id="ghost" checked>残影</label><label><input type="checkbox" id="future" checked>完整轨迹</label><label><input type="checkbox" id="arrows" checked>速度</label></nav></header>
+<canvas id="world" width="1680" height="636"></canvas>
+<header><h2 id="moving"></h2><small>坐标轴方向保持不变</small></header><canvas id="local" width="1680" height="340"></canvas>
+</article><article><header><h2>速度合成</h2><small>同一时刻 · 同一标度</small></header>
+<canvas id="vector" width="900" height="590"></canvas><div id="read"></div><p id="caption"></p><small>分量按 (向右，向上) 排列，单位 m/s。零矢量用圆圈标记。</small></article></div>
+<article id="controls"><nav><button id="play">暂停</button><button id="reset">重来</button><button id="prev">− 单步</button><button id="next">＋ 单步</button><input aria-label="时间进度" id="progress" type="range" min="0" max="1000" value="0"><b id="time"></b><select id="rate"><option value=".25">¼ 倍速</option><option value=".5">½ 倍速</option><option value="1" selected>演示速度</option><option value="2">2 倍速</option></select><label><input type="checkbox" id="loop" checked>循环</label></nav><nav id="keys"></nav><nav id="settings"></nav><div id="hint"></div></article>
+<details open><summary>如何找准这三个速度？</summary>
+<p>先选研究对象 P，再选一个随物体平移的参考系 S。记地面为 G。把速度下标读出来，中间的 S 要能接上。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mrow><mi>P</mi><mi>/</mi><mi>G</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">绝对</mtext></munder><mo>=</mo><munder><munder><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mrow><mi>S</mi><mi>/</mi><mi>G</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">牵连</mtext></munder><mo>+</mo><munder><munder><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mrow><mi>P</mi><mi>/</mi><mi>S</mi></mrow></msub><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">相对</mtext></munder></mrow><annotation encoding="application/x-tex">\underbrace{\vec v_{P/G}}_{\text{绝对}}=\underbrace{\vec v_{S/G}}_{\text{牵连}}+\underbrace{\vec v_{P/S}}_{\text{相对}}</annotation></semantics></math>
+<p id="guide"></p><p>三个实验都选用只平移、不旋转的坐标系。因此可以把位置关系对时间求导得到上式。各画面独立缩放，速度大小请在右侧统一标度下比较。速度有方向，只有同向时，两个分速度的大小才直接相加。</p></details>
+<div id="notes0">
+<details open><summary>车轮 · 为什么要减去一个正弦项？</summary>
+<p>取向右为 x 正方向，向上为 y 正方向。P 从最低点 O 出发，车轮顺时针转过 θ = ωt。轮心 C 从 (0, R) 平移到 (v₀t, R)。先看下图，P 刚离开最低点时相对轮心向左运动。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">对地位置</mtext></munder><mo>=</mo><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>,</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">轮心位置</mtext></munder><mo>+</mo><munder><munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>R</mi><mo>sin</mo><mi>θ</mi><mo>,</mo><mi>−</mi><mi>R</mi><mo>cos</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">相对轮心的位置</mtext></munder></mrow><annotation encoding="application/x-tex">\underbrace{(x,y)}_{\text{对地位置}}=\underbrace{(v_0t,R)}_{\text{轮心位置}}+\underbrace{(-R\sin\theta,-R\cos\theta)}_{\text{相对轮心的位置}}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mrow><mi>P</mi><mi>/</mi><mi>G</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>v</mi><mn>0</mn></msub><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>R</mi><mi>ω</mi><mo>cos</mo><mi>θ</mi><mo>,</mo><mi>R</mi><mi>ω</mi><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec v_{P/G}=(v_0,0)+(-R\omega\cos\theta,R\omega\sin\theta)</annotation></semantics></math>
+<p>图示的尖点摆线对应纯滚动。轮子转过的弧长等于轮心前进的距离，所以 v₀ = ωR。若条件只给出匀速平移与匀速转动，要先核对是否无滑动。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mo>sin</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>y</mi><mo>=</mo><mi>R</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mo>cos</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=R(\theta-\sin\theta),\qquad y=R(1-\cos\theta)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><msubsup><mi>v</mi><mi>x</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>v</mi><mi>y</mi><mn>2</mn></msubsup></mrow></msqrt><mo>=</mo><mn>2</mn><msub><mi>v</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">|</mo><mo>sin</mo><mfrac><mi>θ</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">v=\sqrt{v_x^2+v_y^2}=2v_0\left|\sin\frac{\theta}{2}\right|</annotation></semantics></math>
+<p>最高点 A 为 (πR, 2R)，下一次触地点 B 为 (2πR, 0)。半圈用时 π/ω，整圈用时 2π/ω。纯滚动时转一圈的水平位移为 2πR，P 走过的摆线弧长为 8R。</p></details>
+<details><summary>接地点速度为零，为什么下一瞬间还能动？</summary>
+<p>跟随轮心的参考系做匀速直线运动，牵连加速度为零。P 的加速度始终指向当时的轮心。最低点的速度为零，加速度竖直向上，最高点速度向右最大，加速度竖直向下。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>a</mi><mo accent="true">→</mo></mover><mrow><mi>P</mi><mi>/</mi><mi>G</mi></mrow></msub><mo>=</mo><mi>R</mi><msup><mi>ω</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>sin</mo><mi>θ</mi><mo>,</mo><mo>cos</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mover><mi>a</mi><mo accent="true">→</mo></mover><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>R</mi><msup><mi>ω</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\vec a_{P/G}=R\omega^2(\sin\theta,\cos\theta),\qquad |\vec a|=R\omega^2</annotation></semantics></math>
+<p>“接地点静止”只描述当前接触的那个材料点在这一瞬间的状态。下一瞬间接触地面的是轮缘上另一个点。</p></details>
+<details><summary>拓展 · 速度抵消不了，摆线会怎样？</summary><p>切到“转得偏慢”或“转得偏快”，再停在最低点。前者接触点相对地面向右滑，轨迹没有尖点，后者向左滑，轨迹出现回环。两种情况都属于滑动对照，不是原题的纯滚动。</p></details>
+</div>
+<div id="notes1"><details open><summary>小船 · 为什么船头正对岸，落点却偏向下游？</summary>
+<p>取水流向右，正对岸为上。α 从正对岸方向量起，向下游为正。河宽 d，水流速度 u，船在静水中的速率 v。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">船/岸</mtext></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>sin</mo><mi>α</mi><mo>,</mo><mi>v</mi><mo>cos</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec v_{\text{船/岸}}=(u,0)+(v\sin\alpha,v\cos\alpha)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mi>d</mi><mrow><mi>v</mi><mo>cos</mo><mi>α</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>Δ</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>+</mo><mi>v</mi><mo>sin</mo><mi>α</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t=\frac{d}{v\cos\alpha},\qquad \Delta x=(u+v\sin\alpha)t</annotation></semantics></math>
+<p>最短时间要求向对岸的速度分量最大，所以船头正对岸。若要正好到达对面的出发点投影，必须抵消水流，需要 v 大于 u。此时位移大小等于河宽，航程也最短。</p></details></div>
+<div id="notes2"><details open><summary>车厢 · 抛出的球为什么还能回到手中？</summary>
+<p>车以速度 u 匀速向右行驶。乘客把球以相对车厢的初速度 v 竖直上抛。球离手时已有与车相同的水平速度，忽略空气阻力，球在水平方向不受力。</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>v</mi><mo accent="true">→</mo></mover><mtext mathvariant="normal">球/地</mtext></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>v</mi><mo>−</mo><mi>g</mi><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mi>t</mi><mo>,</mo><mi>v</mi><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>g</mi><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\vec v_{\text{球/地}}=(u,0)+(0,v-gt),\qquad (x,y)=\left(ut,vt-\frac12gt^2\right)</annotation></semantics></math>
+<p>以抛出位置为原点。在最高点，球相对车厢瞬时静止，对地仍以速度 u 向右运动。两个参考系看到的加速度都竖直向下，大小都是 g。</p></details></div>
+<script>
+const $=id=>document.getElementById(id),A='#ffd166',E='#5ce6c8',B='#ff9ecf',W='#e1eef9',G='#8caac0',pi=Math.PI,g=9.8
+let mode=0,q=0,run=true,last=performance.now(),hold=0,R=.35,U=2,k=1,V=4,ang=0,d=12
+const len=v=>Math.hypot(...v),add=([x,y],[u,v])=>[x+u,y+v],fmt=x=>(Math.abs(x)<.0005?0:x).toFixed(2)
+function state(t){
+ let T,r,s,b,e=[U,0],z=t*2*pi
+ if(!mode){T=2*pi*R/(U*k);r=[-R*Math.sin(z),-R*Math.cos(z)];s=[U*t*T,R];b=[-U*k*Math.cos(z),U*k*Math.sin(z)]}
+ if(mode===1){let a=ang*pi/180;b=[V*Math.sin(a),V*Math.cos(a)];T=d/b[1];r=b.map(x=>x*T*t);s=[U*T*t,0]}
+ if(mode===2){T=2*V/g;let h=T*t;r=[0,V*h-g*h*h/2];s=[U*h,0];b=[0,V-g*h]}
+ return {T,r,s,b,e,p:add(r,s),v:add(b,e)}
+}
+function pen(id){
+ let c=$(id).getContext('2d'),w=c.canvas.width/2,h=c.canvas.height/2;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,w,h)
+ function line(ps,col=W,width=2,dash=[]){c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function dot([x,y],r,col){c.beginPath();c.arc(x,y,r,0,2*pi);c.fillStyle=col;c.fill()}
+ function txt([x,y],v,col=W,n=17){c.fillStyle=col;c.font='500 '+n+'px system-ui';c.fillText(v,x,y)}
+ function arrow(o,[a,b],col,width=3){
+ let L=Math.hypot(a,b);if(L<.001){dot(o,7,col);dot(o,4,'#10263b');return}
+ let end=add(o,[a,b]),u=Math.atan2(b,a),z=Math.min(11,L*.4)
+ line([o,end],col,width)
+ line([add(end,[-z*Math.cos(u-.45),-z*Math.sin(u-.45)]),end,add(end,[-z*Math.cos(u+.45),-z*Math.sin(u+.45)])],col,width)
+ }
+ return {c,w,h,line,dot,txt,arrow}
+}
+function draw(local,o){
+ const {c,w,h,line,dot,txt,arrow}=pen(local?'local':'world'),col=local?B:A
+ let scale,ox,oy,point=t=>local?state(t).r:state(t).p
+ if(!mode){scale=local?56/R:Math.min(102/R,640/(2*pi*R/k+2*R));ox=local?420:85+R*scale;oy=local?86:264}
+ if(mode===1){let x=point(1)[0];scale=Math.min((h-56)/d,620/(Math.abs(x)+1));ox=420-x*scale/2;oy=h-28}
+ if(mode===2){scale=Math.min((h-69)/(V*V/(2*g)),560/(U*o.T));ox=local?420:(840-U*o.T*scale)/2;oy=h-39}
+ let P=([x,y])=>[ox+x*scale,oy-y*scale],p=P(point(q)),C=P(local?[0,0]:o.s)
+ for(let x=ox%39;x<w;x+=39)line([[x,0],[x,h]],'#19364d',1)
+ for(let y=oy%39;y<h;y+=39)line([[0,y],[w,y]],'#19364d',1)
+ if(!mode){
+ let r=R*scale,y=C[1]+r
+ line([[0,y],[840,y]],'#8caac0',2)
+ if(local){let offset=(o.s[0]*scale)%42;for(let x=0;x<895;x+=42)line([[x-offset,y],[x-offset-9,y+9]],G);txt([15,29],'地面向左移动',E);txt([15,55],'P 绕 C 顺时针转动',B)}
+ else {txt([ox-13,oy+27],'O');if(k===1){txt(add(P(point(.5)),[-6,-19]),'A');txt(add(P(point(1)),[-6,27]),'B')}}
+ dot(C,r,'#27718b33');c.beginPath();c.arc(...C,r,0,2*pi);c.strokeStyle='#86b2cb';c.lineWidth=3;c.stroke()
+ for(let i=0;i<8;i++){let z=i*pi/4-q*2*pi;line([C,add(C,[r*Math.cos(z),r*Math.sin(z)])],'#51788f',1.4)}
+ line([C,p],B,2);dot(C,5,E);txt(add(C,[-9,-12]),'C',E)
+ if(!local&&$('arrows').checked)arrow(C,[44/(1+k),0],E)
+ }else if(mode===1){
+ c.fillStyle='#215673';c.fillRect(0,oy-d*scale,w,d*scale)
+ for(let y of [oy,oy-d*scale])line([[0,y],[w,y]],'#b0cba7',5)
+ for(let i=0;i<8;i++){let x=(i*135+(local?0:o.s[0]*scale))%1080-80;if(local)line([[((i*135-o.s[0]*scale+1080)%1080)-70,oy+6],[((i*135-o.s[0]*scale+1080)%1080)-45,oy+6]],G);else arrow([x,oy-d*scale*.38],[32,0],E,1.5)}
+ if(local)txt([10,20],'相对水面',B,15)
+ else {line([P([0,0]),P([0,d])],W,1,[4,4]);txt([ox-18,20],'正对岸',W,15)}
+ }else{
+ let [x,y]=C
+ line([[0,oy+25],[w,oy+25]],G,2)
+ c.strokeStyle=E;c.lineWidth=2;c.strokeRect(x-99,16,198,oy+5)
+ for(let dx of [-68,68])dot([x+dx,oy+24],9,E)
+ line([[x-19,y],[x+19,y]],W,4)
+ txt([12,25],local?'车厢中 · 竖直往返':'地面上 · 抛物线',G)
+ }
+ function path(end){return Array.from({length:181},(_,i)=>P(point(i*end/180)))}
+ if($('future').checked)line(path(1),col+'88',2,[6,6])
+ line(path(q),col,3)
+ if($('ghost').checked)for(let i=0;i<q*16;i++)dot(P(point(i/16)),3.6,col+'aa')
+ if($('arrows').checked){let v=local?o.b:o.v,f=(local?25:44)/(mode?Math.hypot(U+V,V):U*(1+k));arrow(p,[v[0]*f,-v[1]*f],col)}
+ dot(p,7,col);dot(p,2,'#10263b');txt(add(p,[9,-6]),'P',col)
+}
+function vector(o){
+ let {line,dot,txt,arrow}=pen('vector'),scale=mode?146/(V+U):134/(U*(1+k))
+ let l=v=>[scale*v[0],-scale*v[1]],O=[144,143],J=add(O,l(o.e)),K=add(O,l(o.v))
+ line([[18,143],[432,143]],'#466077',1);line([[144,16],[144,265]],'#466077',1)
+ txt([412,135],'x',G);txt([123,24],'y',G)
+ if(Math.abs(o.b[1])<1e-8){
+ let Z=[144,89],Q=add(Z,l(o.e)),D=add(Q,l(o.b))
+ line([Z,[144,215]],G,1,[4,4]);line([D,[D[0],215]],G,1,[4,4])
+ if(o.b[0]<0){
+ arrow(Z,l(o.e),E,4);line([Q,add(Q,[0,23])],G,1,[3,3]);arrow(add(Q,[0,23]),l(o.b),B,3);txt([175,50],'反向箭头错开显示',G,15)
+ }else{arrow(Z,l(o.e),E,4);arrow(Q,l(o.b),B,3)}arrow([144,215],l(o.v),A,4)
+ txt([12,60],'分速度',W);txt([12,201],'合速度',A)
+ if(len(o.v)<1e-7)txt([161,222],'0',A,20)
+ }else{
+ line([O,add(O,l(o.b)),K],G,1.5,[5,5])
+ arrow(O,l(o.e),E,4);arrow(J,l(o.b),B,4);arrow(O,l(o.v),A,3);dot(O,4,W)
+ }
+ txt([12,284],'绿箭头起点 → 粉箭头终点',G,15)
+}
+function render(){
+ let o=state(q);if(!mode){$('lab').textContent=k===1?'地面系 · 纯滚动摆线':'地面系 · 滑动对照';$('caption').title='角速度';}draw(false,o);draw(true,o);vector(o)
+ $('progress').value=q*1000;$('time').textContent=fmt(q*o.T)+' s'+(mode?'':' · '+Math.round(q*360)+'°')
+ $('read').innerHTML=[['牵连',o.e],['相对',o.b],['绝对',o.v]].map(([name,v])=>'<div><span>'+name+'</span><span>('+v.map(fmt).join(', ')+')</span><b>大小 '+fmt(len(v))+'</b></div>').join('')
+ $('caption').textContent=mode===0?'ω = '+fmt(k*U/R)+' rad/s，ωR = '+fmt(k*U)+' m/s。轮心前进 '+fmt(o.s[0])+' m，P 对地位置 ('+o.p.map(fmt).join(', ')+') m。':mode===1?'渡河时间 '+fmt(o.T)+' s，落点相对正对岸偏移 '+fmt(state(1).p[0])+' m。':'最高点距抛出点 '+fmt(V*V/(2*g))+' m，往返时间 '+fmt(o.T)+' s。'
+ $('hint').textContent=mode===0?(k!==1?'滑动对照。最低点对地速度的水平分量为 '+fmt(U*(1-k))+' m/s。':q===0||q===1?'最低点：两个分速度大小相等、方向相反。P 对地瞬时静止，加速度仍然向上。':q===.5?'最高点：两个分速度都向右，合速度为轮心速度的两倍。':q===.25||q===.75?'两分速度垂直，合速度大小为 √2 v₀。':'看下图中半径 CP 与粉色速度箭头的方向。把粉箭头平移到绿箭头尖端，即可得到金色合速度。'):mode===1?'船头方向由相对速度决定，航迹方向由绝对速度决定。向右为下游。':'相对速度只有竖直分量。最高点相对速度为零，球仍随车向右运动。'
+}
+function play(v){run=v;$('play').textContent=v?'暂停':q>=1?'重播':'播放'}
+function seek(x){play(false);q=Math.max(0,Math.min(1,x));hold=0;render()}
+function restart(){q=0;hold=0;play(true);render()}
+function controls(){
+ $('settings').innerHTML=''
+ let items=mode===0?[['半径 R / m',.2,.6,.05,R],['轮心速度 / (m/s)',1,5,.5,U]]:mode===1?[['水流速度 / (m/s)',.5,2.5,.1,U],['船头偏角 / °',-65,65,1,ang]]:[['车速 / (m/s)',1,6,.5,U],['上抛速度 / (m/s)',2,6,.5,V]]
+ items.forEach(([s,min,max,step,x],i)=>{
+ let a=document.createElement('label');a.innerHTML=s+'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+x+'"><b>'+fmt(x)+'</b>'
+ $('settings').append(a);a.querySelector('input').oninput=e=>{
+ let z=+e.target.value;a.querySelector('b').textContent=fmt(z)
+ if(!mode){if(i)U=z;else R=z}else if(!i)U=z;else if(mode===1)ang=z;else V=z
+ render()
+ }
+ })
+}
+function change(i){
+ mode=i;R=.35;U=2;V=4;k=1;ang=0
+ document.querySelectorAll('#tabs button').forEach((btn,j)=>{btn.classList.toggle('on',i===j);$('notes'+j).classList.toggle('hidden',i!==j)})
+ $('question').textContent=['车轮向右滚，轮缘上的点为何会停下？','船头对准河对岸，船会到哪里？','车厢里竖直上抛，球会落在身后吗？'][i]
+ $('lab').textContent=['地面系 · 轮缘点 P 的摆线','岸上观察 · 船的航迹','地面观察 · 球的轨迹'][i]
+ $('moving').textContent=['轮心平移系 · 不跟着车轮转','随水漂流 · 水相对静止','车厢系 · 乘客看到的运动'][i]
+ $('guide').textContent=['P 对地速度＝轮心对地速度＋P 相对轮心平移系的速度。若坐标轴也随轮子转，P 在那套坐标中固定，此时不能直接套用本图的分解。','船对岸速度＝水对岸速度＋船对水速度。船的静水速率恒取 4 m/s，河宽 12 m。','球对地速度＝车对地速度＋球对车速度。取 g = 9.8 m/s²，忽略空气阻力。'][i]
+ $('keys').innerHTML=''
+ function key(s,fn){let btn=document.createElement('button');btn.textContent=s;btn.onclick=fn;$('keys').append(btn)}
+ if(i===0){
+ ;['起点 O','左侧','最高点','右侧','再次触地'].forEach((s,j)=>key(s,()=>seek(j/4)))
+ ;[['纯滚动',1],['转得偏慢',.7],['转得偏快',1.35]].forEach(([s,z])=>key(s,()=>{k=z;restart()}))
+ }else if(i===1){key('最短时间',()=>{ang=0;controls();restart()});key('正好到对岸',()=>{ang=-Math.asin(U/V)*180/pi;controls();restart()});key('顺流斜渡',()=>{ang=32;controls();restart()})}
+ else ['离手','最高点','回到手中'].forEach((s,j)=>key(s,()=>seek(j/2)))
+ controls();restart()
+}
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>change(i))
+$('play').onclick=()=>{if(!run&&q===1)restart();else play(!run)}
+$('reset').onclick=()=>seek(0);$('prev').onclick=()=>seek(q-.0125);$('next').onclick=()=>seek(q+.0125)
+$('progress').oninput=e=>seek(+e.target.value/1000)
+for(let id of ['arrows','ghost','future'])$(id).onchange=render
+function frame(now){let dt=Math.min(70,now-last)/1000;last=now;if(run){if(q===1){hold+=dt;if(!$('loop').checked)play(false);else if(hold>1)restart()}else{q=Math.min(1,q+dt*$('rate').value/8);render()}}requestAnimationFrame(frame)}
+change(0);requestAnimationFrame(frame)
+</script></html>
