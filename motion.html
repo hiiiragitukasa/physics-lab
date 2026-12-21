@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{width:min(96%,1420px);margin:18px auto 70px;background:#eff4f6;color:#153146;font:17px/1.65 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#006e69}a{text-decoration:none}h1{font-size:29px;margin:9px 0}h2{font-size:19px;margin:6px 0}button,select{font:inherit;color:inherit;background:white;border:1px solid #cad7de;padding:6px 13px;border-radius:9px;cursor:pointer}button:hover,.on,#play{background:#006e68;color:white}input{accent-color:#037c75}input[type=range]{flex:1;min-width:90px}article,details{background:white;border:1px solid #d7e3e7;border-radius:14px;padding:12px 18px;margin:12px 0}small{color:#506578;font-size:15px}canvas{width:100%;display:block;background:#10263b;border-radius:11px}summary{cursor:pointer;font-weight:bold}math{font-family:"Cambria Math",math;font-size:1.14em}math[display=block]{background:#edf6fa;border-radius:10px;padding:13px 0;font-size:1.34em;margin:12px 0}p{margin:9px 0}.panels{display:grid;grid-template-columns:1.88fr 1fr;gap:12px}.panels article{min-width:0;padding:9px 12px}.panels header{min-height:44px}#legend{display:flex;align-items:center;justify-content:center;gap:13px;background:#10263b;color:white;padding:12px;border-radius:11px;margin-top:12px;font-size:22px;font-weight:bold}#legend small{color:#d0dfed;font-weight:normal}#legend span:nth-child(1){color:#ffcd64}#legend span:nth-child(3){color:#59dfc9}#legend span:nth-child(5){color:#f89ccb}#hint{background:#def2ee;padding:11px;border-radius:8px}#read{font-size:16px;font-variant-numeric:tabular-nums}#read div{display:flex;justify-content:space-between;border-bottom:1px solid #e5eaef;padding:4px}#controls{margin-top:0}#keys{margin-top:11px}#time{min-width:125px}#settings{margin:10px 0}#settings label{flex:1}#settings input{max-width:270px}#settings b{min-width:72px}#caption{min-height:46px}.hidden{display:none}#guide{font-size:16px}
 #settings label{min-width:290px}#keys button{font-size:15px}#settings b{min-width:52px}#settings input{min-width:90px}</style>
-<header><a href="index.html">← 高中物理实验室　/　运动的合成与分解</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
+<header><a href="index.html">← 实验目录　/　01　运动合成</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
 <header><h1 id="question"></h1><nav id="tabs"><button>车轮与摆线</button><button>小船过河</button><button>车厢抛球</button><a href="conveyor.html">垂直传送带 ↗</a></nav></header>
 <div id="legend"><span>绝对速度</span><i>＝</i><span>牵连速度</span><i>＋</i><span>相对速度</span><small>　矢量相加 · 箭头首尾相接</small></div>
 <div class="panels"><article><header><h2 id="lab"></h2><nav><label><input type="checkbox" id="ghost" checked>残影</label><label><input type="checkbox" id="future" checked>完整轨迹</label><label><input type="checkbox" id="arrows" checked>速度</label></nav></header>
@@ -251,12 +251,12 @@ function change(i){
  else ['离手','最高点','回到手中'].forEach((s,j)=>key(s,()=>seek(j/2)))
  controls();restart()
 }
-document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>change(i))
+document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{change(i);if(location.protocol.startsWith("http"))history.replaceState(null,"",["#wheel","#boat","#train"][i])})
 $('play').onclick=()=>{if(!run&&q===1)restart();else play(!run)}
 $('reset').onclick=()=>seek(0);$('prev').onclick=()=>seek(q-.0125);$('next').onclick=()=>seek(q+.0125)
 $('progress').oninput=e=>seek(+e.target.value/1000)
 for(let id of ['arrows','ghost','future'])$(id).onchange=render
 function frame(now){let dt=Math.min(70,now-last)/1000;last=now;if(run){if(q===1){hold+=dt;if(!$('loop').checked)play(false);else if(hold>1)restart()}else{q=Math.min(1,q+dt*$('rate').value/8);render()}}requestAnimationFrame(frame)}
-change(location.hash==='#boat'?1:0);requestAnimationFrame(frame)
+change(location.hash==='#boat'?1:location.hash==='#train'?2:0);requestAnimationFrame(frame)
 </script></html>
 
