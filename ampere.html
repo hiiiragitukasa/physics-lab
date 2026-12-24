@@ -1,10 +1,83 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>安培力中的矢量长度 L</title><style>
-:root{--ink:#17324d;--blue:#1776d2;--red:#ef5b5b;--green:#159a78;--bg:#f5f8fc}*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}header{padding:18px 5%;background:#fff;border-bottom:1px solid #dbe5ef}header a{color:var(--blue);text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:24px 5%}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end}.hero h1{margin:8px 0;font-size:clamp(26px,4vw,44px)}.hero p{color:#5d7185}.panel{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 28px #17324d12;margin:18px 0}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.controls button{border:0;border-radius:10px;padding:10px 15px;background:#e6eef7;color:var(--ink);cursor:pointer;font-weight:600}.controls button.active{background:var(--blue);color:#fff}.controls label{display:flex;align-items:center;gap:7px}.stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:20px;align-items:center}.stage svg{width:100%;background:#f9fbfe;border-radius:14px}.card h2{margin-top:0}.formula{font-size:1.35rem;background:#eff7ff;padding:14px;border-radius:12px;margin:12px 0}.key{color:var(--blue);font-weight:700}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.94rem}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}.note{color:#5d7185;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{padding:15px;border:1px solid #dbe5ef;border-radius:13px}.mini strong{display:block;margin-bottom:6px}@media(max-width:760px){.stage{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{display:block}}
- .eq{font-family:Georgia,"Times New Roman",serif;font-size:1.1em;letter-spacing:.02em} </style><script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]]},svg:{fontCache:"global"}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><header><a href="index.html">← 实验目录</a></header><main class="wrap"><section class="hero"><div><div>05 · 电磁学</div><h1>安培力中的矢量长度 <i>L</i></h1><p>把弯曲导线拆成小段，看见“首尾相接的矢量和”</p></div><div class="formula">\(\vec F=I\vec L\times\vec B\)</div></section><section class="panel"><div class="controls"><button class="active" data-mode="curve">弯曲导线</button><button data-mode="straight">等效直导线</button><button data-mode="closed">闭合线圈</button><label>分段数量 <input id="parts" type="range" min="2" max="8" value="5"><b id="n">5</b></label><button id="play">▶ 动画合成</button></div><div class="legend"><span><i class="dot" style="background:#ef5b5b"></i>导线微元 \(\mathrm d\vec l\)</span><span><i class="dot" style="background:#1776d2"></i>合矢量 \(\vec L\)</span><span><i class="dot" style="background:#159a78"></i>磁场 \(\vec B\)</span></div><div class="stage"><svg id="svg" viewBox="0 0 700 390" role="img" aria-label="导线分段和矢量合成示意图"></svg><div class="card"><h2 id="title">弯曲导线：逐段相加</h2><p class="note" id="desc">沿电流方向把导线分成小段，每一段都有自己的方向。将这些小段矢量首尾相接，合矢量只由起点和终点决定。</p><div class="formula">\(\vec L=\sum_i\Delta\vec l_i=\overrightarrow{AB}\)</div><div class="formula">\(\vec F=I\vec L\times\vec B\)</div><p class="note">匀强磁场中，弯曲形状改变，起点和终点不变时，整段导线的合安培力不变。</p></div></div></section><section class="grid"><div class="mini"><strong>① 不是长度相加</strong>不能把弯曲导线的实际长度直接代入 (L)。方向不同的段必须先做矢量求和。</div><div class="mini"><strong>② 起点到终点</strong>首尾相接后，(ec L) 是从电流起点 (A) 指向终点 (B) 的位移矢量。</div><div class="mini"><strong>③ 闭合线圈</strong>(oint mathrm dec l=0)，所以匀强磁场中线圈所受合安培力为零，但可能有力矩。</div></section></main><script>
-const svg=document.querySelector('#svg'),parts=document.querySelector('#parts'),nEl=document.querySelector('#n');let mode='curve',playing=false,t=0;const modes={curve:['弯曲导线：逐段相加','沿电流方向把导线分成小段，每一段都有自己的方向。将这些小段矢量首尾相接，合矢量只由起点和终点决定。'],straight:['直导线：结果最直接','所有微元方向相同，矢量和退化为普通长度相加，\(L\) 就是导线长度。'],closed:['闭合线圈：合矢量为零','首尾重新回到起点，所有微元矢量相加为零。合安培力为零，但磁力仍可能产生力矩。']};
-function pt(u){if(mode==='straight')return [90+520*u,200];if(mode==='closed'){let a=2*Math.PI*u;return [350+220*Math.cos(a),200+120*Math.sin(a)];}return [90+520*u,200-90*Math.sin(Math.PI*u)*(.55+.45*Math.sin(2*Math.PI*u)**2)];}
-function arrow(x1,y1,x2,y2,color,w=4,label=''){let a=Math.atan2(y2-y1,x2-x1),h=10;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/><path d="M ${x2} ${y2} l ${-h*Math.cos(a-.5)} ${-h*Math.sin(a-.5)} l ${-h*Math.cos(a+.5)} ${-h*Math.sin(a+.5)}" fill="none" stroke="${color}" stroke-width="${w}"/>${label?`<text x="${(x1+x2)/2+8}" y="${(y1+y2)/2-8}" fill="${color}" font-size="20" font-weight="700">${label}</text>`:''}`}
-function typeset(){
- document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0&&el.textContent.includes('\\(')){let x=el.innerHTML;x=x.replaceAll('\\(\\vec F=I\\vec L\\times\\vec B\\)','<b class=eq>𝐅 = I𝐋 × 𝐁</b>').replaceAll('\\(\\vec L=\\sum_i\\Delta\\vec l_i=\\overrightarrow{AB}\\)','<b class=eq>𝐋 = Σ Δ𝐥ᵢ = 𝐀𝐁</b>').replaceAll('\\(L\\)','<i>L</i>').replaceAll('\\(\\vec L\\)','𝐋').replaceAll('\\(\\vec B\\)','𝐁').replaceAll('\\(\\mathrm d\\vec l\\)','d𝐥').replaceAll('\\(\\oint \mathrm d\\vec l=0\\)','∮ d𝐥 = 0').replaceAll('\\(\\)', '');el.innerHTML=x;}});
- if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();
-}function draw(){let N=+parts.value; nEl.textContent=N;let out='<defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#159a78"/></marker></defs>';out+='<line x1="45" y1="330" x2="650" y2="330" stroke="#d8e2ed"/><text x="48" y="355" fill="#708399">电流方向  A → B</text>';let ps=[];for(let i=0;i<=N;i++){let p=pt(i/N);ps.push(p);if(i)out+=arrow(ps[i-1][0],ps[i-1][1],p[0],p[1],'#ef5b5b',3);out+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ef5b5b"/>`;}if(mode!=='closed')out+=arrow(ps[0][0],ps[0][1],ps[N][0],ps[N][1],'#1776d2',6,'L');else out+=`<text x="285" y="55" fill="#1776d2" font-size="22" font-weight="700">Σ Δl = 0</text>`;out+=arrow(570,315,570,205,'#159a78',5,'B');out+=`<text x="585" y="205" fill="#159a78" font-size="18">磁场方向</text>`;svg.innerHTML=out;typeset();document.title=modes[mode][0]+' | 物理实验室';}document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('#title').textContent=modes[mode][0];document.querySelector('#desc').innerHTML=modes[mode][1];draw()});parts.oninput=draw;document.querySelector('#play').onclick=()=>{playing=!playing;document.querySelector('#play').textContent=playing?'Ⅱ 暂停':'▶ 动画合成';if(playing)step()};function step(){if(!playing)return;t+=.03;parts.value=2+Math.round((Math.sin(t)+1)*3);draw();requestAnimationFrame(step)}draw();</script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>安培力中的有效长度 · 高中物理实验室</title>
+<style>
+*{box-sizing:border-box}body{width:min(96%,1420px);margin:18px auto 70px;background:#eff4f6;color:#153146;font:17px/1.65 system-ui,"Microsoft YaHei"}header,nav,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#006e69}a{text-decoration:none}h1{font-size:29px;margin:9px 0}h2{font-size:19px;margin:6px 0}button,select{font:inherit;color:inherit;background:white;border:1px solid #cad7de;padding:6px 13px;border-radius:9px;cursor:pointer}button:hover,.on,#play{background:#006e68;color:white}input{accent-color:#037c75}input[type=range]{flex:1;min-width:90px}article,details{background:white;border:1px solid #d7e3e7;border-radius:14px;padding:12px 18px;margin:12px 0}small{color:#506578;font-size:15px}canvas{width:100%;display:block;background:#10263b;border-radius:11px}summary{cursor:pointer;font-weight:bold}math{font-family:"Cambria Math",math;font-size:1.14em}math[display=block]{background:#edf6fa;border-radius:10px;padding:13px 0;font-size:1.34em;margin:12px 0}p{margin:9px 0}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:12px}main article{min-width:0;margin-bottom:0;padding:10px 12px}svg{display:block;width:100%;background:#10263b;border-radius:10px;margin:7px 0}#bar{background:#10263b;color:white;border-radius:10px;padding:10px 16px;margin-top:9px}#bar span{font-weight:bold}label{flex:1;min-width:235px}output{min-width:56px}#hint{padding:10px;background:#def2ee;border-radius:8px}math{max-width:100%;overflow:auto}nav{margin:7px 0} @media(max-width:820px){main{display:block}h1{font-size:23px}main article{padding:8px}math[display=block]{font-size:1.1em}}
+</style><header><a href="index.html">← 实验目录　/　06　电磁学</a><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏</button></header>
+<header><h1>导线绕了远路，合安培力会变大吗？</h1><nav id="tabs"><button>两段折线</button><button>弯曲导线</button><button>等效直线</button><button>闭合线圈</button></nav></header>
+<header id="bar"><span style="color:#ffc961">→ 沿电流分段</span><span style="color:#fa9ac2">→ 每段安培力</span><span style="color:#60e4cd">→ 矢量和</span><div id="field"></div></header>
+<main><article><header><h2>01　沿导线走一遍</h2><small>电流 2 A　·　匀强磁场 0.5 T</small></header><svg viewBox="0 0 580 330" id="wire" aria-label="导线及每段受力"></svg><header id="length"></header></article>
+<article><header><h2>02　把力首尾相接</h2><small>仅作矢量求和</small></header><svg viewBox="0 0 400 330" id="force" aria-label="力的矢量和"></svg><header id="total"></header></article></main>
+<article><nav><button id="play">▶ 逐段合成</button><button id="prev">上一步</button><button id="next">下一步</button><button id="end">看完整结果</button><button id="flip">反转磁场</button><label id="adjust"><span id="param"></span><input type="range" id="slider"><output id="val"></output></label></nav><div id="hint"></div></article>
+<article><h2>03　为什么能把折线换成直线？</h2>
+<p>先看折线。电流从 A 经 C 流到 B。磁场垂直纸面向里时，把每段金色箭头逆时针转 90°，再按同一个比例缩放，就得到粉色的力。两支箭头一起转，原来首尾相接的关系仍然成立。</p>
+<math display="block"><mover><mi>F</mi><mo>→</mo></mover><mo>=</mo><mi>I</mi><mo>(</mo><mover><mi>AC</mi><mo>→</mo></mover><mo>+</mo><mover><mi>CB</mi><mo>→</mo></mover><mo>)</mo><mo>×</mo><mover><mi>B</mi><mo>→</mo></mover><mo>=</mo><mi>I</mi><mover><mi>AB</mi><mo>→</mo></mover><mo>×</mo><mover><mi>B</mi><mo>→</mo></mover></math>
+<p><b>中间点为什么消失？</b> 从 A 走到 C 再走到 B，向上和向下的位移抵消，只剩向右的 4 m。对应地，两段力的水平分量抵消，竖直分量相加。拖动折点高度，观察这两件事能否同时成立。</p>
+<p><b>再把导线弯起来。</b> 用越来越短的折线段逼近曲线。每多一个中间点，就多一次“到达”和“离开”，最后依然只剩两个端点。</p>
+<math display="block"><mover><mi>L</mi><mo>→</mo></mover><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>Δ</mi><msub><mover><mi>l</mi><mo>→</mo></mover><mi>i</mi></msub><mo>=</mo><mover><mi>AB</mi><mo>→</mo></mover><mspace width="1.5em"/><mover><mi>F</mi><mo>→</mo></mover><mo>=</mo><mi>I</mi><mover><mi>L</mi><mo>→</mo></mover><mo>×</mo><mover><mi>B</mi><mo>→</mo></mover></math>
+<p>一般情况下，合力大小为 <math><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>L</mi><mi>sin</mi><mi>θ</mi></math>，θ 是沿电流从起点指向终点的矢量与磁场的夹角。图中开口导线的 θ 为 90°。若各处磁场不同，就不能提出同一个磁场矢量。</p></article>
+<details><summary>课堂追问　半径 2 m 的半圆导线，改成整圆后会怎样？</summary><p>保持图中的电流和磁场。半圆弧长为 2π m，首尾相距 4 m，合力为 4 N。绕完整圆后，起点与终点重合，合力为零，各小段仍然受力。等效直线只用于求合力，不能据此判断局部受力或力矩。</p></details>
+<script>
+const $=id=>document.getElementById(id), gold='#ffc961',pink='#fa9ac2',mint='#60e4cd',white='#e3eff8',grey='#587287'
+let mode=0,h=1.5,n=8,k=2,d=1,timer
+const count=()=>[2,n,1,n][mode]
+function arrow([x,y],[u,v],c,w=3){
+ let l=Math.hypot(u-x,v-y),a=Math.atan2(v-y,u-x)*180/Math.PI,b=Math.min(12,l*.4)
+ return l<.01?'':'<g transform="translate('+x+' '+y+') rotate('+a+')"><path stroke="'+c+'" stroke-width="'+w+'" d="M0 0H'+(l-b*.8)+'"/><path fill="'+c+'" d="M'+l+' 0l-'+b+' '+b*.48+'v-'+b*.96+'Z"/></g>'
+}
+function txt(x,y,t,c=white){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="18">'+t+'</text>'}
+function draw(){
+ let N=count(),loop=mode===3,p=[],a='',b='',s=0,rot=([x,y])=>[d*y,-d*x],left=([x,y])=>[290+100*x,(loop?165:mode===1?260:228)+100*y],right=([x,y])=>[200+x*61,165+y*61]
+ for(let i=0;i<=N;i++){
+ let u=i/N,t=2*Math.PI*u
+ p.push(loop?[-1.7*Math.cos(t),-1.1*Math.sin(t)]:[4*u-2,-[h,2,0][mode]*Math.sin(t/2)])
+ }
+ if(loop)p[N]=p[0]
+ for(let x=30;x<580;x+=65)for(let y=31;y<330;y+=58)a+=txt(x,y,d===1?'⊗':'⊙','#2b495e')
+ for(let i=0;i<N;i++){
+ let [x,y]=p[i],[u,v]=p[i+1],dx=u-x,dy=v-y,[r,j]=rot([dx,dy]),m=(u+x)/2,q=(v+y)/2
+ s+=Math.hypot(dx,dy)
+ a+=arrow(left(p[i]),left(p[i+1]),i<k?gold:grey,4)
+ if(i<k)a+=arrow(left([m,q]),left([m+r*.28,q+j*(mode===2?.19:.28)]),pink)
+ b+=arrow(right(rot(p[i])),right(rot(p[i+1])),i<k?pink:grey,4)
+ }
+ let off=mode===2||(!mode&&h<.45)?42:0
+ let shift=([x,y])=>[x,y+off]
+ if(k>1||mode===2){
+ a+=arrow(shift(left(p[0])),shift(left(p[k])),mint,3)
+ let start=right(rot(p[0])),stop=right(rot(p[k]))
+ if(mode===2||(!mode&&h<.45)){start[0]+=34;stop[0]+=34}
+ b+=arrow(start,stop,mint,4)
+ }
+ a+=txt(loop?60:66,loop?170:mode===1?267:235,loop?'A = B':'A')+(loop?'':txt(514,mode===1?267:235,'B'))
+ if(!mode)a+=txt(290,213-h*100,'C')
+ if(mode===1)a+=txt(120,32,'半圆弧 · 折线逼近')
+ if(!loop&&k===N)a+=txt(290,(mode===1?305:258)+off,'L = 4 m',mint)
+ if(loop&&k===N)a+=txt(290,170,'L = 0',mint)
+ if(!mode&&h>.55){b+=txt(200+d*(61*h/2+25),165+d*69,'F₁',pink)+txt(200+d*(61*h/2+25),165-d*59,'F₂',pink)}
+ if(k===N)b+=txt(loop?200:200-d*92,171,loop?'合力为零':'F = 4 N',mint)
+ $('wire').innerHTML=a;$('force').innerHTML=b
+ $('length').innerHTML='<span>'+(mode===1||loop?'折线全长':'导线全长')+' '+s.toFixed(2)+' m</span><b>首尾距离 '+(loop?0:4)+' m</b>'
+ $('total').innerHTML='<span>已加 '+k+' / '+N+' 段</span><b>'+(k===N?'合力 ':'当前合力 ')+Math.hypot(p[k][0]-p[0][0],p[k][1]-p[0][1]).toFixed(2)+' N'+(k===N&&!loop?(d===1?' ↑':' ↓'):'')+'</b>'
+ $('field').textContent=d===1?'⊗ 磁场垂直纸面向里':'⊙ 磁场垂直纸面向外'
+ $('val').textContent=mode?n+' 段':h.toFixed(1)+' m'
+ $('hint').textContent=k<N?'只有一段时，合矢量就是该段本身。加入第二段后观察绿色箭头，它始终从第一支箭头的起点指向已加各段的末端。灰色段还未加入。':[
+ '每段力的大小为 '+(s/2).toFixed(2)+' N，水平分量相互抵消，竖直分量各为 2 N。试着拖动折点 C 的高度。','加密分段，折线全长逐渐接近 2π m，端点距离始终为 4 m。','两支同向箭头错开绘制，方便比较。合力大小为 0.5 × 2 × 4 = 4 N。','两幅图的箭头都绕回了起点。各段力不为零，合力却为零。'][mode]
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='▶ 逐段合成'}
+function select(i){
+ pause();mode=i;k=count()
+ Array.from($('tabs').children).forEach((b,j)=>b.className=i===j?'on':'')
+ $('adjust').style.display=i===2?'none':'flex'
+ $('param').textContent=i?'分段数量':'折点高度'
+ Object.assign($('slider'),i?{min:4,max:24,step:2,value:n}:{min:0,max:1.8,step:.1,value:h})
+ draw()
+}
+Array.from($('tabs').children).forEach((b,i)=>b.onclick=()=>select(i))
+$('slider').oninput=e=>{pause();if(mode)n=+e.target.value;else h=+e.target.value;k=count();draw()}
+$('flip').onclick=()=>{d=-d;draw()}
+$('play').onclick=()=>{if(timer)return pause();if(k===count())k=0;draw();$('play').textContent='Ⅱ 暂停';timer=setInterval(()=>{k++;draw();if(k===count())pause()},Math.max(350,2200/count()))}
+$('prev').onclick=()=>{pause();k=Math.max(0,k-1);draw()}
+$('next').onclick=()=>{pause();k=k===count()?1:k+1;draw()}
+$('end').onclick=()=>{pause();k=count();draw()}
+select(0)
+</script>
