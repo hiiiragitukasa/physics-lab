@@ -24,6 +24,7 @@ const examples=[
 [2,'03.3','锥形车轮过弯','rail.html','同轴转动 · 纯滚动 · 最小转弯半径','火车 铁轨 轮对 圆台 锥度 江西 2025 高考 真题 横移 角速度','M8 23H54M7 14L20 9V37L7 32ZM55 14L42 9V37L55 32ZM13 35V41M49 35V41'],
 [3,'04.1','简谐运动与相图','shm.html','弹簧振子 · 相空间 · 机械能','单摆 相位 角频率 振动图 平衡位置 回复力 弹性势能 动能 椭圆 相轨迹 能量守恒','M6 23H56M31 4V42M31 7a16 16 0 1 0 .01 0M31 23L44 14V23'],
 [3,'04.2','波的传播','shm.html#waves','波形图 · 振动图 · 相位差','波长 横波 波速 质点速度 机械波 相图 波动方程 同相 反相 传播方向 频率 周期','M4 23H58M4 23Q17  -8 31 23T58 23M17 9V37'],
+[4,'05.2','安培力中的矢量长度 L','ampere.html','微元矢量 · 首尾相接 · 合安培力','安培力 磁场 通电导线 矢量求和 叉乘 L长度 弯曲导线 匀强磁场 力矩 电磁学','M8 23H54M18 9L43 23L18 37M43 23L53 14M43 23L53 32'],
 [4,'05.1','光电效应','photoelectric.html','逸出功 · 遏止电压 · 饱和电流','光子 光电管 爱因斯坦 普朗克常量 量子物理 截止频率 极限频率 阈频 光强 光电流 最大初动能 公式 课堂快测','M17 10V36M50 10V36M3 23Q6 15 9 23T15 23M23 23H45L39 18M45 23L39 28']
 ]
 const $=id=>document.getElementById(id),read=k=>{try{let x=JSON.parse(localStorage.getItem('phy.'+k));if(Array.isArray(x))return [...new Set(x.filter(v=>examples.some(e=>e[3]===v)))]}catch{}return []}
@@ -52,7 +53,7 @@ function show(){
  if(!results.length){$('list').innerHTML='<div class="empty">'+(!$('q').value&&tab==='★ 收藏'?'点击例子右侧的 ☆，下次备课可从这里打开。':!$('q').value&&tab==='最近打开'?'从目录打开例子后，会在这里显示。':'当前范围没有匹配结果。')+' <button id="all">查看全部</button></div>';$('all').onclick=reset}
  $('list').querySelectorAll('.star').forEach(btn=>btn.onclick=()=>{let h=btn.dataset.href;stars=stars.includes(h)?stars.filter(x=>x!==h):stars.concat(h);save('stars',stars);show()})
  $('list').querySelectorAll('a:not([download])').forEach(a=>a.onclick=()=>remember(a.getAttribute('href')))
- try{history.replaceState({q:$('q').value,tab},'')}catch{}
+ history.replaceState({q:$('q').value,tab},'')
 }
 function reset(){tab='全部';$('q').value='';show()}
 $('q').oninput=show;$('clear').onclick=()=>{$('q').value='';show();$('q').focus()}
