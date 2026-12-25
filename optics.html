@@ -19,6 +19,81 @@
 </section>
 
 <section class="section">
+<h2>俯视图：光程到底是哪一段</h2>
+<p>下面的图是装置的俯视图。光从左向右传播，屏上的观察点记作 <b>P</b>。光程就是光线从缝到 P 实际走过的斜线长度，不是缝间距，也不是屏距。</p>
+<div class="twocol">
+<div class="card">
+<b class="accent">双缝：两条实际光路</b>
+<svg viewBox="0 0 720 360" role="img" aria-label="双缝俯视图，标出两条光路和光程差" style="width:100%;height:auto;background:#f8fbfc;border-radius:10px">
+<defs>
+<marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2a7790"/></marker>
+<marker id="arrGold" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#bd7419"/></marker>
+</defs>
+<line x1="55" y1="180" x2="155" y2="180" stroke="#6d8790" stroke-width="3" marker-end="url(#arrBlue)"/>
+<text x="55" y="160" fill="#42636f" font-size="16">入射光</text>
+<line x1="205" y1="55" x2="205" y2="305" stroke="#173246" stroke-width="5"/>
+<rect x="198" y="112" width="14" height="32" fill="#fff"/>
+<rect x="198" y="216" width="14" height="32" fill="#fff"/>
+<text x="178" y="103" fill="#173246" font-size="16">S₁</text><text x="178" y="270" fill="#173246" font-size="16">S₂</text>
+<line x1="205" y1="128" x2="650" y2="92" stroke="#08746c" stroke-width="3"/>
+<line x1="205" y1="232" x2="650" y2="92" stroke="#08746c" stroke-width="3"/>
+<circle cx="650" cy="92" r="6" fill="#bd7419"/><text x="663" y="98" fill="#173246" font-size="17" font-weight="700">P</text>
+<line x1="650" y1="55" x2="650" y2="305" stroke="#173246" stroke-width="4"/>
+<text x="658" y="325" fill="#42636f" font-size="15">屏</text>
+<text x="370" y="92" fill="#08746c" font-size="16">r₁</text><text x="400" y="190" fill="#08746c" font-size="16">r₂</text>
+<line x1="205" y1="128" x2="205" y2="232" stroke="#bd7419" stroke-width="2" marker-start="url(#arrGold)" marker-end="url(#arrGold)"/>
+<text x="150" y="185" fill="#bd7419" font-size="16">d</text>
+<line x1="205" y1="270" x2="650" y2="270" stroke="#8aa1aa" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="412" y="291" fill="#42636f" font-size="15">L（缝到屏的距离）</text>
+<path d="M255 145 A54 54 0 0 1 258 163" fill="none" stroke="#bd7419" stroke-width="2"/>
+<text x="263" y="158" fill="#bd7419" font-size="16">θ</text>
+<text x="355" y="48" fill="#245d8c" font-size="15">真实光程是两条斜线 r₁、r₂</text>
+</svg>
+<p class="note">两束光到达同一点 P 的光程差是 <b>Δ=r₂−r₁</b>。在远场近似下，把缝间距 d 投影到传播方向，就得到 Δ≈d sinθ。</p>
+</div>
+<div class="card">
+<b class="accent">投影：为什么出现 d sinθ</b>
+<svg viewBox="0 0 500 360" role="img" aria-label="缝间距投影到传播方向得到光程差" style="width:100%;height:auto;background:#f8fbfc;border-radius:10px">
+<defs><marker id="arrProj" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#245d8c"/></marker></defs>
+<line x1="85" y1="270" x2="425" y2="90" stroke="#8aa1aa" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="125" y1="210" x2="425" y2="90" stroke="#08746c" stroke-width="3"/>
+<line x1="125" y1="210" x2="205" y2="250" stroke="#bd7419" stroke-width="3"/>
+<line x1="205" y1="250" x2="425" y2="90" stroke="#08746c" stroke-width="3"/>
+<line x1="125" y1="210" x2="125" y2="290" stroke="#bd7419" stroke-width="2"/>
+<line x1="205" y1="250" x2="205" y2="330" stroke="#bd7419" stroke-width="2"/>
+<line x1="125" y1="290" x2="205" y2="330" stroke="#bd7419" stroke-width="2" marker-start="url(#arrProj)" marker-end="url(#arrProj)"/>
+<text x="160" y="325" fill="#bd7419" font-size="16">d</text>
+<line x1="125" y1="210" x2="205" y2="250" stroke="#245d8c" stroke-width="3" marker-end="url(#arrProj)"/>
+<text x="150" y="220" fill="#245d8c" font-size="16">Δ=d sinθ</text>
+<text x="282" y="75" fill="#42636f" font-size="15">传播方向</text>
+<path d="M160 205 A38 38 0 0 1 175 222" fill="none" stroke="#bd7419" stroke-width="2"/>
+<text x="178" y="214" fill="#bd7419" font-size="16">θ</text>
+<circle cx="125" cy="210" r="5" fill="#08746c"/><circle cx="205" cy="250" r="5" fill="#08746c"/>
+<text x="102" y="196" fill="#173246" font-size="15">S₁</text><text x="207" y="270" fill="#173246" font-size="15">S₂</text>
+</svg>
+<p class="note">严格说，这是把 S₁、S₂ 的间隔向“垂直于传播方向”的方向投影。投影长度就是两条近似平行光线之间的路程差。</p>
+</div>
+</div>
+<div class="card" style="margin-top:14px">
+<b class="accent">单缝：把两条缝换成缝的上下边缘</b>
+<svg viewBox="0 0 900 190" role="img" aria-label="单缝俯视图，标出缝宽和两条边缘光程" style="width:100%;height:auto;background:#f8fbfc;border-radius:10px">
+<line x1="120" y1="35" x2="120" y2="155" stroke="#173246" stroke-width="6"/>
+<rect x="112" y="58" width="16" height="74" fill="#fff"/>
+<text x="94" y="53" fill="#173246" font-size="16">上边缘 A</text><text x="89" y="178" fill="#173246" font-size="16">下边缘 B</text>
+<line x1="120" y1="58" x2="760" y2="32" stroke="#08746c" stroke-width="3"/>
+<line x1="120" y1="132" x2="760" y2="32" stroke="#08746c" stroke-width="3"/>
+<circle cx="760" cy="32" r="6" fill="#bd7419"/><text x="775" y="38" fill="#173246" font-size="17" font-weight="700">P</text>
+<line x1="760" y1="15" x2="760" y2="172" stroke="#173246" stroke-width="4"/>
+<line x1="120" y1="58" x2="120" y2="132" stroke="#bd7419" stroke-width="2" marker-start="url(#arrGold)" marker-end="url(#arrGold)"/>
+<text x="88" y="101" fill="#bd7419" font-size="16">a</text>
+<text x="350" y="45" fill="#08746c" font-size="16">r_A</text><text x="370" y="112" fill="#08746c" font-size="16">r_B</text>
+<text x="350" y="168" fill="#245d8c" font-size="15">光程差 Δ=r_B−r_A≈a sinθ</text>
+<text x="770" y="165" fill="#42636f" font-size="15">屏</text>
+</svg>
+</div>
+</section>
+
+<section class="section">
 <h2>先看结论</h2>
 <div class="grid">
 <div class="card"><b class="accent">双缝干涉</b>两条窄缝可看成相干的两个次级光源。路径差 Δ=d sinθ，亮纹满足 Δ=mλ，暗纹满足 Δ=(m+½)λ。</div>
