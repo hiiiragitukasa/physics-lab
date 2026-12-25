@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单缝衍射与双缝干涉 · 高中物理实验室</title>
+<style>
+:root{--ink:#173246;--muted:#5e7480;--line:#d7e4e7;--panel:#fff;--bg:#f3f6f7;--teal:#08746c;--blue:#245d8c;--gold:#b56d16;--soft:#e6f3f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{width:min(1180px,94%);margin:auto;padding-bottom:64px}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:9px;background:none}button:focus-visible,input:focus-visible{outline:3px solid #df9b41;outline-offset:2px}.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0 12px;gap:16px}.back{color:var(--teal);font-weight:650}.eyebrow{font-size:12px;letter-spacing:3px;color:var(--teal);font-weight:700}.top h1{font-size:30px;margin:3px 0 0;letter-spacing:1px}.hero{background:linear-gradient(130deg,#103448,#146b68);color:#fff;border-radius:18px;padding:24px 28px;margin:12px 0 20px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}.hero h2{font-size:25px;margin:0 0 6px}.hero p{margin:0;color:#d8f1ed}.formulaHero{font:700 21px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#ffe3a8;text-align:center}.section{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:20px}.section h2{font-size:20px;margin:0 0 12px}.section h3{font-size:17px;margin:18px 0 7px;color:#194c63}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#f7fafb;border:1px solid var(--line);border-radius:12px;padding:13px}.card b{display:block;margin-bottom:3px}.accent{color:var(--teal)}.warning{color:var(--gold)}.math{font:600 16px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f4f8f9;border-left:4px solid #64b9aa;border-radius:7px;padding:10px 13px;margin:9px 0;overflow:auto}.note{color:var(--muted);font-size:14px}.switch{display:flex;gap:7px;margin-bottom:14px}.switch button{padding:8px 15px;background:#e5eef1;color:#315568;font-weight:650}.switch button.active{background:#123b4d;color:#fff}.labgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.controls{display:grid;gap:11px}.control{display:grid;grid-template-columns:130px 1fr 88px;align-items:center;gap:9px}.control label{font-weight:650}.control input{width:100%;accent-color:var(--teal)}.value{font:600 14px ui-monospace,monospace;text-align:right;color:var(--teal)}.canvasWrap{background:#102d40;border-radius:12px;padding:7px;min-height:300px}.canvasWrap canvas{display:block;width:100%;height:310px}.legend{display:flex;flex-wrap:wrap;gap:13px;color:var(--muted);font-size:13px;margin-top:8px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px}.stepbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.stepbar button{padding:7px 12px;border:1px solid var(--line);background:#fff}.stepbar button.active{background:var(--soft);border-color:#62b7aa;color:#075f59;font-weight:700}.derivation{display:none;border-top:1px dashed var(--line);padding-top:13px}.derivation.show{display:block}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rule{padding:10px 13px;background:#fff9ec;border-left:4px solid #e4aa54;border-radius:8px}.table{width:100%;border-collapse:collapse;margin-top:7px}.table th,.table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}.table th{background:#f0f6f7}.footer{color:var(--muted);font-size:13px;margin-top:22px}@media(max-width:800px){.hero,.labgrid,.twocol{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.control{grid-template-columns:105px 1fr 76px}.top h1{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><a class="back" href="index.html">← 返回实验室目录</a><div class="eyebrow">OPTICS · 07.1</div><h1>单缝衍射与双缝干涉</h1></div><button id="printBtn" type="button">打印讲义</button></header>
+
+<section class="hero">
+<div><h2>从相位差，走到屏上的条纹</h2><p>先把“亮、暗”翻译成相位差，再把相位差翻译成几何位置。单缝和双缝使用同一条主线，区别只在于参与叠加的光源数量。</p></div>
+<div class="formulaHero">Δφ = 2πΔ/λ<br>I ∝ |ΣEᵢ|²</div>
+</section>
+
+<section class="section">
+<h2>先看结论</h2>
+<div class="grid">
+<div class="card"><b class="accent">双缝干涉</b>两条窄缝可看成相干的两个次级光源。路径差 Δ=d sinθ，亮纹满足 Δ=mλ，暗纹满足 Δ=(m+½)λ。</div>
+<div class="card"><b class="accent">单缝衍射</b>同一条缝的不同位置都在发光。路径差 Δ=a sinθ。把缝分成成对小段后，暗纹满足 a sinθ=mλ。</div>
+<div class="card"><b class="warning">条纹间距</b>小角度下，双缝相邻亮纹间距 Δx≈Lλ/d。波长越大、屏距越远，间距越大；缝距越大，间距越小。</div>
+</div>
+</section>
+
+<section class="section">
+<h2>参数实验室</h2>
+<div class="switch" role="tablist" aria-label="选择实验"><button class="active" data-mode="double" role="tab" aria-selected="true">双缝干涉</button><button data-mode="single" role="tab" aria-selected="false">单缝衍射</button></div>
+<div class="labgrid">
+<div>
+<div class="controls">
+<div class="control"><label for="lambda">波长 λ</label><input id="lambda" type="range" min="400" max="700" step="1" value="550"><span class="value" id="lambdaVal"></span></div>
+<div class="control"><label for="screen">屏距 L</label><input id="screen" type="range" min="0.5" max="2.0" step="0.1" value="1.0"><span class="value" id="screenVal"></span></div>
+<div class="control" id="dRow"><label for="gap">双缝间距 d</label><input id="gap" type="range" min="0.2" max="1.2" step="0.05" value="0.5"><span class="value" id="gapVal"></span></div>
+<div class="control" id="aRow" style="display:none"><label for="width">缝宽 a</label><input id="width" type="range" min="0.1" max="0.8" step="0.05" value="0.2"><span class="value" id="widthVal"></span></div>
+</div>
+<p class="note" id="parameterText"></p>
+</div>
+<div><div class="canvasWrap"><canvas id="plot" width="700" height="310" aria-label="条纹强度图"></canvas></div>
+<div class="legend"><span><i class="dot" style="background:#7ce4cf"></i>相对强度 I/Iₘₐₓ</span><span><i class="dot" style="background:#ffd27e"></i>中央主极大</span></div></div>
+</div>
+</section>
+
+<section class="section">
+<h2 id="deriveTitle">双缝干涉：两条路径如何变成明暗条纹</h2>
+<div class="stepbar" id="steps"><button class="active" data-step="1">1. 几何路程差</button><button data-step="2">2. 相位差</button><button data-step="3">3. 叠加结果</button><button data-step="4">4. 条纹位置</button></div>
+<div class="derivation show" data-panel="1"><h3>第一步：从几何关系得到路程差</h3><p>设两条缝相距 <b>d</b>，屏上观察方向与中央线夹角为 θ。由于两束光近似平行，下面一段几何投影给出路程差</p><div class="math">Δ = d sinθ</div><p class="note">屏距 L 只负责把角度映射成位置。在小角度条件下，x≈L tanθ≈L sinθ，因此 Δ≈dx/L。</p></div>
+<div class="derivation" data-panel="2"><h3>第二步：把路程差换成相位差</h3><p>走过一个波长 λ，相位增加 2π。因此相差 Δ 的两束光，相位差是</p><div class="math">δ = 2πΔ/λ = 2πd sinθ/λ</div><p>这里的 δ 是干涉的核心变量。判断亮暗时，先判断 δ，再回到屏上的 x。</p></div>
+<div class="derivation" data-panel="3"><h3>第三步：叠加决定强度</h3><p>两束振幅相同的光场相加，得到</p><div class="math">E = E₀cos(ωt) + E₀cos(ωt−δ)<br>I = Iₘₐₓ cos²(δ/2)</div><div class="rule"><b>亮纹</b> δ=2mπ，即 Δ=mλ。<br><b>暗纹</b> δ=(2m+1)π，即 Δ=(m+½)λ。</div></div>
+<div class="derivation" data-panel="4"><h3>第四步：把角度换成屏上位置</h3><p>在小角度下，x≈Lθ，所以相邻亮纹的位置为</p><div class="math">xₘ≈mLλ/d　　相邻亮纹间距 Δx=xₘ₊₁−xₘ≈Lλ/d</div><p>因此 λ、L 增大，条纹拉开。d 增大，条纹变密。这个结论可以直接在上方参数实验室中拖动滑块验证。</p></div>
+</section>
+
+<section class="section">
+<h2>单缝衍射：一条缝内部也在发生干涉</h2>
+<p>单缝不是“只产生一束光”。缝宽为 <b>a</b> 时，缝内每一个位置都可以看成一个次级波源。观察方向为 θ 时，缝的上、下边缘发出的光的路程差为</p>
+<div class="math">Δ = a sinθ</div>
+<div class="twocol">
+<div><h3>为什么会出现暗纹</h3><p>把缝分成两半。若 <b>a sinθ=λ</b>，上半部分的每一点都能在下半部分找到一个对应点，两点的路程差为 λ/2，相位差为 π，恰好抵消。于是出现第一级暗纹。</p><div class="math">a sinθ=mλ　　(m=1,2,3,…)</div></div>
+<div><h3>中央亮纹为什么更宽</h3><p>第一级暗纹在两侧，满足 a sinθ=±λ。小角度下 x≈Lθ，所以中央亮纹宽度是两倍的一级暗纹位置</p><div class="math">x₁≈Lλ/a　　中央宽度≈2Lλ/a</div></div>
+</div>
+<p class="note">单缝衍射的中央主极大最宽、最亮。两侧还有较弱的次极大，精确位置需要由强度函数的极值求得。高中阶段最重要的是暗纹条件和中央宽度。</p>
+</section>
+
+<section class="section">
+<h2>把两种现象放在同一张表里</h2>
+<table class="table"><thead><tr><th>比较量</th><th>双缝干涉</th><th>单缝衍射</th></tr></thead><tbody>
+<tr><td>参与叠加的光源</td><td>主要看两条缝</td><td>整条缝内连续分布的波源</td></tr>
+<tr><td>路程差</td><td>Δ=d sinθ</td><td>Δ=a sinθ</td></tr>
+<tr><td>暗纹条件</td><td>d sinθ=(m+½)λ</td><td>a sinθ=mλ</td></tr>
+<tr><td>屏上尺度</td><td>亮纹间距 Δx≈Lλ/d</td><td>中央亮纹宽度≈2Lλ/a</td></tr>
+<tr><td>直观特点</td><td>明暗条纹近似等间距</td><td>中央主极大宽而亮，两侧较弱</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<h2>课堂讲解顺序</h2>
+<div class="grid">
+<div class="card"><b>先问</b>同一屏上为什么会有固定的亮、暗位置？</div>
+<div class="card"><b>再画</b>两条光路，标出 Δ，再写 δ=2πΔ/λ。</div>
+<div class="card"><b>最后变形</b>由亮暗条件得到 θ，再用 x≈Lθ得到条纹位置。</div>
+</div>
+<p class="note">常见误区：强度叠加不是把两束光的强度简单相加，而是先叠加电场振幅，再平方得到强度。单缝衍射也不是“光线弯了”，而是缝内不同波源的干涉结果。</p>
+</section>
+<p class="footer">本页为离线单文件演示，不依赖外部库。参数图为了课堂观察采用小角度近似，公式区明确标注了适用条件。</p>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let mode='double'
+const lambda=$('lambda'),screen=$('screen'),gap=$('gap'),width=$('width')
+function fmt(){ $('lambdaVal').textContent=lambda.value+' nm'; $('screenVal').textContent=Number(screen.value).toFixed(1)+' m'; $('gapVal').textContent=Number(gap.value).toFixed(2)+' mm'; $('widthVal').textContent=Number(width.value).toFixed(2)+' mm' }
+function draw(){
+ fmt()
+ const c=$('plot'),ctx=c.getContext('2d'),w=c.width,h=c.height
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#102d40';ctx.fillRect(0,0,w,h)
+ const pad={l:38,r:18,t:20,b:35},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b
+ ctx.strokeStyle='#486672';ctx.lineWidth=1
+ for(let i=0;i<=4;i++){let y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke()}
+ ctx.strokeStyle='#8daab2';ctx.beginPath();ctx.moveTo(pad.l,pad.t+ph);ctx.lineTo(w-pad.r,pad.t+ph);ctx.stroke()
+ const lam=+lambda.value*1e-9,L=+screen.value
+ let scale, intensity
+ if(mode==='double'){
+   const d=+gap.value*1e-3
+   scale=L*lam/d
+   intensity=x=>Math.pow(Math.cos(Math.PI*x/scale),2)
+ }else{
+   const a=+width.value*1e-3
+   scale=L*lam/a
+   intensity=x=>{let z=Math.PI*x/scale;return z===0?1:Math.pow(Math.sin(z)/z,2)}
+ }
+ const maxX=mode==='double'?Math.max(scale*3.1,0.012):Math.max(scale*2.5,0.018)
+ ctx.beginPath();ctx.strokeStyle='#7ce4cf';ctx.lineWidth=3
+ for(let i=0;i<=pw;i++){let x=-maxX+2*maxX*i/pw, val=intensity(x), px=pad.l+i, py=pad.t+ph*(1-val);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)}
+ ctx.stroke()
+ ctx.strokeStyle='#ffd27e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad.l+pw/2,pad.t);ctx.lineTo(pad.l+pw/2,pad.t+ph);ctx.stroke()
+ ctx.fillStyle='#d9ecec';ctx.font='13px system-ui';ctx.fillText('相对强度',pad.l,14);ctx.fillText('屏上位置 x',w-90,h-9)
+ const spacing=mode==='double'?scale:2*scale
+ $('parameterText').textContent=mode==='double'?'当前近似条纹间距 Δx≈Lλ/d = '+(spacing*1000).toFixed(2)+' mm。拖动 λ、L、d 观察条纹疏密。':'当前中央亮纹宽度≈2Lλ/a = '+(spacing*1000).toFixed(2)+' mm。缝宽 a 越小，中央亮纹越宽。'
+}
+function setMode(next){
+ mode=next
+ document.querySelectorAll('[data-mode]').forEach(b=>{let on=b.dataset.mode===mode;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)})
+ $('dRow').style.display=mode==='double'?'grid':'none'
+ $('aRow').style.display=mode==='single'?'grid':'none'
+ $('deriveTitle').textContent=mode==='double'?'双缝干涉：两条路径如何变成明暗条纹':'单缝衍射：一条缝内部如何产生明暗条纹'
+ draw()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
+;[lambda,screen,gap,width].forEach(x=>x.oninput=draw)
+document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#steps button').forEach(x=>x.classList.toggle('active',x===b))
+ document.querySelectorAll('.derivation').forEach(x=>x.classList.toggle('show',x.dataset.panel===b.dataset.step))
+})
+$('printBtn').onclick=()=>window.print()
+draw()
+</script>
+</body>
+</html>
