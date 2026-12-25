@@ -125,7 +125,7 @@ function setMode(next){
  document.querySelectorAll('[data-mode]').forEach(b=>{let on=b.dataset.mode===mode;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)})
  $('dRow').style.display=mode==='double'?'grid':'none'
  $('aRow').style.display=mode==='single'?'grid':'none'
- $('deriveTitle').textContent=mode==='double'?'双缝干涉：两条路径如何变成明暗条纹':'单缝衍射：一条缝内部如何产生明暗条纹'
+ $('deriveTitle').textContent='双缝干涉：两条路径如何变成明暗条纹'
  draw()
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
