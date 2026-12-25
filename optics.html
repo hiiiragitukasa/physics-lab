@@ -39,8 +39,7 @@
 <text x="390" y="83" fill="#08746c" font-size="16">r₁</text><text x="380" y="160" fill="#08746c" font-size="16">r₂</text>
 <line x1="130" y1="112" x2="130" y2="228" stroke="#bd7419" stroke-width="2" marker-start="url(#realGold)" marker-end="url(#realGold)"/><text x="103" y="175" fill="#bd7419" font-size="16">d</text>
 <line x1="170" y1="315" x2="650" y2="315" stroke="#245d8c" stroke-width="2" marker-start="url(#realBlue)" marker-end="url(#realBlue)"/><text x="355" y="340" fill="#245d8c" font-size="15">L（缝平面到屏）</text>
-<path d="M225 170 A55 55 0 0 0 224 166" fill="none" stroke="#bd7419" stroke-width="2"/>
-<path d="M225 170 A55 55 0 0 0 222 166" fill="none" stroke="#bd7419" stroke-width="2"/>
+<path d="M225 170 A55 55 0 0 0 223.6 159.4" fill="none" stroke="#bd7419" stroke-width="2"/>
 <text x="230" y="157" fill="#bd7419" font-size="17">θ</text>
 <text x="294" y="48" fill="#245d8c" font-size="15">θ 是中央法线与观察方向的夹角</text>
 </svg>
@@ -51,19 +50,19 @@
 <b class="accent">2. 远场近似：把缝间距投影到传播方向</b>
 <svg viewBox="0 0 520 320" role="img" aria-label="缝间距向传播方向投影的几何图" style="width:100%;height:auto;background:#f8fbfc;border-radius:10px">
 <defs><marker id="projBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#245d8c"/></marker><marker id="projGold" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#bd7419"/></marker></defs>
-<line x1="75" y1="245" x2="430" y2="90" stroke="#8aa1aa" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#projBlue)"/>
+<line x1="75" y1="267" x2="430" y2="104" stroke="#8aa1aa" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#projBlue)"/>
 <text x="320" y="78" fill="#42636f" font-size="15">传播方向 n</text>
 <line x1="145" y1="100" x2="145" y2="235" stroke="#bd7419" stroke-width="4" marker-start="url(#projGold)" marker-end="url(#projGold)"/>
 <text x="112" y="172" fill="#bd7419" font-size="17">d</text>
 <circle cx="145" cy="100" r="5" fill="#08746c"/><circle cx="145" cy="235" r="5" fill="#08746c"/>
 <text x="118" y="90" fill="#173246" font-size="15">S₁</text><text x="118" y="258" fill="#173246" font-size="15">S₂</text>
-<line x1="145" y1="235" x2="271" y2="180" stroke="#245d8c" stroke-width="4" marker-end="url(#projBlue)"/>
-<text x="190" y="218" fill="#245d8c" font-size="16">Δ</text>
-<line x1="145" y1="100" x2="271" y2="180" stroke="#bd7419" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M185 235 A40 40 0 0 0 180 218" fill="none" stroke="#bd7419" stroke-width="2"/>
+<line x1="145" y1="235" x2="197" y2="211" stroke="#245d8c" stroke-width="4" marker-end="url(#projBlue)"/>
+<text x="168" y="227" fill="#245d8c" font-size="16">Δ</text>
+<line x1="145" y1="100" x2="197" y2="211" stroke="#bd7419" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M185 235 A40 40 0 0 0 181.4 218.3" fill="none" stroke="#bd7419" stroke-width="2"/>
 <line x1="145" y1="235" x2="205" y2="235" stroke="#8aa1aa" stroke-width="1.5"/>
-<text x="191" y="252" fill="#bd7419" font-size="16">θ</text>
-<text x="284" y="183" fill="#245d8c" font-size="15">Δ=d sinθ</text>
+<text x="185" y="226" fill="#bd7419" font-size="16">θ</text>
+<text x="225" y="205" fill="#245d8c" font-size="15">Δ=d sinθ</text>
 <text x="205" y="130" fill="#42636f" font-size="13">辅助投影，不是额外光线</text>
 </svg>
 <p class="note">把 \(S_1S_2=d\) 分解到传播方向 \(n\) 上，投影长度就是 \(\Delta\)。因为 \(n\) 与水平中央法线夹角为 \(\theta\)，所以投影得到 \(\Delta=d\sin\theta\)。</p>
