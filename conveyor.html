@@ -1,9 +1,26 @@
 <!doctype html><meta charset=utf-8><title>垂直传送带 · 三视角实验</title>
 <style>
-body{background:#f1f4f6;color:#152e42;font:16px system-ui;margin:2vh auto;width:min(96%,1650px)}header,nav,section{display:flex;align-items:center;gap:12px}h1{font-size:26px;margin:8px 0}header{justify-content:space-between}article,footer,details{background:white;border:1px solid #dae2e8;border-radius:14px;overflow:hidden}article{flex:1}h3{margin:13px 18px}small{font-weight:400;color:#607581;margin-left:14px}canvas{width:100%;display:block}nav{flex-wrap:wrap;margin:10px 0}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #ccd8df;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{background:#e6f6f4}#play{background:#086e68;color:white;min-width:90px}input{accent-color:#087c74}#time{flex:1}footer,details{padding:8px 18px;margin-top:12px}summary,label{cursor:pointer}#note{color:#07665e;font-weight:600}p{line-height:1.65;margin:9px 0}b{color:#08756c}output{min-width:108px;font-variant-numeric:tabular-nums}
+body{background:#f1f4f6;color:#152e42;font:16px system-ui;margin:2vh auto;width:min(96%,1650px)}header,nav,section{display:flex;align-items:center;gap:12px}h1{font-size:26px;margin:8px 0}header{justify-content:space-between}article,footer,details{background:white;border:1px solid #dae2e8;border-radius:14px;overflow:hidden}article{flex:1}.intro{background:white;border:1px solid #dae2e8;border-radius:14px;padding:14px 18px;margin-bottom:12px}.intro h2{margin:2px 0 6px;font-size:21px}.introLead{margin:5px 0 10px}.introGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.introCard{background:#f8fbfc;border:1px solid #dae2e8;border-radius:10px;overflow:hidden}.introCard h3{margin:11px 15px;font-size:17px}.introCard canvas{width:100%;display:block}.introTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.introTools output{min-width:94px}.introFormula{background:#e8f4f2;border-left:4px solid #48a99c;border-radius:8px;padding:10px 13px;margin:12px 0;font-weight:700}.introLegend{color:#607581;font-size:14px}.introLegend b{margin-right:12px}@media(max-width:900px){.introGrid{grid-template-columns:1fr}}h3{margin:13px 18px}small{font-weight:400;color:#607581;margin-left:14px}canvas{width:100%;display:block}nav{flex-wrap:wrap;margin:10px 0}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #ccd8df;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{background:#e6f6f4}#play{background:#086e68;color:white;min-width:90px}input{accent-color:#087c74}#time{flex:1}footer,details{padding:8px 18px;margin-top:12px}summary,label{cursor:pointer}#note{color:#07665e;font-weight:600}p{line-height:1.65;margin:9px 0}b{color:#08756c}output{min-width:108px;font-variant-numeric:tabular-nums}
 </style>
 <header><a href="index.html">← 实验目录　/　01　运动合成</a><h1>工件走过的路，和皮带上的划痕一样吗？</h1><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏切换</button></header>
 <nav><label><input id=pathBox type=checkbox checked> <strong style="color:#007c96">地面轨迹</strong></label><label><input id=markBox type=checkbox checked> <strong style="color:#be4326">乙带滑痕</strong></label><label><input id=vel type=checkbox checked> 速度箭头（第三图显示带面速度）</label><label><input id=force type=checkbox> 摩擦力方向</label><label><input type=checkbox id=ghost> 等时残影</label><label><input type=checkbox id=loop> 循环</label></nav>
+<div class="intro">
+<h2>00　先看最简单的情况：物体静止放到运动的传送带上</h2>
+<p class="introLead">传送带向右匀速运动，物体最初相对地面静止。先不讨论复杂题目，只用两个视角回答一个问题：<b>同一个物体，为什么在不同参考系中会呈现不同的运动？</b></p>
+<div class="introTools">
+<button id="introPlay">▶ 播放</button><button id="introReset">重来</button>
+<input type="range" id="introTime" min="0" max="2" step=".01" value="0"><output id="introClock">t = 0.00 τ</output>
+<button class="introStop" data-intro-t="0">刚放上</button><button class="introStop" data-intro-t="1.25">物体与带共速</button><button class="introStop" data-intro-t="2">共速后</button>
+</div>
+<div class="introGrid">
+<div class="introCard"><h3>视角 A　站在地面上</h3><canvas id="introGround" width="720" height="300" aria-label="地面参考系中的物体和传送带"></canvas></div>
+<div class="introCard"><h3>视角 B　跟着传送带走</h3><canvas id="introBelt" width="720" height="300" aria-label="传送带参考系中的物体和传送带"></canvas></div>
+</div>
+<div class="introFormula">速度关系：<span style="color:#075f59">v绝对 = v相对 + v牵连</span>　　也就是　<b>v物/地 = v物/带 + v带/地</b></div>
+<p id="introNote"></p>
+<p class="introLegend"><b style="color:#e0a12c">黄色方块</b>物体　<b style="color:#68d6e9">蓝色箭头</b>物体相对当前参考系的速度　<b style="color:#f09b79">橙色箭头</b>传送带速度</p>
+</div>
+
 <section><article><h3>01　站在地面上<small>甲向右，乙向上</small></h3><canvas width=1120 height=800></canvas></article><article><h3>02　跟着乙带走<small>盯住乙带上的白圈 P</small></h3><canvas width=1120 height=800></canvas></article><article><h3>03　跟着工件走<small>观察脚下的带面</small></h3><canvas width=1120 height=800></canvas></article></section>
 <footer><nav><button id=play>▶ 播放</button><button id=reset>重来</button><input type=range id=time min=-1.6 max=2.636 step=.001 value=-1.6><output id=clock></output><select id=rate><option value=.25>¼ 倍速</option><option value=.5>½ 倍速</option><option selected value=1>正常速度</option><option value=2>2 倍速</option></select></nav>
 <nav id=stops><button data-t="-1.6">轻放到甲</button><button data-t="-0.6">与甲共速</button><button data-t="0">刚上乙</button><button data-t="1.118033989">滑动时间过半</button><button data-t="2.236067978">刚好共速</button><button data-t="2.636">随乙运动</button><small>空格播放 / 暂停　← → 微调</small></nav>
@@ -13,6 +30,38 @@ body{background:#f1f4f6;color:#152e42;font:16px system-ui;margin:2vh auto;width:
 <p>乙做匀速直线运动。在乙系中，滑动摩擦力始终与相对速度反向，工件沿右下方做匀减速直线运动。因此 A 错。滑动时间 T = √5 v/(μg)，B 错。滑痕长等于平均相对速率乘以时间，即 <b>½ × √5 v × T = 5v²/(2μg)</b>，C 对。</p>
 <p>回到地面系，工件做匀变速曲线运动。初、末速度的矢量平均值为 (v/2, v)，乘以 T 得位移，大小为 √5 vT/2 = 5v²/(2μg)，D 错。本题位移大小恰好等于滑痕长，两者方向不同。</p>
 <p>演示中两带等宽，甲上加速用时 τ，随后匀速 0.6τ。第三图的坐标轴不旋转，工件加速时该系为非惯性系，仅用来观察相对运动。乙带画面只展示局部，白圈 P 移出画面后仍随带上行。金色方块中心代表质点。</p></details>
+<script>
+const introGround=document.getElementById('introGround'),introBelt=document.getElementById('introBelt')
+const introG=introGround.getContext('2d'),introB=introBelt.getContext('2d')
+let introT=0,introRun=false,introLast=performance.now()
+function introState(t){const tc=1.25,mu=.8,vb=1,v=Math.min(vb,mu*t),s=t<tc?.5*mu*t*t:.5*mu*tc*tc+vb*(t-tc);return {v,s,rel:v-vb,belt:vb*t}}
+function introArrow(c,x,y,dx,color,label){if(Math.abs(dx)<2){c.fillStyle=color;c.font='bold 15px sans-serif';c.fillText(label,x,y-11);return}c.strokeStyle=color;c.fillStyle=color;c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y);c.stroke();c.beginPath();c.moveTo(x+dx,y);c.lineTo(x+dx-11,y-7);c.lineTo(x+dx-11,y+7);c.closePath();c.fill();c.font='bold 15px sans-serif';c.fillText(label,x+Math.max(0,dx/2)-12,y-11)}
+function drawIntro(c,kind){
+ const st=introState(introT),W=720,H=300,scale=145,base=180
+ c.clearRect(0,0,W,H);c.fillStyle='#102337';c.fillRect(0,0,W,H)
+ c.strokeStyle='#1b3145';c.lineWidth=1
+ for(let x=20;x<W;x+=36){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}
+ for(let y=25;y<H;y+=35){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ c.fillStyle='#344f63';c.fillRect(55,195,610,58);c.fillStyle='#91b8bf';c.fillRect(55,195,610,3)
+ const offset=kind==='ground'?-st.belt*scale:0
+ for(let x=-80+((offset%36)+36)%36;x<700;x+=36){c.fillStyle='#5d8d94';c.fillRect(x,215,23,4);c.fillStyle='#3d6974';c.fillRect(x+5,233,16,3)}
+ const objX=kind==='ground'?base+st.s*scale:base+(st.s-st.belt)*scale
+ c.fillStyle='#ffcb56';c.fillRect(objX-18,158,36,36);c.strokeStyle='#172a3a';c.lineWidth=2;c.strokeRect(objX-18,158,36,36)
+ c.fillStyle='#fff';c.font='bold 15px sans-serif';c.fillText('物体',objX-18,150)
+ c.fillStyle='#cfe4e8';c.font='bold 16px sans-serif'
+ if(kind==='ground'){c.fillText('地面参考系',24,28);c.fillText('传送带向右',525,28);introArrow(c,525,58,70,'#f09b79','v牵');introArrow(c,objX,135,st.v*70,'#68d6e9','v绝')}
+ else{c.fillText('传送带参考系',24,28);c.fillText('带面静止',540,28);introArrow(c,objX+18,135,st.rel*70,'#68d6e9','v相');c.fillStyle='#f09b79';c.font='bold 15px sans-serif';c.fillText('v牵=0',540,58)}
+ c.fillStyle='#8fb0b9';c.font='14px sans-serif';c.fillText(kind==='ground'?'传送带的纹理向右移动':'传送带纹理不动',55,282)
+}
+function introShow(){drawIntro(introG,'ground');drawIntro(introB,'belt');const s=introState(introT),v=s.v.toFixed(2),rel=s.rel.toFixed(2);document.getElementById('introTime').value=introT;document.getElementById('introClock').value='t = '+introT.toFixed(2)+' τ';document.getElementById('introNote').innerHTML=introT<.02?'刚放上瞬间：地面看到 <b>v绝对=0</b>，传送带看到物体以 <b>v相对=−v</b> 向左滑动。传送带本身的速度是 <b>v牵连=+v</b>。':'当前：<b>v绝对='+v+'v</b>，<b>v牵连=+v</b>，所以 <b>v相对='+rel+'v</b>。物体相对传送带的滑动速度正在减小，直到三者满足 <b>v绝对=v牵连</b>。';}
+function introSeek(t){introRun=false;introT=Math.max(0,Math.min(2,t));introShow()}
+document.getElementById('introPlay').onclick=()=>{if(introT>=2)introT=0;introRun=!introRun;document.getElementById('introPlay').textContent=introRun?'Ⅱ 暂停':'▶ 播放'}
+document.getElementById('introReset').onclick=()=>introSeek(0)
+document.getElementById('introTime').oninput=e=>introSeek(+e.target.value)
+document.querySelectorAll('.introStop').forEach(b=>b.onclick=()=>introSeek(+b.dataset.introT))
+function introFrame(now){if(introRun){introT+=Math.min(80,now-introLast)*.00032;if(introT>=2){introT=2;introRun=false;document.getElementById('introPlay').textContent='▶ 重播'}}introShow();introLast=now;requestAnimationFrame(introFrame)}
+introShow();requestAnimationFrame(introFrame)
+
 <script>
 const $=id=>document.getElementById(id),T=Math.sqrt(5),end=2.636,cs=[...document.querySelectorAll('canvas')].map(e=>e.getContext('2d'))
 let t=-1.6,run=false,last=performance.now()
