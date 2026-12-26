@@ -37,7 +37,7 @@ let introT=0,introRun=false,introLast=performance.now()
 function introState(t){const tc=1.25,mu=.8,vb=1,v=Math.min(vb,mu*t),s=t<tc?.5*mu*t*t:.5*mu*tc*tc+vb*(t-tc);return {v,s,rel:v-vb,belt:vb*t}}
 function introArrow(c,x,y,dx,color,label){if(Math.abs(dx)<2){c.fillStyle=color;c.font='bold 15px sans-serif';c.fillText(label,x,y-11);return}const sg=Math.sign(dx),tip=x+dx,back=tip-sg*11;c.strokeStyle=color;c.fillStyle=color;c.lineWidth=4;c.beginPath();c.moveTo(x,y);c.lineTo(tip,y);c.stroke();c.beginPath();c.moveTo(tip,y);c.lineTo(back,y-7);c.lineTo(back,y+7);c.closePath();c.fill();c.font='bold 15px sans-serif';c.fillText(label,x+dx/2-12,y-11)}
 function drawIntro(c,kind){
- const st=introState(introT),W=720,H=300,scale=145,base=180
+ const st=introState(introT),W=720,H=300,scale=145,base=300
  c.clearRect(0,0,W,H);c.fillStyle='#102337';c.fillRect(0,0,W,H)
  c.strokeStyle='#1b3145';c.lineWidth=1
  for(let x=20;x<W;x+=36){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}
