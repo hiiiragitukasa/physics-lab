@@ -51,7 +51,6 @@ function drawIntro(c,kind){
  c.fillStyle='#cfe4e8';c.font='bold 16px sans-serif'
  if(kind==='ground'){c.fillText('地面参考系',24,28);c.fillText('传送带向右',525,28);introArrow(c,525,58,70,'#f09b79','v牵');introArrow(c,objX,135,st.v*70,'#68d6e9','v绝')}
  if(document.getElementById('force').checked&&introT<1.25)introArrow(c,objX,108,55,'#efadff','f摩')
- else{}
  else{c.fillText('传送带参考系',24,28);c.fillText('带面静止',540,28);introArrow(c,objX+18,135,st.rel*70,'#68d6e9','v相');c.fillStyle='#f09b79';c.font='bold 15px sans-serif';c.fillText('v牵=0',540,58)}
  c.fillStyle='#8fb0b9';c.font='14px sans-serif';c.fillText(kind==='ground'?'传送带的纹理向右移动':'传送带纹理不动',55,282)
 }
