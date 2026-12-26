@@ -43,7 +43,7 @@ function drawIntro(c,kind){
  for(let x=20;x<W;x+=36){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}
  for(let y=25;y<H;y+=35){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
  c.fillStyle='#344f63';c.fillRect(55,195,610,58);c.fillStyle='#91b8bf';c.fillRect(55,195,610,3)
- const offset=kind==='ground'?-st.belt*scale:0
+ const offset=kind==='ground'?st.belt*scale:0
  for(let x=-80+((offset%36)+36)%36;x<700;x+=36){c.fillStyle='#5d8d94';c.fillRect(x,215,23,4);c.fillStyle='#3d6974';c.fillRect(x+5,233,16,3)}
  const objX=kind==='ground'?base+st.s*scale:base+(st.s-st.belt)*scale
  c.fillStyle='#ffcb56';c.fillRect(objX-18,158,36,36);c.strokeStyle='#172a3a';c.lineWidth=2;c.strokeRect(objX-18,158,36,36)
