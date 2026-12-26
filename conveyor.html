@@ -49,10 +49,17 @@ function drawIntro(c,kind){
  c.fillStyle='#ffcb56';c.fillRect(objX-18,158,36,36);c.strokeStyle='#172a3a';c.lineWidth=2;c.strokeRect(objX-18,158,36,36)
  c.fillStyle='#fff';c.font='bold 15px sans-serif';c.fillText('物体',objX-18,150)
  c.fillStyle='#cfe4e8';c.font='bold 16px sans-serif'
- if(kind==='ground'){c.fillText('地面参考系',24,28);c.fillText('传送带向右',525,28);introArrow(c,525,58,70,'#f09b79','v牵');introArrow(c,objX,135,st.v*70,'#68d6e9','v绝')}
- if(document.getElementById('force').checked&&introT<1.25)introArrow(c,objX,108,55,'#efadff','f摩')
- else{c.fillText('传送带参考系',24,28);c.fillText('带面静止',540,28);introArrow(c,objX+18,135,st.rel*70,'#68d6e9','v相');c.fillStyle='#f09b79';c.font='bold 15px sans-serif';c.fillText('v牵=0',540,58)}
- c.fillStyle='#8fb0b9';c.font='14px sans-serif';c.fillText(kind==='ground'?'传送带的纹理向右移动':'传送带纹理不动',55,282)
+ c.fillText(kind==='ground'?'地面参考系':'传送带参考系',24,28)
+ c.fillText(kind==='ground'?'传送带向右':'带面静止',kind==='ground'?525:540,28)
+ if(kind==='ground'){
+   introArrow(c,500,58,90,'#f09b79','v带/地')
+   introArrow(c,objX,126,st.v*70,'#68d6e9','v物/地')
+ }else{
+   c.fillStyle='#f09b79';c.font='bold 15px sans-serif';c.fillText('v带/带=0',540,58)
+   introArrow(c,objX+18,126,st.rel*70,'#68d6e9','v物/带')
+ }
+ if(document.getElementById('force').checked&&introT<1.25)introArrow(c,objX,94,55,'#efadff','f摩')
+ c.fillStyle='#8fb0b9';c.font='14px sans-serif';c.fillText(kind==='ground'?'传送带纹理向右移动':'传送带纹理不动',55,282)
 }
 function introShow(){drawIntro(introG,'ground');drawIntro(introB,'belt');const s=introState(introT),v=s.v.toFixed(2),rel=s.rel.toFixed(2);document.getElementById('introTime').value=introT;document.getElementById('introClock').value='t = '+introT.toFixed(2)+' τ';document.getElementById('introNote').innerHTML=introT<.02?'刚放上瞬间：地面看到 <b>v绝对=0</b>，传送带看到物体以 <b>v相对=−v</b> 向左滑动。传送带本身的速度是 <b>v牵连=+v</b>，所以摩擦力使物体向右加速。':'当前：<b>v绝对='+v+'v</b>，<b>v牵连=+v</b>，所以 <b>v相对='+rel+'v</b>。物体相对传送带的滑动速度正在减小，直到三者满足 <b>v绝对=v牵连</b>。';}
 function introSeek(t){introRun=false;introT=Math.max(0,Math.min(2,t));introShow()}
