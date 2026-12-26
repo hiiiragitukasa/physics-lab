@@ -62,7 +62,7 @@ document.querySelectorAll('.introStop').forEach(b=>b.onclick=()=>introSeek(+b.da
 function introFrame(now){if(introRun){introT+=Math.min(80,now-introLast)*.00032;if(introT>=2){introT=2;introRun=false;document.getElementById('introPlay').textContent='▶ 重播'}}introShow();introLast=now;requestAnimationFrame(introFrame)}
 introShow();requestAnimationFrame(introFrame)
 
-const $=id=>document.getElementById(id),T=Math.sqrt(5),end=2.636,cs=[...document.querySelectorAll('canvas')].map(e=>e.getContext('2d'))
+const $=id=>document.getElementById(id),T=Math.sqrt(5),end=2.636,cs=[...document.querySelectorAll('section canvas')].map(e=>e.getContext('2d'))
 let t=-1.6,run=false,last=performance.now()
 function pos(s){let u=Math.min(T,Math.max(0,s));return [s<-.6?-1.1+(s+1.6)**2/2:s<0?s:u-u*u/(2*T),u*u/T+2*Math.max(0,s-T)]}
 function draw(c,r){
