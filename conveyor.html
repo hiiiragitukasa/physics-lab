@@ -3,7 +3,7 @@
 body{background:#f1f4f6;color:#152e42;font:16px system-ui;margin:2vh auto;width:min(96%,1650px)}header,nav,section{display:flex;align-items:center;gap:12px}h1{font-size:26px;margin:8px 0}header{justify-content:space-between}article,footer,details{background:white;border:1px solid #dae2e8;border-radius:14px;overflow:hidden}article{flex:1}.intro{background:white;border:1px solid #dae2e8;border-radius:14px;padding:14px 18px;margin-bottom:12px}.intro h2{margin:2px 0 6px;font-size:21px}.introLead{margin:5px 0 10px}.introGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.introCard{background:#f8fbfc;border:1px solid #dae2e8;border-radius:10px;overflow:hidden}.introCard h3{margin:11px 15px;font-size:17px}.introCard canvas{width:100%;display:block}.introTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}.introTools output{min-width:94px}.introFormula{background:#e8f4f2;border-left:4px solid #48a99c;border-radius:8px;padding:10px 13px;margin:12px 0;font-weight:700}.introLegend{color:#607581;font-size:14px}.introLegend b{margin-right:12px}@media(max-width:900px){.introGrid{grid-template-columns:1fr}}h3{margin:13px 18px}small{font-weight:400;color:#607581;margin-left:14px}canvas{width:100%;display:block}nav{flex-wrap:wrap;margin:10px 0}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #ccd8df;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{background:#e6f6f4}#play{background:#086e68;color:white;min-width:90px}input{accent-color:#087c74}#time{flex:1}footer,details{padding:8px 18px;margin-top:12px}summary,label{cursor:pointer}#note{color:#07665e;font-weight:600}p{line-height:1.65;margin:9px 0}b{color:#08756c}output{min-width:108px;font-variant-numeric:tabular-nums}
 </style>
 <header><a href="index.html">← 实验目录　/　01　运动合成</a><h1>工件走过的路，和皮带上的划痕一样吗？</h1><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">全屏切换</button></header>
-<nav><label><input id=pathBox type=checkbox checked> <strong style="color:#007c96">地面轨迹</strong></label><label><input id=markBox type=checkbox checked> <strong style="color:#be4326">乙带滑痕</strong></label><label><input id=vel type=checkbox checked> 速度箭头（第三图显示带面速度）</label><label><input id=force type=checkbox> 摩擦力方向</label><label><input type=checkbox id=ghost> 等时残影</label><label><input type=checkbox id=loop> 循环</label></nav>
+<nav><label><input id=pathBox type=checkbox checked> <strong style="color:#007c96">地面轨迹</strong></label><label><input id=markBox type=checkbox checked> <strong style="color:#be4326">乙带滑痕</strong></label><label><input id=vel type=checkbox checked> 速度箭头（第三图显示带面速度）</label><label><input id=force type=checkbox checked> 摩擦力方向</label><label><input type=checkbox id=ghost> 等时残影</label><label><input type=checkbox id=loop> 循环</label></nav>
 <div class="intro">
 <h2>00　先看最简单的情况：物体静止放到运动的传送带上</h2>
 <p class="introLead">传送带向右匀速运动，物体最初相对地面静止。先不讨论复杂题目，只用两个视角回答一个问题：<b>同一个物体，为什么在不同参考系中会呈现不同的运动？</b></p>
@@ -18,7 +18,7 @@ body{background:#f1f4f6;color:#152e42;font:16px system-ui;margin:2vh auto;width:
 </div>
 <div class="introFormula">速度关系：<span style="color:#075f59">v绝对 = v相对 + v牵连</span>　　也就是　<b>v物/地 = v物/带 + v带/地</b></div>
 <p id="introNote"></p>
-<p class="introLegend"><b style="color:#e0a12c">黄色方块</b>物体　<b style="color:#68d6e9">蓝色箭头</b>物体相对当前参考系的速度　<b style="color:#f09b79">橙色箭头</b>传送带速度</p>
+<p class="introLegend"><b style="color:#e0a12c">黄色方块</b>物体　<b style="color:#68d6e9">蓝色箭头</b>物体相对当前参考系的速度　<b style="color:#f09b79">橙色箭头</b>传送带速度　<b style="color:#efadff">紫色箭头</b>摩擦力方向</p>
 </div>
 
 <section><article><h3>01　站在地面上<small>甲向右，乙向上</small></h3><canvas width=1120 height=800></canvas></article><article><h3>02　跟着乙带走<small>盯住乙带上的白圈 P</small></h3><canvas width=1120 height=800></canvas></article><article><h3>03　跟着工件走<small>观察脚下的带面</small></h3><canvas width=1120 height=800></canvas></article></section>
@@ -50,10 +50,12 @@ function drawIntro(c,kind){
  c.fillStyle='#fff';c.font='bold 15px sans-serif';c.fillText('物体',objX-18,150)
  c.fillStyle='#cfe4e8';c.font='bold 16px sans-serif'
  if(kind==='ground'){c.fillText('地面参考系',24,28);c.fillText('传送带向右',525,28);introArrow(c,525,58,70,'#f09b79','v牵');introArrow(c,objX,135,st.v*70,'#68d6e9','v绝')}
+ if(document.getElementById('force').checked&&introT<1.25)introArrow(c,objX,108,55,'#efadff','f摩')
+ else{}
  else{c.fillText('传送带参考系',24,28);c.fillText('带面静止',540,28);introArrow(c,objX+18,135,st.rel*70,'#68d6e9','v相');c.fillStyle='#f09b79';c.font='bold 15px sans-serif';c.fillText('v牵=0',540,58)}
  c.fillStyle='#8fb0b9';c.font='14px sans-serif';c.fillText(kind==='ground'?'传送带的纹理向右移动':'传送带纹理不动',55,282)
 }
-function introShow(){drawIntro(introG,'ground');drawIntro(introB,'belt');const s=introState(introT),v=s.v.toFixed(2),rel=s.rel.toFixed(2);document.getElementById('introTime').value=introT;document.getElementById('introClock').value='t = '+introT.toFixed(2)+' τ';document.getElementById('introNote').innerHTML=introT<.02?'刚放上瞬间：地面看到 <b>v绝对=0</b>，传送带看到物体以 <b>v相对=−v</b> 向左滑动。传送带本身的速度是 <b>v牵连=+v</b>。':'当前：<b>v绝对='+v+'v</b>，<b>v牵连=+v</b>，所以 <b>v相对='+rel+'v</b>。物体相对传送带的滑动速度正在减小，直到三者满足 <b>v绝对=v牵连</b>。';}
+function introShow(){drawIntro(introG,'ground');drawIntro(introB,'belt');const s=introState(introT),v=s.v.toFixed(2),rel=s.rel.toFixed(2);document.getElementById('introTime').value=introT;document.getElementById('introClock').value='t = '+introT.toFixed(2)+' τ';document.getElementById('introNote').innerHTML=introT<.02?'刚放上瞬间：地面看到 <b>v绝对=0</b>，传送带看到物体以 <b>v相对=−v</b> 向左滑动。传送带本身的速度是 <b>v牵连=+v</b>，所以摩擦力使物体向右加速。':'当前：<b>v绝对='+v+'v</b>，<b>v牵连=+v</b>，所以 <b>v相对='+rel+'v</b>。物体相对传送带的滑动速度正在减小，直到三者满足 <b>v绝对=v牵连</b>。';}
 function introSeek(t){introRun=false;introT=Math.max(0,Math.min(2,t));introShow()}
 document.getElementById('introPlay').onclick=()=>{if(introT>=2)introT=0;introRun=!introRun;document.getElementById('introPlay').textContent=introRun?'Ⅱ 暂停':'▶ 播放'}
 document.getElementById('introReset').onclick=()=>introSeek(0)
