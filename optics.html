@@ -163,6 +163,13 @@
 const $=id=>document.getElementById(id)
 let mode='double'
 const lambda=$('lambda'),screen=$('screen'),gap=$('gap'),width=$('width')
+const doubleDerivations=[...document.querySelectorAll('.derivation')].map(x=>x.innerHTML)
+const singleDerivations=[
+  '<h3>第一步：从缝宽得到路程差</h3><p>把单缝内不同位置看成连续的次级波源。观察方向为 θ 时，缝两端光线的路程差为</p><div class="math">Δ = a sinθ</div><p class="note">这里的 a 是缝宽，而不是双缝间距。</p>',
+  '<h3>第二步：把路程差换成相位差</h3><p>路程差对应相位差</p><div class="math">δ = 2πΔ/λ = 2πa sinθ/λ</div><p>把缝分成成对的微元，若每对微元相差半个波长，就会相互抵消。</p>',
+  '<h3>第三步：叠加决定暗纹与中央亮纹</h3><p>当缝宽满足下式时，可以把缝内波源两两配对抵消，出现暗纹</p><div class="math">a sinθ=mλ　　(m=1,2,3,…)</div><p class="note">θ=0 时各处同相叠加，形成中央主极大，且中央亮纹最宽、最亮。</p>',
+  '<h3>第四步：把角度换成屏上位置</h3><p>在小角度下，x≈Lθ，因此第一级暗纹位置和中央亮纹宽度为</p><div class="math">x₁≈Lλ/a　　中央宽度≈2Lλ/a</div><p>缝宽 a 越小，中央亮纹越宽；波长 λ 或屏距 L 越大，图样整体拉开。</p>'
+]
 function fmt(){ $('lambdaVal').textContent=lambda.value+' nm'; $('screenVal').textContent=Number(screen.value).toFixed(1)+' m'; $('gapVal').textContent=Number(gap.value).toFixed(2)+' mm'; $('widthVal').textContent=Number(width.value).toFixed(2)+' mm' }
 function draw(){
  fmt()
@@ -198,6 +205,7 @@ function setMode(next){
  $('dRow').style.display=mode==='double'?'grid':'none'
  $('aRow').style.display=mode==='single'?'grid':'none'
  $('deriveTitle').textContent=mode==='double'?'双缝干涉：两条路径如何变成明暗条纹':'单缝衍射：为什么中央亮纹特别宽'
+document.querySelectorAll('.derivation').forEach((x,i)=>{x.innerHTML=mode==='double'?doubleDerivations[i]:singleDerivations[i]})
  draw()
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode))
